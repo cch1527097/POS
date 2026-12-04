@@ -2942,14 +2942,16 @@ async function submitOrderToServer() {
             btn.disabled = true;
             btn.innerText = "正在送出...";
 
+            const currentBranch = localStorage.getItem('selectedBranch') || '彰濱秀傳紀念醫院';
             const payload = {
                 cardId: currentCardId,
                 category: "bento",
                 type: "food",
+                branch: currentBranch,
                 meal: `阿龍排骨便當：${finalSummary.trim()}`,
                 spicy: "依餐點選擇",
                 total: finalTotal,
-                note: `總計：$${finalTotal}`
+                note: `院區：${currentBranch} | 總計：$${finalTotal}`
             };
 
             try {
@@ -2971,8 +2973,14 @@ async function submitOrderToServer() {
                     
                     const localKey = `orders_${currentCardId}`;
                     const existingOrders = JSON.parse(localStorage.getItem(localKey) || "[]");
-                    existingOrders.push({ ...payload, timestamp: new Date().toISOString() });
+                    const savedRecord = { ...payload, orderId: resData.orderId || Date.now(), timestamp: new Date().toISOString() };
+                    existingOrders.push(savedRecord);
                     localStorage.setItem(localKey, JSON.stringify(existingOrders));
+                    try {
+                        const bc = new BroadcastChannel('along_pos_sync');
+                        bc.postMessage({ type: 'NEW_ONLINE_ORDER', order: savedRecord });
+                        bc.close();
+                    } catch (e) {}
                     
                     cart = {};
                     renderCart();
