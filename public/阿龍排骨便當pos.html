@@ -1382,8 +1382,7 @@
             return String(o.branch).trim();
         }
         const noteStr = String(o.note || '');
-        const match = noteStr.match(/院區[:：]\s*([^|｜
-]+)/);
+        const match = noteStr.match(/院區[:：]\s*([^|｜\n]+)/);
         if (match && match[1]) {
             return match[1].trim();
         }
