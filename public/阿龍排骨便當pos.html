@@ -1124,9 +1124,15 @@
     // ==================== 2. 系統狀態變數 ====================
     let menuData = JSON.parse(localStorage.getItem('along_pos_menu')) || JSON.parse(JSON.stringify(DEFAULT_MENU));
     let currentCategory = "ALL";
-    let currentCart = []; // [{ id, name, price, qty, tags: [] }]
-    let orderMode = "takeout"; // takeout | dinein | delivery
-    let modeNote = "";
+    let currentCart = JSON.parse(localStorage.getItem('along_pos_draft_cart') || "[]"); // [{ name, price, qty, tags: [] }]
+    let orderMode = localStorage.getItem('along_pos_draft_mode') || "takeout"; // takeout | dinein | delivery
+    let modeNote = localStorage.getItem('along_pos_draft_note') || "";
+
+    function saveDraftCartState() {
+        localStorage.setItem('along_pos_draft_cart', JSON.stringify(currentCart));
+        localStorage.setItem('along_pos_draft_mode', orderMode);
+        localStorage.setItem('along_pos_draft_note', modeNote);
+    }
     let pickupCounter = Number(localStorage.getItem('along_pos_pickup') || 1);
     let heldOrders = JSON.parse(localStorage.getItem('along_pos_holds') || "[]");
     let completedOrders = JSON.parse(localStorage.getItem('along_pos_completed') || "[]");
@@ -1151,6 +1157,7 @@
         setInterval(updateClock, 1000);
 
         await syncPricesFromServer();
+        setOrderMode(orderMode, modeNote);
         renderMenuGrid();
         renderCart();
         updateHoldBadge();
@@ -1310,6 +1317,7 @@
 
         document.getElementById('totalQtyDisplay').textContent = totalQty;
         document.getElementById('totalAmountDisplay').textContent = `$${totalAmt}`;
+        saveDraftCartState();
     }
 
     // ==================== 5. 用餐類型切換（外帶 / 內用 / 外送） ====================
@@ -1329,7 +1337,7 @@
         } else if (mode === 'dinein') {
             subInfo.innerHTML = `
                 <span>桌號：</span>
-                <input type="text" class="mode-sub-input" id="modeInputVal" value="${presetNote || '1桌'}" placeholder="輸入桌號" oninput="modeNote=this.value">
+                <input type="text" class="mode-sub-input" id="modeInputVal" value="${presetNote || '1桌'}" placeholder="輸入桌號" oninput="modeNote=this.value; saveDraftCartState();">
             `;
             modeNote = presetNote || '1桌';
         } else if (mode === 'delivery') {
@@ -1337,10 +1345,11 @@
             const displayBranch = presetNote || defaultBranch;
             subInfo.innerHTML = `
                 <span>🛵 外送院區：</span>
-                <input type="text" class="mode-sub-input" id="modeInputVal" value="${displayBranch}" placeholder="外送院區名稱" oninput="modeNote=this.value">
+                <input type="text" class="mode-sub-input" id="modeInputVal" value="${displayBranch}" placeholder="外送院區名稱" oninput="modeNote=this.value; saveDraftCartState();">
             `;
             modeNote = displayBranch;
         }
+        saveDraftCartState();
     }
 
     // ==================== 6. 客製化備註設定 ====================
