@@ -363,63 +363,6 @@
         .btn-qty { background: #f1f5f9; border: none; color: var(--text-dark); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; user-select: none; }
         .btn-qty:hover { background: var(--primary); color: white; }
 
-        /* 圖形化選項 UI 樣式 */
-        .option-section-title {
-            font-size: 14px;
-            font-weight: 700;
-            color: #334155;
-            margin: 14px 0 8px 0;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .chip-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .chip-item {
-            border: 1px solid var(--border-color);
-            background: #f8fafc;
-            color: #475569;
-            padding: 8px 12px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            user-select: none;
-        }
-
-        .chip-item:hover {
-            border-color: var(--primary);
-            background: var(--primary-light);
-        }
-
-        .chip-item.active {
-            border-color: var(--primary);
-            background: var(--primary);
-            color: #ffffff;
-            box-shadow: 0 2px 6px rgba(139, 0, 0, 0.25);
-        }
-
-        .chip-item .badge-price {
-            font-size: 11px;
-            background: rgba(255, 255, 255, 0.2);
-            padding: 1px 5px;
-            border-radius: 4px;
-        }
-
-        .chip-item.active .badge-price {
-            background: rgba(255, 255, 255, 0.3);
-            color: #fff;
-        }
-
         /* ==================== 懸浮按鈕群 & 截止時間懸浮元件 (電腦預設) ==================== */
         .fab-container {
             position: fixed;
@@ -703,16 +646,6 @@
             cursor: pointer;
         }
         .btn-modal-confirm:hover { background: #6b0000; }
-
-        .custom-item-tag {
-            font-size: 12px;
-            color: #64748b;
-            background: #f1f5f9;
-            padding: 2px 6px;
-            border-radius: 4px;
-            display: inline-block;
-            margin-top: 2px;
-        }
 
         /* 👥 「其他人點了什麼」及歷史紀錄表格專用樣式 */
         .history-modal-content {
@@ -1527,7 +1460,7 @@
     </div>
 </div>
 
-<!-- 客製化 / 購物車 Modal 彈窗 -->
+<!-- 購物車 / 提示 Modal 彈窗 -->
 <div id="custom-modal" class="modal-overlay">
     <div class="modal-container">
         <div class="modal-header">
@@ -1828,16 +1761,16 @@ window.addEventListener('pageshow', function (event) {
 });
 
 const menuItems = [
-    {name: "四寶飯", subName: "四種主菜精選組合", price: 140, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305424/pexels-photo-5305424.jpeg?auto=compress&cs=tinysrgb&w=800", isMeal: true},
-    {name: "招牌三寶飯", subName: "燒鴨、油雞、叉燒經典搭配", price: 120, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305424/pexels-photo-5305424.jpeg?auto=compress&cs=tinysrgb&w=800", isMeal: true},
-    {name: "脆皮燒肉飯", subName: "限量美味 酥脆口感", price: 120, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305424/pexels-photo-5305424.jpeg?auto=compress&cs=tinysrgb&w=800", isMeal: true},
-    {name: "燒鴨腿飯", subName: "鮮嫩多汁限量鴨腿", price: 120, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305441/pexels-photo-5305441.jpeg?auto=compress&cs=tinysrgb&w=800", isMeal: true},
-    {name: "雙拼燒臘飯", subName: "老闆自配兩種主菜", price: 110, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305424/pexels-photo-5305424.jpeg?auto=compress&cs=tinysrgb&w=800", isMeal: true},
-    {name: "燒雞腿飯", subName: "香烤雞腿", price: 100, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305441/pexels-photo-5305441.jpeg?auto=compress&cs=tinysrgb&w=800", isMeal: true},
-    {name: "油雞腿飯", subName: "鮮嫩油雞腿", price: 100, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305441/pexels-photo-5305441.jpeg?auto=compress&cs=tinysrgb&w=800", isMeal: true},
-    {name: "燒鴨飯", subName: "港式招牌燒鴨", price: 100, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305424/pexels-photo-5305424.jpeg?auto=compress&cs=tinysrgb&w=800", isMeal: true},
-    {name: "叉燒飯", subName: "蜜汁叉燒", price: 100, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305424/pexels-photo-5305424.jpeg?auto=compress&cs=tinysrgb&w=800", isMeal: true},
-    {name: "香腸飯", subName: "廣式風味香腸", price: 80, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305424/pexels-photo-5305424.jpeg?auto=compress&cs=tinysrgb&w=800", isMeal: true},
+    {name: "四寶飯", subName: "四種主菜精選組合", price: 140, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305424/pexels-photo-5305424.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "招牌三寶飯", subName: "燒鴨、油雞、叉燒經典搭配", price: 120, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305424/pexels-photo-5305424.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "脆皮燒肉飯", subName: "限量美味 酥脆口感", price: 120, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305424/pexels-photo-5305424.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "燒鴨腿飯", subName: "鮮嫩多汁限量鴨腿", price: 120, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305441/pexels-photo-5305441.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "雙拼燒臘飯", subName: "老闆自配兩種主菜", price: 110, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305424/pexels-photo-5305424.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "燒雞腿飯", subName: "香烤雞腿", price: 100, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305441/pexels-photo-5305441.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "油雞腿飯", subName: "鮮嫩油雞腿", price: 100, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305441/pexels-photo-5305441.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "燒鴨飯", subName: "港式招牌燒鴨", price: 100, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305424/pexels-photo-5305424.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "叉燒飯", subName: "蜜汁叉燒", price: 100, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305424/pexels-photo-5305424.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "香腸飯", subName: "廣式風味香腸", price: 80, category: "燒臘便當類", icon: "https://images.pexels.com/photos/5305424/pexels-photo-5305424.jpeg?auto=compress&cs=tinysrgb&w=800"},
     {name: "燒鴨 (每隻)", subName: "整隻脆皮燒鴨", price: 880, category: "整隻/半隻熟食", icon: "https://images.pexels.com/photos/29333560/pexels-photo-29333560.jpeg?auto=compress&cs=tinysrgb&w=800"},
     {name: "燒鴨 (半隻)", subName: "半隻脆皮燒鴨", price: 450, category: "整隻/半隻熟食", icon: "https://images.pexels.com/photos/29333560/pexels-photo-29333560.jpeg?auto=compress&cs=tinysrgb&w=800"},
     {name: "脆皮燒肉 (一份)", subName: "單點脆皮燒肉", price: 120, category: "單點切盤", icon: "https://images.pexels.com/photos/32860325/pexels-photo-32860325.jpeg?auto=compress&cs=tinysrgb&w=800"},
@@ -1860,12 +1793,6 @@ let customAlertCallback = null;
 let finalTotal = 0;
 let finalSummary = "";
 let globalEmployeesMap = {};
-
-let tempSelectedOptions = {
-    addMeat: "不加肉",
-    spicy: "不辣",
-    note: "無"
-};
 
 let cutoffTimerInterval = null;
 let targetCutoffStr = null;
@@ -2739,12 +2666,7 @@ function renderMenu(items) {
                 }
             };
             
-            let currentQty = 0;
-            Object.keys(cart).forEach(key => {
-                if (cart[key].baseName === item.name) {
-                    currentQty += cart[key].qty;
-                }
-            });
+            const currentQty = cart[item.name] ? cart[item.name].qty : 0;
 
             const displayPrice = typeof item.price === 'number' ? `$${item.price}` : item.price;
 
@@ -2802,125 +2724,27 @@ function clickAddItem(name) {
     const item = menuItems.find(m => m.name === name);
     if (!item) return;
 
-    if (item.category === "單點切盤") {
-        const customKey = `${item.name}|不加肉|不辣|無`;
-        if (cart[customKey]) {
-            cart[customKey].qty += 1;
-        } else {
-            cart[customKey] = {
-                key: customKey,
-                baseName: item.name,
-                price: item.price,
-                qty: 1,
-                addMeat: "不加肉",
-                spicy: "不辣",
-                note: "無",
-                isMeal: false
-            };
-        }
-        renderCart();
-        renderMenu(currentFilteredItems);
-        return;
-    }
-
-    tempSelectedOptions = {
-        addMeat: "不加肉",
-        spicy: "不辣",
-        note: "無"
-    };
-
-    let bodyHtml = `
-        <div style="text-align:center; font-size:18px; font-weight:bold; margin-bottom:12px; color:var(--primary);">
-            ${item.name} ($${item.price})
-        </div>
-    `;
-
-    if (item.isMeal) {
-        bodyHtml += `
-            <div class="option-section-title">🥩 加肉服務 (加購項)</div>
-            <div class="chip-group" id="group-addmeat">
-                <div class="chip-item active" onclick="selectChip('addmeat', '不加肉', this)">原味 (不加肉)</div>
-                <div class="chip-item" onclick="selectChip('addmeat', '加燒鴨 (+40元)', this)">加燒鴨 <span class="badge-price">+$40</span></div>
-                <div class="chip-item" onclick="selectChip('addmeat', '加燒雞 (+40元)', this)">加燒雞 <span class="badge-price">+$40</span></div>
-                <div class="chip-item" onclick="selectChip('addmeat', '加油雞 (+40元)', this)">加油雞 <span class="badge-price">+$40</span></div>
-                <div class="chip-item" onclick="selectChip('addmeat', '加叉燒 (+40元)', this)">加叉燒 <span class="badge-price">+$40</span></div>
-                <div class="chip-item" onclick="selectChip('addmeat', '加香腸 (+40元)', this)">加香腸 <span class="badge-price">+$40</span></div>
-            </div>
-
-            <div class="option-section-title">🌶️ 辣度調整</div>
-            <div class="chip-group" id="group-spicy">
-                <div class="chip-item active" onclick="selectChip('spicy', '不辣', this)">🍃 不辣</div>
-                <div class="chip-item" onclick="selectChip('spicy', '加辣', this)">🔥 加辣</div>
-            </div>
-        `;
+    if (cart[item.name]) {
+        cart[item.name].qty += 1;
     } else {
-        bodyHtml += `
-            <div class="option-section-title">📝 備註需求</div>
-            <div class="chip-group" id="group-note">
-                <div class="chip-item active" onclick="selectChip('note', '無', this)">無特別需求</div>
-                <div class="chip-item" onclick="selectChip('note', '切盤包裝', this)">🍱 切盤包裝</div>
-            </div>
-        `;
+        cart[item.name] = {
+            key: item.name,
+            baseName: item.name,
+            price: item.price || 0,
+            qty: 1
+        };
     }
 
-    showCustomModal({
-        title: "請選擇餐點客製化選項",
-        bodyHtml: bodyHtml,
-        confirmText: "加入購物車",
-        cancelText: "取消",
-        showCancel: true,
-        onConfirm: () => {
-            let extraPrice = 0;
-            const { addMeat, spicy, note } = tempSelectedOptions;
-
-            if (item.isMeal && addMeat !== "不加肉") {
-                extraPrice = 40;
-            }
-
-            const unitPrice = item.price + extraPrice;
-            const customKey = `${item.name}|${addMeat}|${spicy}|${note}`;
-
-            if (cart[customKey]) {
-                cart[customKey].qty += 1;
-            } else {
-                cart[customKey] = {
-                    key: customKey,
-                    baseName: item.name,
-                    price: unitPrice,
-                    qty: 1,
-                    addMeat: addMeat,
-                    spicy: spicy,
-                    note: note,
-                    isMeal: !!item.isMeal
-                };
-            }
-
-            renderCart();
-            renderMenu(currentFilteredItems);
-            closeModal();
-        }
-    });
-}
-
-function selectChip(groupType, value, element) {
-    const parent = element.parentElement;
-    const chips = parent.querySelectorAll('.chip-item');
-    chips.forEach(c => c.classList.remove('active'));
-    element.classList.add('active');
-
-    if (groupType === 'addmeat') tempSelectedOptions.addMeat = value;
-    if (groupType === 'spicy') tempSelectedOptions.spicy = value;
-    if (groupType === 'note') tempSelectedOptions.note = value;
+    renderCart();
+    renderMenu(currentFilteredItems);
 }
 
 function removeOneBaseItem(baseName) {
-    const keys = Object.keys(cart).filter(k => cart[k].baseName === baseName);
-    if (keys.length === 0) return;
+    if (!cart[baseName]) return;
 
-    const lastKey = keys[keys.length - 1];
-    cart[lastKey].qty -= 1;
-    if (cart[lastKey].qty <= 0) {
-        delete cart[lastKey];
+    cart[baseName].qty -= 1;
+    if (cart[baseName].qty <= 0) {
+        delete cart[baseName];
     }
     renderCart();
     renderMenu(currentFilteredItems);
@@ -2938,18 +2762,7 @@ function renderCart() {
         totalCount += item.qty;
         const sub = item.qty * item.price;
         finalTotal += sub;
-        
-        let optText = "";
-        if (item.isMeal) {
-            let opts = [];
-            if (item.addMeat !== "不加肉") opts.push(item.addMeat);
-            if (item.spicy !== "不辣") opts.push(item.spicy);
-            optText = opts.length > 0 ? opts.join(",") : "標準";
-        } else {
-            optText = item.note !== "無" ? item.note : "標準";
-        }
-
-        finalSummary += `${item.baseName}(${optText})*${item.qty} `;
+        finalSummary += `${item.baseName}*${item.qty} `;
     });
 
     const badgeEl = document.getElementById("cart-badge");
@@ -3023,19 +2836,9 @@ function renderModalCartList() {
         const div = document.createElement("div");
         div.className = "cart-item";
 
-        let optTag = "";
-        if (item.isMeal) {
-            optTag = `🍱 ${item.addMeat} | ${item.spicy}`;
-        } else if (item.note && item.note !== "無") {
-            optTag = `📌 備註: ${item.note}`;
-        } else {
-            optTag = `📌 標準`;
-        }
-
         div.innerHTML = `
             <div style="flex:1; padding-right: 8px;">
                 <div style="font-weight:600; font-size:14px;">${item.baseName}</div>
-                <div class="custom-item-tag">${optTag}</div>
                 <div style="color:var(--accent); font-weight:700; font-size:13px; margin-top:2px;">單價 $${item.price} / 小計 $${sub}</div>
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
@@ -3156,7 +2959,6 @@ async function submitOrderToServer() {
                 category: "food",
                 type: "food",
                 meal: `榮郁香廣式燒臘：${finalSummary.trim()}`,
-                spicy: "依餐點選擇",
                 total: finalTotal,
                 note: `總計：$${finalTotal}`
             };
