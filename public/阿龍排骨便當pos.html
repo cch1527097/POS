@@ -1420,58 +1420,116 @@
         return parsedItems;
     }
 
+    function parseOrderTimestamp(order) {
+        if (!order) return 0;
+        let raw = String(order.time || order.Time || order.date || order.datetime || order.timestamp || '').trim();
+        if (!raw) return 0;
+
+        if (/^\d+$/.test(raw)) {
+            const ts = Number(raw);
+            return ts < 9999999999 ? ts * 1000 : ts;
+        }
+
+        if (raw.includes('上午') || raw.includes('下午')) {
+            try {
+                const isPM = raw.includes('下午');
+                const cleanStr = raw.replace(/[上下]午/, ' ').replace(/\s+/g, ' ').trim();
+                const [datePart, timePart] = cleanStr.split(' ');
+                if (datePart && timePart) {
+                    let [hrs, mins, secs] = timePart.split(':').map(Number);
+                    if (isPM && hrs < 12) hrs += 12;
+                    if (!isPM && hrs === 12) hrs = 0;
+                    const standardStr = `${datePart.replace(/\//g, '-')} ${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs || 0).padStart(2, '0')}`;
+                    const parsed = Date.parse(standardStr);
+                    if (!isNaN(parsed)) return parsed;
+                }
+            } catch (e) {}
+        }
+
+        const parsedStr = Date.parse(raw.replace(/ /g, 'T').replace(/\//g, '-'));
+        return !isNaN(parsedStr) ? parsedStr : 0;
+    }
+
+    function formatOrderTimeDisplay(order) {
+        if (!order) return '-';
+        const rawTime = order.time || order.Time || order.date || order.datetime || '';
+        if (rawTime) return String(rawTime);
+        if (order.timestamp) {
+            const ts = parseOrderTimestamp(order);
+            if (ts > 0) {
+                return new Date(ts).toLocaleString('zh-TW', { hour12: false });
+            }
+            return String(order.timestamp);
+        }
+        return '-';
+    }
+
     function isTodayOrderRecord(order) {
-        const raw = String(order.timestamp || '');
-        if (!raw) return true;
+        const ts = parseOrderTimestamp(order);
+        if (ts === 0) return true; // 若無有效時間欄位則保留，避免漏單
+        const orderDate = new Date(ts);
         const today = new Date();
-        const y = today.getFullYear();
-        const m = today.getMonth() + 1;
-        const d = today.getDate();
-        const dateVariants = [
-            `${y}/${m}/${d}`,
-            `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}`,
-            `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
-        ];
-        return dateVariants.some(v => raw.includes(v));
+        return orderDate.getFullYear() === today.getFullYear() &&
+               orderDate.getMonth() === today.getMonth() &&
+               orderDate.getDate() === today.getDate();
+    }
+
+    function getLocalBackupOrders() {
+        let localList = [];
+        for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (key && key.startsWith('orders_')) {
+                try {
+                    const list = JSON.parse(localStorage.getItem(key) || '[]');
+                    if (Array.isArray(list)) localList = localList.concat(list);
+                } catch (e) {}
+            }
+        }
+        return localList;
     }
 
     async function fetchOnlineDeliveryOrders(manualTrigger = false) {
         let rawOrders = [];
+        let apiConnected = false;
+
         try {
             const res = await fetch(`/api/orders?_=${Date.now()}`, { cache: 'no-store' });
             if (res.ok) {
-                rawOrders = await res.json();
+                const data = await res.json();
+                rawOrders = Array.isArray(data) ? data : (data.orders || []);
+                apiConnected = true;
                 document.getElementById('syncStatusText').textContent = '後端即時連線中';
             }
         } catch (err) {
-            document.getElementById('syncStatusText').textContent = '本機快取模式';
-            // 離線備援：讀取同瀏覽器 localStorage 的訂單紀錄
-            for (let i = 0; i < localStorage.length; i++) {
-                const key = localStorage.key(i);
-                if (key && key.startsWith('orders_')) {
-                    try {
-                        const list = JSON.parse(localStorage.getItem(key) || '[]');
-                        rawOrders = rawOrders.concat(list);
-                    } catch (e) {}
-                }
-            }
+            apiConnected = false;
         }
 
-        // 篩選今日屬於「阿龍排骨便當」的訂單，統一歸類為外送
+        if (!apiConnected) {
+            document.getElementById('syncStatusText').textContent = '本機快取模式';
+            rawOrders = getLocalBackupOrders();
+        }
+
+        // 篩選今日屬於「阿龍排骨便當」的訂單（兼容 meal、storeName、store 等欄位），統一歸類為外送
         const alongOrders = (Array.isArray(rawOrders) ? rawOrders : [])
-            .filter(o => String(o.meal || '').includes('阿龍排骨便當') && isTodayOrderRecord(o))
+            .filter(o => {
+                const shopText = `${o.meal || ''} ${o.storeName || ''} ${o.store || ''} ${o.shopName || ''}`;
+                return shopText.includes('阿龍排骨便當') && isTodayOrderRecord(o);
+            })
             .map(o => {
-                const uid = String(o.orderId || `${o.cardId}_${o.timestamp}_${o.meal}`);
+                const timeDisplay = formatOrderTimeDisplay(o);
+                const cardId = o.cardId || o.card_id || '';
+                const orderId = o.orderId || o.order_id || o.id || '-';
+                const uid = String(orderId !== '-' ? orderId : `${cardId}_${timeDisplay}_${o.meal}`);
                 return {
                     uid,
-                    orderId: o.orderId || '-',
-                    cardId: o.cardId || '',
-                    empName: o.name || o.empName || '線上訂餐同仁',
+                    orderId,
+                    cardId,
+                    empName: o.empName || o.name || o.emp_name || '線上訂餐同仁',
                     department: o.department || '彰濱秀傳醫院',
                     meal: o.meal || '',
-                    total: Number(o.total) || 0,
-                    timestamp: o.timestamp || '',
-                    orderType: '🛵 外送', // 統一歸類在外送
+                    total: Number(o.total || o.amount || o.price || 0),
+                    timestamp: timeDisplay,
+                    orderType: '🛵 外送',
                     parsedItems: parseMealString(o.meal)
                 };
             });
