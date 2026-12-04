@@ -2,307 +2,480 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>門市 POS 收銀系統 — 登入</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>門市 POS 收銀系統 - 登入</title>
+    <!-- 設定分頁 Favicon 圖示 -->
+    <link rel="icon" href="logo.gif" type="image/gif">
+    <link rel="shortcut icon" href="logo.gif" type="image/gif">
     <style>
-        :root {
-            --brand-green: #437c34;
-            --brand-green-hover: #366629;
-            --brand-text: #2c4c24;
-            --brand-sub: #648f57;
-            --border-green: #6b9e5e;
+        /* ==================== 全局與基礎樣式（與 admin.html 一致） ==================== */
+        * { 
+            box-sizing: border-box; 
+            font-family: "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
         }
-
-        * {
-            box-sizing: border-box;
-        }
-
+        
         body {
             margin: 0;
-            padding: 20px;
+            padding: 0;
+            background-color: #bcdcb4;
             min-height: 100vh;
-            font-family: "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: #ffffff;
-            background-image:
-                radial-gradient(circle at 12% 18%, rgba(167, 232, 162, 0.36) 0%, rgba(167, 232, 162, 0) 36%),
-                radial-gradient(circle at 88% 82%, rgba(167, 232, 162, 0.36) 0%, rgba(167, 232, 162, 0) 38%);
+            position: relative;
+            transition: background-color 0.3s ease;
+        }
+
+        /* ==================== 登入版面全螢幕背景與裝飾 ==================== */
+        body.login-mode {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f8fcf7;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 左上角與右下角的流線波浪背景裝飾 */
+        body.login-mode::before,
+        body.login-mode::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(10px);
+            z-index: 0;
+        }
+
+        body.login-mode::before {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(188, 235, 190, 0.8) 0%, rgba(215, 245, 217, 0.4) 60%, rgba(255, 255, 255, 0) 100%);
+            top: -200px;
+            left: -200px;
+        }
+
+        body.login-mode::after {
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(188, 235, 190, 0.8) 0%, rgba(215, 245, 217, 0.4) 60%, rgba(255, 255, 255, 0) 100%);
+            bottom: -250px;
+            right: -250px;
+        }
+
+        /* ==================== 登入卡片區塊 ==================== */
+        .login-card {
+            background-color: #ffffff; 
+            border-radius: 16px;       
+            width: 580px;
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
+            padding: 50px 40px;
+            position: relative;
+            z-index: 5;
+            border: 1px solid rgba(220, 235, 218, 0.5);
+        }
+
+        .login-logo {
+            width: 80px;
+            height: auto;
+            margin-bottom: 16px;
+        }
+
+        .title {
+            font-size: 30px;
+            color: #2b4c23; 
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px; 
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #7ba370;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .login-form {
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        /* 置中登入卡片 */
-        .login-card {
-            background: #ffffff;
             width: 100%;
-            max-width: 480px;
-            border-radius: 20px;
-            padding: 46px 52px 44px;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.055), 0 2px 10px rgba(0, 0, 0, 0.02);
-            text-align: center;
+            gap: 16px;
         }
 
-        /* 十字三葉草標誌 */
-        .brand-logo {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 18px;
+        /* 外層容器 */
+        .input-group {
+            position: relative;
             display: flex;
             align-items: center;
-            justify-content: center;
+            width: 320px;
+            max-width: 100%;
+            margin: 0 auto;
         }
 
-        .login-title {
-            margin: 0 0 8px 0;
-            font-size: 26px;
-            font-weight: 800;
-            color: var(--brand-text);
-            letter-spacing: 3px;
-        }
-
-        .login-subtitle {
-            margin: 0 0 32px 0;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--brand-sub);
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-        }
-
-        .login-error {
-            background: #fef2f2;
-            color: #dc2626;
-            border: 1px solid #fecaca;
-            padding: 9px 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 14px;
-            display: none;
-        }
-
-        .form-group {
-            margin-bottom: 14px;
-        }
-
-        .form-control {
-            width: 100%;
-            height: 48px;
-            padding: 0 16px;
-            border: 1.5px solid var(--border-green);
-            border-radius: 10px;
-            font-size: 15px;
-            color: #1e293b;
-            text-align: center;
-            outline: none;
-            background: #ffffff;
-            transition: box-shadow 0.15s, border-color 0.15s;
-        }
-
-        .form-control::placeholder {
-            color: #94a3b8;
-            letter-spacing: 1px;
-        }
-
-        .form-control:focus {
-            border-color: var(--brand-green);
-            box-shadow: 0 0 0 3px rgba(67, 124, 52, 0.14);
-        }
-
-        .login-submit-btn {
-            width: 100%;
-            height: 48px;
-            margin-top: 8px;
-            background: var(--brand-green);
-            color: #ffffff;
-            border: none;
+        /* 輸入框設定：文字置中，左右保留對稱的 45px 邊距 */
+        .input-group input {
+            background: #f7faf6;
+            border: 1px solid #d0e3ce; 
             border-radius: 10px;
             font-size: 16px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            cursor: pointer;
-            transition: background 0.15s, transform 0.1s;
-        }
-
-        .login-submit-btn:hover {
-            background: var(--brand-green-hover);
-        }
-
-        .login-submit-btn:active {
-            transform: scale(0.99);
-        }
-
-        /* 底部版權列 */
-        .page-footer {
-            position: fixed;
-            bottom: 18px;
-            left: 0;
-            right: 0;
+            width: 100%;
             text-align: center;
-            font-size: 12px;
-            color: #64748b;
-            letter-spacing: 0.5px;
+            outline: none;
+            padding: 14px 45px;
+            color: #2b4c23;
+            transition: all 0.25s ease;
         }
 
-        @media (max-width: 520px) {
-            .login-card {
-                padding: 36px 26px;
+        .input-group input:focus {
+            border-color: #4e803c;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(78, 128, 60, 0.15);
+        }
+
+        .input-group input.input-error {
+            border-color: #a01010 !important;
+            box-shadow: 0 0 0 3px rgba(160, 16, 16, 0.15) !important;
+        }
+
+        .input-group input::placeholder {
+            color: #a3baa0;
+            font-weight: normal;
+        }
+
+        /* 眼睛按鈕：靠右固定 15px，垂直居中 */
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 18px;
+            user-select: none;
+            z-index: 10;
+        }
+
+        .login-btn {
+            background-color: #4e803c; 
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            width: 320px;
+            padding: 13px 0;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(78, 128, 60, 0.2);
+            transition: all 0.2s ease;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover:not(:disabled) { 
+            background-color: #3f6b30; 
+            transform: translateY(-1px);
+        }
+        .login-btn:active:not(:disabled) { transform: scale(0.98); }
+        .login-btn:disabled { background-color: #cccccc; cursor: not-allowed; }
+        
+        .login-admin-link {
+            background-color: #f0f0f0;  
+            color: #0f805a;             
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 15px;
+            padding: 12px 20px;         
+            border: none;
+            border-radius: 12px;        
+            width: 320px;               
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .login-admin-link:hover {
+            background-color: #e4e4e4;  
+            color: #0a5c41;
+        }
+
+        /* 頁尾宣告 */
+        .login-footer-copy {
+            display: none;
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            font-size: 13.5px;
+            color: #668062;
+            z-index: 10;
+        }
+
+        body.login-mode .login-footer-copy {
+            display: block;
+        }
+
+        /* ==================== 📱 手機版 RWD 適應 ==================== */
+        @media (max-width: 480px) {
+            .login-card { 
+                width: 90%; 
+                height: auto; 
+                min-height: auto; 
+                padding: 32px 20px 24px 20px; 
+                border-radius: 16px; 
+            }
+            .title { font-size: 24px; margin-bottom: 2px; }
+            .subtitle { font-size: 12px; margin-bottom: 24px; letter-spacing: 2px; }
+            
+            .input-group { 
+                width: 100%; 
+                max-width: 280px; 
+            }
+            .input-group input { 
+                width: 100%; 
+                font-size: 16px; 
+            }
+            .login-btn, .login-admin-link { 
+                width: 100%; 
+                max-width: 280px; 
+                margin-top: 12px;
+            }
+            .login-footer-copy { 
+                position: absolute; 
+                bottom: 12px; 
+                font-size: 12px; 
+                width: 90%; 
+                left: 5%; 
             }
         }
     </style>
 </head>
-<body>
+<body class="login-mode">
 
-    <div class="login-card">
-        <!-- 醫療十字與三葉草圖示 -->
-        <div class="brand-logo" aria-hidden="true">
-            <svg width="62" height="62" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M23 6C23 4.89543 23.8954 4 25 4H39C40.1046 4 41 4.89543 41 6V23H58C59.1046 23 60 23.8954 60 25V39C60 40.1046 59.1046 41 58 41H41V58C41 59.1046 40.1046 60 39 60H25C23.8954 60 23 59.1046 23 58V41H6C4.89543 41 4 40.1046 4 39V25C4 23.8954 4.89543 23 6 23H23V6Z" fill="#437c34"/>
-                <!-- 白色三葉草線條 -->
-                <path d="M32 32C32 32 25.5 28.5 25.5 22.8C25.5 19.6 28.3 17.5 31 19C31.5 19.3 32 19.8 32 19.8C32 19.8 32.5 19.3 33 19C35.7 17.5 38.5 19.6 38.5 22.8C38.5 28.5 32 32 32 32Z" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M32 32C32 32 25.2 35.8 20.3 33C17.5 31.4 17.1 27.9 19.8 26.4C20.3 26.1 21 26 21 26C21 26 20.8 25.3 20.8 24.7C20.8 21.6 24.1 20.2 26.9 21.8C31.8 24.6 32 32 32 32Z" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M32 32C32 32 38.8 35.8 43.7 33C46.5 31.4 46.9 27.9 44.2 26.4C43.7 26.1 43 26 43 26C43 26 43.2 25.3 43.2 24.7C43.2 21.6 39.9 20.2 37.1 21.8C32.2 24.6 32 32 32 32Z" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M32 32C31.8 36.8 30.2 41.2 27.2 44.5" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round"/>
-            </svg>
-        </div>
-
-        <h1 class="login-title">門市 POS 收銀系統</h1>
-        <p class="login-subtitle">STORE POS SYSTEM LOGIN</p>
-
-        <div class="login-error" id="loginError"></div>
-
-        <form id="loginForm" onsubmit="handleLogin(event)">
-            <div class="form-group">
-                <input type="text" id="username" class="form-control" placeholder="請輸入店家帳號" autocomplete="username" required>
+    <!-- 門市 POS 登入卡片 -->
+    <div id="login-section" class="login-card">
+        <img src="logo.gif" alt="系統Logo" class="login-logo">
+        
+        <div class="title">門市 POS 收銀系統</div>
+        <div class="subtitle">STORE POS SYSTEM LOGIN</div>
+        
+        <form class="login-form" id="loginForm" onsubmit="executePosLogin(event)">
+            <div class="input-group">
+                <input type="text" id="username" placeholder="請輸入店家帳號" autocomplete="username" autofocus required onclick="this.select()">
             </div>
-            <div class="form-group">
-                <input type="password" id="password" class="form-control" placeholder="請輸入登入密碼" autocomplete="current-password" required>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="請輸入登入密碼" autocomplete="current-password" required onclick="this.select()">
+                <span class="toggle-password" id="eye-icon" onclick="togglePasswordVisibility()">🔐</span>
             </div>
-            <button type="submit" class="login-submit-btn">登入系統</button>
+            <button type="submit" class="login-btn" id="submit-login-btn">登入系統</button>
+            <button type="button" class="login-admin-link" onclick="navigateToHome()">返回點餐系統</button>
         </form>
     </div>
 
-    <footer class="page-footer">
+    <!-- 頁尾宣告 -->
+    <div class="login-footer-copy">
         © 醫鹿資訊有限公司 版權所有
-    </footer>
+    </div>
 
-<script>
-    // ==================== 帳號與對應店家設定檔（陣列格式，支援同帳號不同密碼） ====================
-    const STORE_ACCOUNTS = [
-        {
-            username: "admin",
-            password: "a1234",
-            storeId: "store_70",
-            storeName: "阿龍排骨便當",
-            logoText: "龍",
-            themeColor: "#d97706",
-            themeDark: "#b45309",
-            themeLight: "#fffbeb",
-            address: "彰化縣鹿港鎮東隆路119之5號",
-            phone: "0965-370-800",
-            targetPage: "阿龍排骨便當pos.html",
-            categories: ["招牌便當", "飯類（無菜）", "單點加購"],
-            defaultMenu: [
-                { name: "雞排便當", price: 120, category: "招牌便當", icon: "🍗" },
-                { name: "招福便當", price: 120, category: "招牌便當", icon: "🍱" },
-                { name: "招財便當", price: 110, category: "招牌便當", icon: "🍱" },
-                { name: "魚排便當", price: 90, category: "招牌便當", icon: "🐟" },
-                { name: "炸排骨便當", price: 90, category: "招牌便當", icon: "🥩" },
-                { name: "滷排骨便當", price: 90, category: "招牌便當", icon: "🥩" },
-                { name: "梅干控肉便當", price: 90, category: "招牌便當", icon: "🥘" },
-                { name: "鹹豬肉便當", price: 90, category: "招牌便當", icon: "🥓" },
-                { name: "燒肉便當", price: 90, category: "招牌便當", icon: "🍖" },
-                { name: "肉片便當", price: 90, category: "招牌便當", icon: "🥩" },
-                { name: "棒腿便當", price: 85, category: "招牌便當", icon: "🍗" },
-                { name: "棒腿飯", price: 70, category: "飯類（無菜）", icon: "🍗" },
-                { name: "排骨飯", price: 70, category: "飯類（無菜）", icon: "🥩" },
-                { name: "滷排飯", price: 70, category: "飯類（無菜）", icon: "🥩" },
-                { name: "控肉飯", price: 70, category: "飯類（無菜）", icon: "🥘" }
-            ]
-        },
-        {
-            username: "admin",
-            password: "b1234",
-            storeId: "store_71",
-            storeName: "彰化爌肉飯總店",
-            logoText: "彰",
-            themeColor: "#dc2626",
-            themeDark: "#991b1b",
-            themeLight: "#fef2f2",
-            address: "彰化縣彰化市陳稜路168號",
-            phone: "04-722-8899",
-            targetPage: "阿龍排骨便當pos.html",
-            categories: ["招牌飯類", "湯品小菜"],
-            defaultMenu: [
-                { name: "招牌爌肉飯", price: 65, category: "招牌飯類", icon: "🥘" },
-                { name: "腳筋飯", price: 80, category: "招牌飯類", icon: "🍖" },
-                { name: "豬腳飯", price: 85, category: "招牌飯類", icon: "🥩" },
-                { name: "肉燥飯", price: 40, category: "招牌飯類", icon: "🍚" },
-                { name: "蛤仔湯", price: 45, category: "湯品小菜", icon: "🍲" },
-                { name: "白菜滷", price: 35, category: "湯品小菜", icon: "🥬" },
-                { name: "滷鴨蛋", price: 15, category: "湯品小菜", icon: "🥚" }
-            ]
-        },
-        {
-            username: "admin",
-            password: "c1234",
-            storeId: "store_72",
-            storeName: "鹿港古早味麵線糊",
-            logoText: "鹿",
-            themeColor: "#0284c7",
-            themeDark: "#0369a1",
-            themeLight: "#f0f9ff",
-            address: "彰化縣鹿港鎮中山路210號",
-            phone: "04-777-1234",
-            targetPage: "阿龍排骨便當pos.html",
-            categories: ["古早味麵線", "點心飲品"],
-            defaultMenu: [
-                { name: "招牌赤肉麵線糊(大)", price: 55, category: "古早味麵線", icon: "🍜" },
-                { name: "招牌赤肉麵線糊(小)", price: 40, category: "古早味麵線", icon: "🍜" },
-                { name: "綜合大腸麵線糊", price: 65, category: "古早味麵線", icon: "🍲" },
-                { name: "古早味紅茶", price: 25, category: "點心飲品", icon: "🥤" },
-                { name: "手工肉包", price: 25, category: "點心飲品", icon: "🥟" }
-            ]
-        }
-    ];
+    <script>
+        let isSubmitting = false;
 
-    function handleLogin(event) {
-        event.preventDefault();
-        const username = document.getElementById('username').value.trim().toLowerCase();
-        const password = document.getElementById('password').value.trim();
-        const errorBox = document.getElementById('loginError');
+        // ==================== 帳號與對應店家設定檔 ====================
+        const STORE_ACCOUNTS = [
+            {
+                username: "admin",
+                password: "a1234",
+                storeId: "store_70",
+                storeName: "阿龍排骨便當",
+                logoText: "龍",
+                themeColor: "#d97706",
+                themeDark: "#b45309",
+                themeLight: "#fffbeb",
+                address: "彰化縣鹿港鎮東隆路119之5號",
+                phone: "0965-370-800",
+                targetPage: "阿龍排骨便當pos.html",
+                categories: ["招牌便當", "飯類（無菜）", "單點加購"],
+                defaultMenu: [
+                    { name: "雞排便當", price: 120, category: "招牌便當", icon: "🍗" },
+                    { name: "招福便當", price: 120, category: "招牌便當", icon: "🍱" },
+                    { name: "招財便當", price: 110, category: "招牌便當", icon: "🍱" },
+                    { name: "魚排便當", price: 90, category: "招牌便當", icon: "🐟" },
+                    { name: "炸排骨便當", price: 90, category: "招牌便當", icon: "🥩" },
+                    { name: "滷排骨便當", price: 90, category: "招牌便當", icon: "🥩" },
+                    { name: "梅干控肉便當", price: 90, category: "招牌便當", icon: "🥘" },
+                    { name: "鹹豬肉便當", price: 90, category: "招牌便當", icon: "🥓" },
+                    { name: "燒肉便當", price: 90, category: "招牌便當", icon: "🍖" },
+                    { name: "肉片便當", price: 90, category: "招牌便當", icon: "🥩" },
+                    { name: "棒腿便當", price: 85, category: "招牌便當", icon: "🍗" },
+                    { name: "棒腿飯", price: 70, category: "飯類（無菜）", icon: "🍗" },
+                    { name: "排骨飯", price: 70, category: "飯類（無菜）", icon: "🥩" },
+                    { name: "滷排飯", price: 70, category: "飯類（無菜）", icon: "🥩" },
+                    { name: "控肉飯", price: 70, category: "飯類（無菜）", icon: "🥘" }
+                ]
+            },
+            {
+                username: "admin",
+                password: "b1234",
+                storeId: "store_71",
+                storeName: "彰化爌肉飯總店",
+                logoText: "彰",
+                themeColor: "#dc2626",
+                themeDark: "#991b1b",
+                themeLight: "#fef2f2",
+                address: "彰化縣彰化市陳稜路168號",
+                phone: "04-722-8899",
+                targetPage: "阿龍排骨便當pos.html",
+                categories: ["招牌飯類", "湯品小菜"],
+                defaultMenu: [
+                    { name: "招牌爌肉飯", price: 65, category: "招牌飯類", icon: "🥘" },
+                    { name: "腳筋飯", price: 80, category: "招牌飯類", icon: "🍖" },
+                    { name: "豬腳飯", price: 85, category: "招牌飯類", icon: "🥩" },
+                    { name: "肉燥飯", price: 40, category: "招牌飯類", icon: "🍚" },
+                    { name: "蛤仔湯", price: 45, category: "湯品小菜", icon: "🍲" },
+                    { name: "白菜滷", price: 35, category: "湯品小菜", icon: "🥬" },
+                    { name: "滷鴨蛋", price: 15, category: "湯品小菜", icon: "🥚" }
+                ]
+            },
+            {
+                username: "admin",
+                password: "c1234",
+                storeId: "store_72",
+                storeName: "鹿港古早味麵線糊",
+                logoText: "鹿",
+                themeColor: "#0284c7",
+                themeDark: "#0369a1",
+                themeLight: "#f0f9ff",
+                address: "彰化縣鹿港鎮中山路210號",
+                phone: "04-777-1234",
+                targetPage: "阿龍排骨便當pos.html",
+                categories: ["古早味麵線", "點心飲品"],
+                defaultMenu: [
+                    { name: "招牌赤肉麵線糊(大)", price: 55, category: "古早味麵線", icon: "🍜" },
+                    { name: "招牌赤肉麵線糊(小)", price: 40, category: "古早味麵線", icon: "🍜" },
+                    { name: "綜合大腸麵線糊", price: 65, category: "古早味麵線", icon: "🍲" },
+                    { name: "古早味紅茶", price: 25, category: "點心飲品", icon: "🥤" },
+                    { name: "手工肉包", price: 25, category: "點心飲品", icon: "🥟" }
+                ]
+            }
+        ];
 
-        // 同時比對帳號與密碼，找出對應店家
-        const account = STORE_ACCOUNTS.find(
-            acc => acc.username.toLowerCase() === username && acc.password === password
-        );
+        window.addEventListener('pageshow', () => {
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', window.location.pathname);
+            }
+        });
 
-        if (!account) {
-            errorBox.textContent = "帳號或密碼錯誤，請重新確認！";
-            errorBox.style.display = "block";
-            return;
+        function navigateToHome() {
+            window.location.href = 'index.html'; 
         }
 
-        const sessionPayload = {
-            username: account.username,
-            storeId: account.storeId,
-            storeName: account.storeName,
-            logoText: account.logoText,
-            themeColor: account.themeColor,
-            themeDark: account.themeDark,
-            themeLight: account.themeLight,
-            address: account.address,
-            phone: account.phone,
-            categories: account.categories,
-            defaultMenu: account.defaultMenu,
-            loginTime: new Date().toLocaleString('zh-TW', { hour12: false })
-        };
+        function togglePasswordVisibility() {
+            const passInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eye-icon');
+            
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                eyeIcon.textContent = '🔒';
+            } else {
+                passInput.type = 'password';
+                eyeIcon.textContent = '🔐';
+            }
+        }
 
-        sessionStorage.setItem('pos_active_session', JSON.stringify(sessionPayload));
-        window.location.href = account.targetPage;
-    }
-</script>
+        function executePosLogin(event) {
+            if (event) event.preventDefault();
+            if (isSubmitting) return;
+
+            const userInput = document.getElementById('username');
+            const passInput = document.getElementById('password');
+            const loginBtn = document.getElementById('submit-login-btn');
+
+            userInput.classList.remove('input-error');
+            passInput.classList.remove('input-error');
+
+            const username = userInput.value.trim().toLowerCase();
+            const password = passInput.value.trim();
+
+            if (!username || !password) {
+                if (!username) userInput.classList.add('input-error');
+                if (!password) passInput.classList.add('input-error');
+                
+                loginBtn.innerText = '請完整輸入帳密';
+                setTimeout(() => {
+                    loginBtn.innerText = '登入系統';
+                }, 2000);
+                return;
+            }
+
+            isSubmitting = true;
+            loginBtn.disabled = true;
+            userInput.disabled = true;
+            passInput.disabled = true;
+            loginBtn.innerText = '認證中...';
+
+            function showLoginError(msg) {
+                userInput.classList.add('input-error');
+                passInput.classList.add('input-error');
+                loginBtn.innerText = msg;
+                
+                setTimeout(() => {
+                    isSubmitting = false;
+                    loginBtn.disabled = false;
+                    userInput.disabled = false;
+                    passInput.disabled = false;
+                    loginBtn.innerText = '登入系統';
+                    
+                    passInput.value = '';
+                    passInput.type = 'password';
+                    document.getElementById('eye-icon').textContent = '🔐';
+                    passInput.focus();
+                }, 2000);
+            }
+
+            setTimeout(() => {
+                const account = STORE_ACCOUNTS.find(
+                    acc => acc.username.toLowerCase() === username && acc.password === password
+                );
+
+                if (!account) {
+                    showLoginError('帳號或密碼錯誤');
+                    return;
+                }
+
+                const sessionPayload = {
+                    username: account.username,
+                    storeId: account.storeId,
+                    storeName: account.storeName,
+                    logoText: account.logoText,
+                    themeColor: account.themeColor,
+                    themeDark: account.themeDark,
+                    themeLight: account.themeLight,
+                    address: account.address,
+                    phone: account.phone,
+                    categories: account.categories,
+                    defaultMenu: account.defaultMenu,
+                    loginTime: new Date().toLocaleString('zh-TW', { hour12: false })
+                };
+
+                sessionStorage.setItem('pos_active_session', JSON.stringify(sessionPayload));
+                loginBtn.innerText = '認證成功';
+
+                setTimeout(() => {
+                    window.location.href = account.targetPage;
+                }, 600);
+            }, 600);
+        }
+    </script>
 </body>
 </html>
