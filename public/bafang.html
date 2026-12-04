@@ -646,121 +646,6 @@
         }
         .btn-modal-confirm:hover { background: #82170e; }
 
-        .modal-hero-icon {
-            font-size: 60px;
-            background: var(--primary-light);
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 12px auto;
-            box-shadow: inset 0 0 10px rgba(158, 28, 17, 0.1);
-        }
-
-        .graphic-section-title {
-            font-weight: 700;
-            font-size: 14px;
-            color: #475569;
-            margin: 16px 0 8px 0;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .graphic-options-grid {
-            display: grid;
-            grid-template-columns: repeat( auto-fit, minmax(80px, 1fr) );
-            gap: 8px;
-        }
-
-        .graphic-opt-card {
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 8px 4px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            background: #fff;
-            user-select: none;
-        }
-
-        .graphic-opt-card .opt-icon { font-size: 20px; display: block; margin-bottom: 2px; }
-        .graphic-opt-card .opt-text { font-size: 13px; font-weight: 600; color: #334155; }
-
-        .graphic-opt-card:hover { border-color: #cbd5e1; background: #f8fafc; }
-        .graphic-opt-card.selected {
-            border-color: var(--primary);
-            background: var(--primary-light);
-        }
-        .graphic-opt-card.selected .opt-text { color: var(--primary); font-weight: 700; }
-
-        .qty-picker-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            background: #f8fafc;
-            padding: 10px;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-            margin-bottom: 12px;
-        }
-        .btn-picker-qty {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: 1px solid #cbd5e1;
-            background: #fff;
-            font-size: 18px;
-            font-weight: bold;
-            color: var(--text-dark);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            transition: all 0.2s;
-        }
-        .btn-picker-qty:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-        .picker-qty-val { font-size: 20px; font-weight: 800; color: var(--primary); min-width: 45px; text-align: center; }
-
-        .preset-qty-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 6px;
-            margin-bottom: 8px;
-        }
-        .btn-preset-qty {
-            padding: 6px 0;
-            font-size: 13px;
-            font-weight: 600;
-            border: 1px solid #e2e8f0;
-            background: #fff;
-            border-radius: 8px;
-            cursor: pointer;
-            text-align: center;
-            color: #475569;
-            transition: all 0.2s;
-        }
-        .btn-preset-qty:hover, .btn-preset-qty.active {
-            background: var(--primary-light);
-            color: var(--primary);
-            border-color: var(--primary);
-            font-weight: 700;
-        }
-
-        .custom-item-tag {
-            font-size: 12px;
-            color: #64748b;
-            background: #f1f5f9;
-            padding: 2px 6px;
-            border-radius: 4px;
-            display: inline-block;
-            margin-top: 2px;
-        }
-
         /* 👥 「其他人點了什麼」及歷史紀錄表格專用樣式 */
         .history-modal-content {
             width: 95vw !important;
@@ -1574,7 +1459,7 @@
     </div>
 </div>
 
-<!-- 客製化 / 購物車 Modal 彈窗 -->
+<!-- 購物車 / 提示 Modal 彈窗 -->
 <div id="custom-modal" class="modal-overlay">
     <div class="modal-container">
         <div class="modal-header">
@@ -1975,10 +1860,6 @@ let customAlertCallback = null;
 let finalTotal = 0;
 let finalSummary = "";
 let globalEmployeesMap = {};
-
-let selectedSauce = "正常";
-let selectedSpicy = "不辣";
-let selectedQty = 5;
 
 let cutoffTimerInterval = null;
 let targetCutoffStr = null;
@@ -2809,7 +2690,7 @@ function formatDisplayTime(obj) {
     return '-';
 }
 
-/* ==================== 菜單與點餐邏輯 ==================== */
+/* ==================== 菜單與直接加入購物車邏輯 ==================== */
 function renderMenu(items) {
     const categories = [...new Set(items.map(i => i.category))];
     
@@ -2852,13 +2733,7 @@ function renderMenu(items) {
                 }
             };
             
-            let currentQty = 0;
-            Object.keys(cart).forEach(key => {
-                if (cart[key].baseName === item.name) {
-                    currentQty += cart[key].qty;
-                }
-            });
-
+            const currentQty = cart[item.name] ? cart[item.name].qty : 0;
             const unitText = item.unit ? ` / ${item.unit}` : '';
 
             card.innerHTML = `
@@ -2904,175 +2779,36 @@ function filterMenu() {
     renderMenu(currentFilteredItems);
 }
 
+// 移除備註彈窗，直接加入購物車
 function clickAddItem(name) {
     const item = menuItems.find(m => m.name === name);
     if (!item) return;
 
-    selectedSauce = "正常";
-    selectedSpicy = "不辣";
-    
     const isDumpling = (item.category === "鍋貼" || item.category === "水餃");
-    selectedQty = isDumpling ? 5 : 1;
+    const addQty = isDumpling ? 5 : 1;
 
-    let qtySectionHtml = "";
-    if (isDumpling) {
-        qtySectionHtml = `
-            <div class="graphic-section-title">🥟 請選擇購買數量 (顆)</div>
-            
-            <div class="preset-qty-grid">
-                <button class="btn-preset-qty active" onclick="setPresetQty(5, this)">5顆</button>
-                <button class="btn-preset-qty" onclick="setPresetQty(10, this)">10顆</button>
-                <button class="btn-preset-qty" onclick="setPresetQty(12, this)">12顆</button>
-                <button class="btn-preset-qty" onclick="setPresetQty(15, this)">15顆</button>
-                <button class="btn-preset-qty" onclick="setPresetQty(20, this)">20顆</button>
-            </div>
-
-            <div class="qty-picker-wrapper">
-                <button class="btn-picker-qty" onclick="adjustModalQty(-1)">-</button>
-                <span id="modal-qty-val" class="picker-qty-val">${selectedQty} 顆</span>
-                <button class="btn-picker-qty" onclick="adjustModalQty(1)">+</button>
-            </div>
-        `;
+    if (cart[item.name]) {
+        cart[item.name].qty += addQty;
+    } else {
+        cart[item.name] = {
+            key: item.name,
+            baseName: item.name,
+            price: item.price,
+            qty: addQty,
+            unit: item.unit || "份"
+        };
     }
 
-    let bodyHtml = `
-        <div class="modal-hero-icon">${item.icon || '🥟'}</div>
-        <div style="text-align:center; font-size:18px; font-weight:bold; color:var(--text-dark);">
-            ${item.name}
-        </div>
-        <div style="text-align:center; font-size:16px; font-weight:bold; color:var(--accent); margin-bottom:12px;">
-            $${item.price} ${item.unit ? '/ ' + item.unit : ''}
-        </div>
-        
-        ${qtySectionHtml}
-
-        <div class="graphic-section-title">🧂 配料 / 醬料設定</div>
-        <div class="graphic-options-grid">
-            <div class="graphic-opt-card selected" onclick="selectGraphicOption('sauce', '正常', this)">
-                <span class="opt-icon">✨</span>
-                <span class="opt-text">正常</span>
-            </div>
-            <div class="graphic-opt-card" onclick="selectGraphicOption('sauce', '加蔥', this)">
-                <span class="opt-icon">🧅</span>
-                <span class="opt-text">加蔥</span>
-            </div>
-            <div class="graphic-opt-card" onclick="selectGraphicOption('sauce', '加酸菜', this)">
-                <span class="opt-icon">🥬</span>
-                <span class="opt-text">加酸菜</span>
-            </div>
-            <div class="graphic-opt-card" onclick="selectGraphicOption('sauce', '都不加', this)">
-                <span class="opt-icon">🚫</span>
-                <span class="opt-text">都不加</span>
-            </div>
-        </div>
-
-        <div class="graphic-section-title">🌶️ 辣度選擇</div>
-        <div class="graphic-options-grid">
-            <div class="graphic-opt-card selected" onclick="selectGraphicOption('spicy', '不辣', this)">
-                <span class="opt-icon">🟢</span>
-                <span class="opt-text">不辣</span>
-            </div>
-            <div class="graphic-opt-card" onclick="selectGraphicOption('spicy', '微辣', this)">
-                <span class="opt-icon">🟡</span>
-                <span class="opt-text">微辣</span>
-            </div>
-            <div class="graphic-opt-card" onclick="selectGraphicOption('spicy', '小辣', this)">
-                <span class="opt-icon">🟠</span>
-                <span class="opt-text">小辣</span>
-            </div>
-            <div class="graphic-opt-card" onclick="selectGraphicOption('spicy', '中辣', this)">
-                <span class="opt-icon">🔴</span>
-                <span class="opt-text">中辣</span>
-            </div>
-            <div class="graphic-opt-card" onclick="selectGraphicOption('spicy', '大辣', this)">
-                <span class="opt-icon">🔥</span>
-                <span class="opt-text">大辣</span>
-            </div>
-        </div>
-    `;
-
-    showCustomModal({
-        title: "客製化餐點選項",
-        bodyHtml: bodyHtml,
-        confirmText: "加入購物車 🛒",
-        cancelText: "取消",
-        showCancel: true,
-        onConfirm: () => {
-            const unitPrice = item.price;
-            const customKey = `${item.name}|${selectedSauce}|${selectedSpicy}`;
-
-            if (cart[customKey]) {
-                cart[customKey].qty += selectedQty;
-            } else {
-                cart[customKey] = {
-                    key: customKey,
-                    baseName: item.name,
-                    price: unitPrice,
-                    qty: selectedQty,
-                    sauce: selectedSauce,
-                    spicy: selectedSpicy,
-                    unit: item.unit || "份"
-                };
-            }
-
-            renderCart();
-            renderMenu(currentFilteredItems);
-            closeModal();
-        }
-    });
-}
-
-function setPresetQty(num, element) {
-    selectedQty = num;
-    const qtyValEl = document.getElementById("modal-qty-val");
-    if (qtyValEl) {
-        qtyValEl.innerText = `${selectedQty} 顆`;
-    }
-    
-    const parent = element.parentElement;
-    parent.querySelectorAll('.btn-preset-qty').forEach(btn => btn.classList.remove('active'));
-    element.classList.add('active');
-}
-
-function adjustModalQty(delta) {
-    selectedQty += delta;
-    if (selectedQty < 1) selectedQty = 1;
-    
-    const qtyValEl = document.getElementById("modal-qty-val");
-    if (qtyValEl) {
-        qtyValEl.innerText = `${selectedQty} 顆`;
-    }
-
-    document.querySelectorAll('.btn-preset-qty').forEach(btn => {
-        const btnVal = parseInt(btn.innerText);
-        if (btnVal === selectedQty) {
-            btn.classList.add('active');
-        } else {
-            btn.classList.remove('active');
-        }
-    });
-}
-
-function selectGraphicOption(type, value, element) {
-    const parentContainer = element.parentElement;
-    parentContainer.querySelectorAll('.graphic-opt-card').forEach(el => el.classList.remove('selected'));
-    element.classList.add('selected');
-
-    if (type === 'sauce') {
-        selectedSauce = value;
-    } else if (type === 'spicy') {
-        selectedSpicy = value;
-    }
+    renderCart();
+    renderMenu(currentFilteredItems);
 }
 
 function removeOneBaseItem(baseName) {
-    const keys = Object.keys(cart).filter(k => cart[k].baseName === baseName);
-    if (keys.length === 0) return;
+    if (!cart[baseName]) return;
 
-    const lastKey = keys[keys.length - 1];
-    cart[lastKey].qty -= 1;
-    if (cart[lastKey].qty <= 0) {
-        delete cart[lastKey];
+    cart[baseName].qty -= 1;
+    if (cart[baseName].qty <= 0) {
+        delete cart[baseName];
     }
     renderCart();
     renderMenu(currentFilteredItems);
@@ -3090,7 +2826,7 @@ function renderCart() {
         totalCount += item.qty;
         const sub = item.qty * item.price;
         finalTotal += sub;
-        finalSummary += `${item.baseName}(${item.sauce}/${item.spicy})*${item.qty}${item.unit || ''} `;
+        finalSummary += `${item.baseName}*${item.qty}${item.unit || ''} `;
     });
 
     const badgeEl = document.getElementById("cart-badge");
@@ -3166,7 +2902,6 @@ function renderModalCartList() {
         div.innerHTML = `
             <div style="flex:1; padding-right: 8px;">
                 <div style="font-weight:600; font-size:14px; color:#1e293b;">${item.baseName}</div>
-                <div class="custom-item-tag">🧂 ${item.sauce} | 🌶️ ${item.spicy}</div>
                 <div style="color:var(--accent); font-weight:700; font-size:13px; margin-top:2px;">單價 $${item.price} / 小計 $${sub}</div>
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
@@ -3287,7 +3022,7 @@ async function submitOrderToServer() {
                 category: "food",
                 type: "food",
                 meal: `八方雲集：${finalSummary.trim()}`,
-                spicy: "依餐點選擇",
+                spicy: "無",
                 total: finalTotal,
                 note: `總計：$${finalTotal}`
             };
