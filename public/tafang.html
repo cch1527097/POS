@@ -348,7 +348,6 @@
             font-size: 24px;
             border: 1px solid #f1f5f9;
             flex-shrink: 0;
-            cursor: pointer;
             position: relative;
             user-select: none;
         }
@@ -359,29 +358,6 @@
         .action-zone { display: flex; align-items: center; gap: 8px; }
         .btn-qty { background: #f1f5f9; border: none; color: var(--text-dark); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; user-select: none; }
         .btn-qty:hover { background: var(--primary); color: white; }
-
-        .opt-group { margin-top: 12px; }
-        .opt-group label { font-weight: 600; display: block; margin-top: 14px; margin-bottom: 8px; font-size: 14px; color: var(--text-dark); }
-        .opt-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-        .opt-btn {
-            padding: 8px 14px;
-            font-size: 13px;
-            font-weight: 600;
-            border: 1px solid var(--border-color);
-            background: #f8fafc;
-            color: #475569;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            user-select: none;
-        }
-        .opt-btn:hover { background: #f1f5f9; }
-        .opt-btn.active {
-            background: var(--primary);
-            color: #ffffff;
-            border-color: var(--primary);
-            box-shadow: 0 2px 6px rgba(139, 0, 0, 0.25);
-        }
 
         /* ==================== 懸浮按鈕群 & 截止時間懸浮元件 (電腦預設) ==================== */
         .fab-container {
@@ -588,8 +564,6 @@
 
         .btn-modal-confirm { background: var(--primary); border: none; color: white; padding: 8px 16px; font-size: 14px; font-weight: 600; border-radius: 8px; cursor: pointer; }
         .btn-modal-confirm:hover { background: #5c0000; }
-
-        .custom-item-tag { font-size: 12px; color: #64748b; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 2px; }
 
         /* 👥 「其他人點了什麼」與「曾點過」表格專用樣式 */
         .history-modal-content { width: 95vw !important; max-width: 1050px !important; max-height: 88vh !important; }
@@ -1353,7 +1327,7 @@
     </div>
 </div>
 
-<!-- 客製化 / 購物車 Modal 彈窗 -->
+<!-- 購物車 / 訂單確認 Modal 彈窗 -->
 <div id="custom-modal" class="modal-overlay">
     <div class="modal-container">
         <div class="modal-header">
@@ -1634,7 +1608,6 @@ const branchUrls = {
 };
 
 function goBack() {
-    // 點擊「離開點餐」：使用 replace 替換當前頁面歷史紀錄退回 index.html
     window.location.replace('index.html');
 }
 
@@ -1648,7 +1621,6 @@ function goDrinkPage() {
     window.location.replace('index.html');
 }
 
-// 攔截瀏覽器快取 (BFCache) 與上一頁載入
 window.addEventListener('pageshow', function (event) {
     if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
         checkAccess();
@@ -1741,9 +1713,6 @@ let cutoffTimerInterval = null;
 let targetCutoffStr = null;
 let targetCutoffDateStr = null;
 let isExpiredFlag = false;
-
-let selectedUdon = "白飯";
-let selectedSpicy = "正常";
 
 // ==================== 1. 權限檢查與登入資訊同步機制 ====================
 function checkAccess() {
@@ -1852,7 +1821,6 @@ async function syncPricesFromBackend() {
 
     if (!stores || !Array.isArray(stores)) return;
 
-    // 比對「滿座」或「燒肉」關鍵字
     const storeTarget = stores.find(s => s.name && (s.name.includes('滿座') || s.name.includes('燒肉')));
     if (!storeTarget || !storeTarget.items || storeTarget.items.length === 0) return;
 
@@ -2547,7 +2515,7 @@ function formatDisplayTime(obj) {
     return '-';
 }
 
-/* ==================== 菜單與點餐邏輯 ==================== */
+/* ==================== 菜單與點餐邏輯 (已移除客製選項，直接加入購物車) ==================== */
 function renderMenu(items) {
     const categories = [...new Set(items.map(i => i.category))];
     
@@ -2635,86 +2603,25 @@ function filterMenu() {
     renderMenu(currentFilteredItems);
 }
 
-function selectOption(group, value, btnEl) {
-    const parent = btnEl.parentElement;
-    parent.querySelectorAll('.opt-btn').forEach(btn => btn.classList.remove('active'));
-    btnEl.classList.add('active');
-
-    if (group === 'udon') {
-        selectedUdon = value;
-    } else if (group === 'spicy') {
-        selectedSpicy = value;
-    }
-}
-
 function clickAddItem(name) {
     const item = menuItems.find(m => m.name === name);
     if (!item) return;
 
-    let showUdonOption = item.category === "咖哩飯";
-    selectedUdon = "白飯";
-    selectedSpicy = "正常";
+    const customKey = item.name;
 
-    let bodyHtml = `
-        <div style="text-align:center; font-size:18px; font-weight:bold; margin-bottom:12px; color:var(--primary);">
-            ${item.icon || '🍱'} ${item.name} ($${item.price})
-        </div>
-        
-        <div class="opt-group">
-            ${showUdonOption ? `
-            <label>🍜 主食變更</label>
-            <div class="opt-buttons">
-                <button type="button" class="opt-btn active" onclick="selectOption('udon', '白飯', this)">白飯</button>
-                <button type="button" class="opt-btn" onclick="selectOption('udon', '換烏龍麵 (+15元)', this)">換烏龍麵 (+15元)</button>
-            </div>
-            ` : ''}
+    if (cart[customKey]) {
+        cart[customKey].qty += 1;
+    } else {
+        cart[customKey] = {
+            key: customKey,
+            baseName: item.name,
+            price: item.price,
+            qty: 1
+        };
+    }
 
-            <label>🧅 蔥 / 洋蔥調整</label>
-            <div class="opt-buttons">
-                <button type="button" class="opt-btn active" onclick="selectOption('spicy', '正常', this)">正常</button>
-                <button type="button" class="opt-btn" onclick="selectOption('spicy', '不要蔥', this)">不要蔥</button>
-                <button type="button" class="opt-btn" onclick="selectOption('spicy', '不要洋蔥', this)">不要洋蔥</button>
-                <button type="button" class="opt-btn" onclick="selectOption('spicy', '蔥與洋蔥都不加', this)">蔥與洋蔥都不加</button>
-            </div>
-        </div>
-    `;
-
-    showCustomModal({
-        title: "請選擇餐點客製化選項",
-        bodyHtml: bodyHtml,
-        confirmText: "加入購物車",
-        cancelText: "取消",
-        showCancel: true,
-        onConfirm: () => {
-            const udonOpt = showUdonOption ? selectedUdon : "白飯";
-            const spicy = selectedSpicy;
-
-            let addPrice = 0;
-            if (udonOpt.includes("+15元")) {
-                addPrice = 15;
-            }
-
-            const unitPrice = item.price + addPrice;
-            const customKey = `${item.name}|${udonOpt}|${spicy}`;
-
-            if (cart[customKey]) {
-                cart[customKey].qty += 1;
-            } else {
-                cart[customKey] = {
-                    key: customKey,
-                    baseName: item.name,
-                    price: unitPrice,
-                    qty: 1,
-                    rice: udonOpt,
-                    spicy: spicy
-                };
-            }
-
-            renderCart();
-            renderMenu(currentFilteredItems);
-            closeModal();
-        }
-    });
+    renderCart();
+    renderMenu(currentFilteredItems);
 }
 
 function removeOneBaseItem(baseName) {
@@ -2742,7 +2649,7 @@ function renderCart() {
         totalCount += item.qty;
         const sub = item.qty * item.price;
         finalTotal += sub;
-        finalSummary += `${item.baseName}(${item.rice}/${item.spicy})*${item.qty} `;
+        finalSummary += `${item.baseName}*${item.qty} `;
     });
 
     const badgeEl = document.getElementById("cart-badge");
@@ -2816,7 +2723,6 @@ function renderModalCartList() {
         div.innerHTML = `
             <div style="flex:1; padding-right: 8px;">
                 <div style="font-weight:600; font-size:14px;">${item.baseName}</div>
-                <div class="custom-item-tag">🍚 ${item.rice} | 🧅 ${item.spicy}</div>
                 <div style="color:var(--accent); font-weight:700; font-size:13px; margin-top:2px;">單價 $${item.price} / 小計 $${sub}</div>
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
