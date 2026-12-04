@@ -307,6 +307,7 @@
             align-items: center;
             box-shadow: 0 2px 5px rgba(0,0,0,0.01);
             transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
         }
         .item-card:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.05); }
         .item-info { flex: 1; padding-right: 12px; display: flex; flex-direction: column; height: 100%; justify-content: space-between; }
@@ -336,34 +337,6 @@
         .action-zone { display: flex; align-items: center; gap: 8px; }
         .btn-qty { background: #f1f5f9; border: none; color: var(--text-dark); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; user-select: none; }
         .btn-qty:hover { background: var(--primary); color: white; }
-
-        /* 圖形化選項按鈕樣式 */
-        .option-group-title { font-weight: 600; margin-top: 14px; margin-bottom: 8px; font-size: 14px; color: var(--text-dark); }
-        .option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
-        .opt-btn {
-            background: #f8fafc;
-            border: 1.5px solid var(--border-color);
-            border-radius: 10px;
-            padding: 10px 8px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            user-select: none;
-        }
-        .opt-btn .opt-icon { font-size: 20px; }
-        .opt-btn .opt-text { font-size: 13px; font-weight: 600; color: #334155; }
-        .opt-btn:hover { border-color: var(--accent); background: #fff; }
-        .opt-btn.selected {
-            border-color: var(--primary);
-            background: var(--primary-light);
-            box-shadow: 0 0 0 2px var(--primary-light);
-        }
-        .opt-btn.selected .opt-text { color: var(--primary); }
 
         /* ==================== 優惠訊息橫條樣式 ==================== */
         .promo-banner {
@@ -661,16 +634,6 @@
             cursor: pointer;
         }
         .btn-modal-confirm:hover { background: #b04300; }
-
-        .custom-item-tag {
-            font-size: 12px;
-            color: #64748b;
-            background: #f1f5f9;
-            padding: 2px 6px;
-            border-radius: 4px;
-            display: inline-block;
-            margin-top: 2px;
-        }
 
         /* 👥 「其他人點了什麼」與「曾點過」表格專用樣式 */
         .history-modal-content {
@@ -1440,7 +1403,7 @@
     </div>
 </div>
 
-<!-- 客製化 / 購物車 Modal 彈窗 -->
+<!-- 購物車 / 提示 Modal 彈窗 -->
 <div id="custom-modal" class="modal-overlay">
     <div class="modal-container">
         <div class="modal-header">
@@ -1721,7 +1684,6 @@ const branchUrls = {
 };
 
 function goBack() {
-    // 點擊「離開點餐」：使用 replace 替換當前頁面歷史紀錄退回 index.html
     window.location.replace('index.html');
 }
 
@@ -1761,11 +1723,6 @@ let currentCardId = null;
 let currentFilteredItems = [...menuItems];
 let searchDebounceTimer = null;
 let customAlertCallback = null;
-
-// 選項暫存變數
-let selectedRice = "正常";
-let selectedVegCount = 0; // 加菜份數累計 (可複選/加選多份)
-let selectedSideItem = "照燒豬 (單點)";
 
 let finalTotal = 0;
 let finalSummary = "";
@@ -2615,13 +2572,13 @@ function renderMenu(items) {
         items.filter(i => i.category === cat).forEach(item => {
             const card = document.createElement("div");
             card.className = "item-card";
-            
-            let currentQty = 0;
-            Object.keys(cart).forEach(key => {
-                if (cart[key].baseName === item.name) {
-                    currentQty += cart[key].qty;
+            card.onclick = (e) => {
+                if (e.target.tagName !== 'BUTTON') {
+                    clickAddItem(item.name);
                 }
-            });
+            };
+            
+            const currentQty = cart[item.name] ? cart[item.name].qty : 0;
 
             const isUrl = item.icon && item.icon.startsWith('http');
             const imgHtml = isUrl 
@@ -2640,9 +2597,9 @@ function renderMenu(items) {
                     ${currentQty > 0 ? `<div style="position:absolute; top:4px; right:4px; background:var(--accent); color:white; font-size:11px; font-weight:bold; border-radius:10px; padding:2px 6px; z-index:2;">${currentQty}</div>` : ''}
                 </div>
                 <div class="action-zone" style="margin-left: 10px;">
-                    <button class="btn-qty" onclick="removeOneBaseItem('${item.name}')">-</button>
+                    <button class="btn-qty" onclick="event.stopPropagation(); removeOneBaseItem('${item.name}')">-</button>
                     <span class="qty-num">${currentQty}</span>
-                    <button class="btn-qty" onclick="clickAddItem('${item.name}')">+</button>
+                    <button class="btn-qty" onclick="event.stopPropagation(); clickAddItem('${item.name}')">+</button>
                 </div>
             `;
             grid.appendChild(card);
@@ -2671,137 +2628,31 @@ function filterMenu() {
     renderMenu(currentFilteredItems);
 }
 
-// 選項切換邏輯
-function selectRiceOption(el, val) {
-    el.parentElement.querySelectorAll('.opt-btn').forEach(btn => btn.classList.remove('selected'));
-    el.classList.add('selected');
-    selectedRice = val;
-}
-
-function selectVegOption(el, count) {
-    el.parentElement.querySelectorAll('.opt-btn').forEach(btn => btn.classList.remove('selected'));
-    el.classList.add('selected');
-    selectedVegCount = count;
-}
-
-function selectSideOption(el, val) {
-    el.parentElement.querySelectorAll('.opt-btn').forEach(btn => btn.classList.remove('selected'));
-    el.classList.add('selected');
-    selectedSideItem = val;
-}
-
 function clickAddItem(name) {
     const item = menuItems.find(m => m.name === name);
     if (!item) return;
 
-    // 單點主菜不需彈出飯量與客製選項
-    if (item.category === "主菜單點") {
-        const customKey = `${item.name}|正常`;
-        if (cart[customKey]) {
-            cart[customKey].qty += 1;
-        } else {
-            cart[customKey] = {
-                key: customKey,
-                baseName: item.name,
-                price: item.price,
-                qty: 1,
-                option: "正常"
-            };
-        }
-        renderCart();
-        renderMenu(currentFilteredItems);
-        return;
+    if (cart[item.name]) {
+        cart[item.name].qty += 1;
+    } else {
+        cart[item.name] = {
+            key: item.name,
+            baseName: item.name,
+            price: item.price || 0,
+            qty: 1
+        };
     }
 
-    // 重設客製化選項預設值
-    selectedRice = "正常";
-    selectedVegCount = 0;
-    selectedSideItem = "照燒豬 (單點)";
-
-    let bodyHtml = `
-        <div style="text-align:center; font-size:18px; font-weight:bold; margin-bottom:12px; color:var(--primary);">
-            ${item.name} ($${item.price})
-        </div>
-    `;
-
-    bodyHtml += `
-        <div class="option-group-title">🍚 飯量選擇 (單選)</div>
-        <div class="option-grid" style="grid-template-columns: repeat(2, 1fr);">
-            <div class="opt-btn selected" onclick="selectRiceOption(this, '正常')">
-                <span class="opt-icon">👌</span>
-                <span class="opt-text">正常</span>
-            </div>
-            <div class="opt-btn" onclick="selectRiceOption(this, '半飯')">
-                <span class="opt-icon">🥣</span>
-                <span class="opt-text">半飯</span>
-            </div>
-        </div>
-
-        <div class="option-group-title">🥬 加菜服務 (可複選/多份)</div>
-        <div class="option-grid" style="grid-template-columns: repeat(3, 1fr);">
-            <div class="opt-btn selected" onclick="selectVegOption(this, 0)">
-                <span class="opt-icon">❌</span>
-                <span class="opt-text">不加菜</span>
-            </div>
-            <div class="opt-btn" onclick="selectVegOption(this, 1)">
-                <span class="opt-icon">🥦</span>
-                <span class="opt-text">加菜 1份 (+10)</span>
-            </div>
-            <div class="opt-btn" onclick="selectVegOption(this, 2)">
-                <span class="opt-icon">🥦🥦</span>
-                <span class="opt-text">加菜 2份 (+20)</span>
-            </div>
-        </div>
-    `;
-
-    showCustomModal({
-        title: "請選擇餐點客製化選項",
-        bodyHtml: bodyHtml,
-        confirmText: "加入購物車",
-        cancelText: "取消",
-        showCancel: true,
-        onConfirm: () => {
-            let optionParts = [];
-
-            if (selectedRice !== "正常") {
-                optionParts.push(selectedRice);
-            }
-
-            if (selectedVegCount > 0) {
-                optionParts.push(`加菜x${selectedVegCount}(+${selectedVegCount * 10}元)`);
-            }
-
-            const optStr = optionParts.length > 0 ? optionParts.join('/') : "正常";
-            const unitPrice = item.price + (selectedVegCount * 10);
-            const customKey = `${item.name}|${optStr}`;
-
-            if (cart[customKey]) {
-                cart[customKey].qty += 1;
-            } else {
-                cart[customKey] = {
-                    key: customKey,
-                    baseName: item.name,
-                    price: unitPrice,
-                    qty: 1,
-                    option: optStr
-                };
-            }
-
-            renderCart();
-            renderMenu(currentFilteredItems);
-            closeModal();
-        }
-    });
+    renderCart();
+    renderMenu(currentFilteredItems);
 }
 
 function removeOneBaseItem(baseName) {
-    const keys = Object.keys(cart).filter(k => cart[k].baseName === baseName);
-    if (keys.length === 0) return;
+    if (!cart[baseName]) return;
 
-    const lastKey = keys[keys.length - 1];
-    cart[lastKey].qty -= 1;
-    if (cart[lastKey].qty <= 0) {
-        delete cart[lastKey];
+    cart[baseName].qty -= 1;
+    if (cart[baseName].qty <= 0) {
+        delete cart[baseName];
     }
     renderCart();
     renderMenu(currentFilteredItems);
@@ -2819,12 +2670,7 @@ function renderCart() {
         totalCount += item.qty;
         const sub = item.qty * item.price;
         finalTotal += sub;
-        
-        let details = [];
-        if (item.option && item.option !== "正常") details.push(item.option);
-        
-        const detailStr = details.length > 0 ? `(${details.join('/')})` : '';
-        finalSummary += `${item.baseName}${detailStr}*${item.qty} `;
+        finalSummary += `${item.baseName}*${item.qty} `;
     });
 
     const badgeEl = document.getElementById("cart-badge");
@@ -2896,14 +2742,10 @@ function renderModalCartList() {
         const sub = item.qty * item.price;
         const div = document.createElement("div");
         div.className = "cart-item";
-        
-        let tags = [];
-        if (item.option && item.option !== "正常") tags.push(`⚙️ ${item.option}`);
 
         div.innerHTML = `
             <div style="flex:1; padding-right: 8px;">
                 <div style="font-weight:600; font-size:14px;">${item.baseName}</div>
-                ${tags.length > 0 ? `<div class="custom-item-tag">${tags.join(' | ')}</div>` : ''}
                 <div style="color:var(--accent); font-weight:700; font-size:13px; margin-top:2px;">單價 $${item.price} / 小計 $${sub}</div>
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
