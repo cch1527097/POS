@@ -189,9 +189,10 @@
     </footer>
 
 <script>
-    // ==================== 帳號與對應店家設定檔 ====================
-    const STORE_ACCOUNTS = {
-        "admin": {
+    // ==================== 帳號與對應店家設定檔（陣列格式，支援同帳號不同密碼） ====================
+    const STORE_ACCOUNTS = [
+        {
+            username: "admin",
             password: "a1234",
             storeId: "store_70",
             storeName: "阿龍排骨便當",
@@ -221,7 +222,8 @@
                 { name: "控肉飯", price: 70, category: "飯類（無菜）", icon: "🥘" }
             ]
         },
-        "admin": {
+        {
+            username: "admin",
             password: "b1234",
             storeId: "store_71",
             storeName: "彰化爌肉飯總店",
@@ -243,7 +245,8 @@
                 { name: "滷鴨蛋", price: 15, category: "湯品小菜", icon: "🥚" }
             ]
         },
-        "admin": {
+        {
+            username: "admin",
             password: "c1234",
             storeId: "store_72",
             storeName: "鹿港古早味麵線糊",
@@ -263,23 +266,27 @@
                 { name: "手工肉包", price: 25, category: "點心飲品", icon: "🥟" }
             ]
         }
-    };
+    ];
 
     function handleLogin(event) {
         event.preventDefault();
         const username = document.getElementById('username').value.trim().toLowerCase();
-        const password = document.getElementById('password').value;
+        const password = document.getElementById('password').value.trim();
         const errorBox = document.getElementById('loginError');
 
-        const account = STORE_ACCOUNTS[username];
-        if (!account || account.password !== password) {
+        // 同時比對帳號與密碼，找出對應店家
+        const account = STORE_ACCOUNTS.find(
+            acc => acc.username.toLowerCase() === username && acc.password === password
+        );
+
+        if (!account) {
             errorBox.textContent = "帳號或密碼錯誤，請重新確認！";
             errorBox.style.display = "block";
             return;
         }
 
         const sessionPayload = {
-            username: username,
+            username: account.username,
             storeId: account.storeId,
             storeName: account.storeName,
             logoText: account.logoText,
