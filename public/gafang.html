@@ -369,46 +369,6 @@
         .btn-qty { background: #f1f5f9; border: none; color: var(--text-dark); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; user-select: none; }
         .btn-qty:hover { background: var(--primary); color: white; }
 
-        /* 圖形化選項卡片樣式 */
-        .opt-group { margin-top: 14px; }
-        .opt-group label { font-weight: 700; display: block; margin-bottom: 8px; font-size: 14px; color: var(--text-dark); }
-        
-        .chip-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-            gap: 8px;
-        }
-        
-        .chip-btn {
-            border: 2px solid var(--border-color);
-            background: #f8fafc;
-            border-radius: 10px;
-            padding: 8px 4px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-dark);
-            cursor: pointer;
-            text-align: center;
-            transition: all 0.2s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            user-select: none;
-        }
-
-        .chip-btn:hover {
-            border-color: #cbd5e1;
-            background: #fff;
-        }
-
-        .chip-btn.selected {
-            border-color: var(--primary);
-            background: var(--primary-light);
-            color: var(--primary);
-            box-shadow: 0 2px 6px rgba(139, 0, 0, 0.15);
-        }
-
         /* ==================== 懸浮按鈕群 & 截止時間懸浮元件 (電腦預設) ==================== */
         .fab-container {
             position: fixed;
@@ -691,16 +651,6 @@
             cursor: pointer;
         }
         .btn-modal-confirm:hover { background: #6b0000; }
-
-        .custom-item-tag {
-            font-size: 12px;
-            color: #64748b;
-            background: #f1f5f9;
-            padding: 2px 6px;
-            border-radius: 4px;
-            display: inline-block;
-            margin-top: 2px;
-        }
 
         /* 👥 「其他人點了什麼」及歷史紀錄表格專用樣式 */
         .history-modal-content {
@@ -1515,7 +1465,7 @@
     </div>
 </div>
 
-<!-- 客製化 / 購物車 Modal 彈窗 -->
+<!-- 購物車 / 提示 Modal 彈窗 -->
 <div id="custom-modal" class="modal-overlay">
     <div class="modal-container">
         <div class="modal-header">
@@ -1833,10 +1783,6 @@ let currentCardId = null;
 let currentFilteredItems = [...menuItems];
 let searchDebounceTimer = null;
 let customAlertCallback = null;
-
-let selectedCilantro = "加香菜";
-let selectedSpicy = "不辣";
-let selectedNote = "無";
 
 let finalTotal = 0;
 let finalSummary = "";
@@ -2723,12 +2669,7 @@ function renderMenu(items) {
                 }
             };
             
-            let currentQty = 0;
-            Object.keys(cart).forEach(key => {
-                if (cart[key].baseName === item.name) {
-                    currentQty += cart[key].qty;
-                }
-            });
+            const currentQty = cart[item.name] ? cart[item.name].qty : 0;
 
             const isImgUrl = item.icon && (item.icon.startsWith('http://') || item.icon.startsWith('https://'));
             const imgContent = isImgUrl 
@@ -2784,112 +2725,27 @@ function clickAddItem(name) {
     const item = menuItems.find(m => m.name === name);
     if (!item) return;
 
-    selectedCilantro = "加香菜";
-    selectedSpicy = "不辣";
-    selectedNote = "無";
-
-    const isImgUrl = item.icon && (item.icon.startsWith('http://') || item.icon.startsWith('https://'));
-    const modalIconHtml = isImgUrl 
-        ? `<img src="${item.icon}" alt="${item.name}" style="width:70px; height:70px; object-fit:cover; border-radius:12px; margin-bottom:8px;">`
-        : `<div style="font-size: 40px; margin-bottom: 4px;">${item.icon || '🍲'}</div>`;
-
-    const isNoodle = item.name.includes("麵線糊") || item.name.includes("炒麵");
-
-    let bodyHtml = `
-        <div style="text-align:center; margin-bottom:16px;">
-            ${modalIconHtml}
-            <div style="font-size:18px; font-weight:bold; color:var(--primary);">${item.name}</div>
-            <div style="font-size:16px; font-weight:bold; color:var(--accent); margin-top:2px;">$${item.price}</div>
-        </div>
-    `;
-
-    if (isNoodle) {
-        bodyHtml += `
-            <div class="opt-group">
-                <label>🌿 香菜需求</label>
-                <div class="chip-grid" style="grid-template-columns: repeat(2, 1fr);">
-                    <div class="chip-btn selected" onclick="selectChip('cilantro', '加香菜', this)">加香菜</div>
-                    <div class="chip-btn" onclick="selectChip('cilantro', '不要香菜', this)">不要香菜</div>
-                </div>
-            </div>
-
-            <div class="opt-group">
-                <label>🌶️ 辣度需求</label>
-                <div class="chip-grid">
-                    <div class="chip-btn selected" onclick="selectChip('spicy', '不辣', this)">不辣</div>
-                    <div class="chip-btn" onclick="selectChip('spicy', '微辣', this)">微辣</div>
-                    <div class="chip-btn" onclick="selectChip('spicy', '小辣', this)">小辣</div>
-                    <div class="chip-btn" onclick="selectChip('spicy', '中辣', this)">中辣</div>
-                    <div class="chip-btn" onclick="selectChip('spicy', '大辣', this)">大辣</div>
-                </div>
-            </div>
-        `;
+    if (cart[item.name]) {
+        cart[item.name].qty += 1;
     } else {
-        bodyHtml += `
-            <div class="opt-group">
-                <label>📝 備註需求</label>
-                <div class="chip-grid">
-                    <div class="chip-btn selected" onclick="selectChip('note', '無', this)">無特殊需求</div>
-                    <div class="chip-btn" onclick="selectChip('note', '加辣', this)">加辣</div>
-                    <div class="chip-btn" onclick="selectChip('note', '外帶分開裝', this)">外帶分開裝</div>
-                </div>
-            </div>
-        `;
+        cart[item.name] = {
+            key: item.name,
+            baseName: item.name,
+            price: item.price || 0,
+            qty: 1
+        };
     }
 
-    showCustomModal({
-        title: "請選擇餐點客製化選項",
-        bodyHtml: bodyHtml,
-        confirmText: "加入購物車",
-        cancelText: "取消",
-        showCancel: true,
-        onConfirm: () => {
-            const customKey = `${item.name}|${selectedCilantro}|${selectedSpicy}|${selectedNote}`;
-
-            if (cart[customKey]) {
-                cart[customKey].qty += 1;
-            } else {
-                cart[customKey] = {
-                    key: customKey,
-                    baseName: item.name,
-                    price: item.price,
-                    qty: 1,
-                    cilantro: selectedCilantro,
-                    spicy: selectedSpicy,
-                    note: selectedNote,
-                    isNoodle: isNoodle
-                };
-            }
-
-            renderCart();
-            renderMenu(currentFilteredItems);
-            closeModal();
-        }
-    });
-}
-
-function selectChip(type, value, element) {
-    const parent = element.parentElement;
-    parent.querySelectorAll('.chip-btn').forEach(btn => btn.classList.remove('selected'));
-    element.classList.add('selected');
-
-    if (type === 'cilantro') {
-        selectedCilantro = value;
-    } else if (type === 'spicy') {
-        selectedSpicy = value;
-    } else if (type === 'note') {
-        selectedNote = value;
-    }
+    renderCart();
+    renderMenu(currentFilteredItems);
 }
 
 function removeOneBaseItem(baseName) {
-    const keys = Object.keys(cart).filter(k => cart[k].baseName === baseName);
-    if (keys.length === 0) return;
+    if (!cart[baseName]) return;
 
-    const lastKey = keys[keys.length - 1];
-    cart[lastKey].qty -= 1;
-    if (cart[lastKey].qty <= 0) {
-        delete cart[lastKey];
+    cart[baseName].qty -= 1;
+    if (cart[baseName].qty <= 0) {
+        delete cart[baseName];
     }
     renderCart();
     renderMenu(currentFilteredItems);
@@ -2907,18 +2763,7 @@ function renderCart() {
         totalCount += item.qty;
         const sub = item.qty * item.price;
         finalTotal += sub;
-        
-        let optText = "";
-        if (item.isNoodle) {
-            let opts = [];
-            if (item.cilantro) opts.push(item.cilantro);
-            if (item.spicy && item.spicy !== "不辣") opts.push(item.spicy);
-            optText = opts.length > 0 ? opts.join(",") : "標準";
-        } else {
-            optText = item.note !== "無" ? item.note : "標準";
-        }
-
-        finalSummary += `${item.baseName}(${optText})*${item.qty} `;
+        finalSummary += `${item.baseName}*${item.qty} `;
     });
 
     const badgeEl = document.getElementById("cart-badge");
@@ -2992,17 +2837,9 @@ function renderModalCartList() {
         const div = document.createElement("div");
         div.className = "cart-item";
 
-        let optTag = "";
-        if (item.isNoodle) {
-            optTag = `🌿 ${item.cilantro} | 🌶️ 辣度: ${item.spicy}`;
-        } else {
-            optTag = `📌 備註: ${item.note}`;
-        }
-
         div.innerHTML = `
             <div style="flex:1; padding-right: 8px;">
                 <div style="font-weight:600; font-size:14px;">${item.baseName}</div>
-                <div class="custom-item-tag">${optTag}</div>
                 <div style="color:var(--accent); font-weight:700; font-size:13px; margin-top:2px;">單價 $${item.price} / 小計 $${sub}</div>
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
@@ -3123,7 +2960,6 @@ async function submitOrderToServer() {
                 category: "food",
                 type: "food",
                 meal: `徊香麵線糊：${finalSummary.trim()}`,
-                spicy: "依餐點選擇",
                 total: finalTotal,
                 note: `總計：$${finalTotal}`
             };
