@@ -1387,7 +1387,7 @@
         <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
             <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 3-3.87"></path>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
             <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
         </svg>
         <span class="fab-text">他人點餐</span>
@@ -1749,6 +1749,12 @@ window.addEventListener('pageshow', function (event) {
         checkAccess();
     }
 });
+
+// 補上分類副標題設定，解決 categorySubtitles is not defined 錯誤
+const categorySubtitles = {
+    "招牌便當": "均附精選配菜",
+    "飯類（無菜）": "純主菜與白飯"
+};
 
 const menuItems = [
     // === 1. 招牌便當 ===
