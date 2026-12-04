@@ -334,6 +334,7 @@
             align-items: center;
             box-shadow: 0 2px 5px rgba(0,0,0,0.01);
             transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
         }
         .item-card:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.05); }
         .item-info { flex: 1; padding-right: 12px; display: flex; flex-direction: column; height: 100%; justify-content: space-between; }
@@ -364,39 +365,6 @@
         .action-zone { display: flex; align-items: center; gap: 8px; }
         .btn-qty { background: #f1f5f9; border: none; color: var(--text-dark); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; user-select: none; }
         .btn-qty:hover { background: var(--primary); color: white; }
-
-        /* 圖形化選項卡片 */
-        .opt-group { margin-top: 14px; }
-        .opt-group label { font-weight: 700; display: block; margin-bottom: 8px; font-size: 14px; color: var(--text-dark); }
-        .opt-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
-            gap: 8px;
-        }
-        .opt-chip {
-            border: 1.5px solid #e2e8f0;
-            background: #f8fafc;
-            color: #2c3e50;
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 600;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            user-select: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .opt-chip:hover { border-color: #cbd5e1; background: #fff; }
-        .opt-chip.active {
-            border-color: var(--primary);
-            background: var(--primary-light);
-            color: var(--primary);
-            font-weight: 800;
-            box-shadow: 0 2px 6px rgba(139, 0, 0, 0.12);
-        }
 
         /* ==================== 懸浮按鈕群 & 截止時間懸浮元件 (電腦預設) ==================== */
         .fab-container {
@@ -674,16 +642,6 @@
             cursor: pointer;
         }
         .btn-modal-confirm:hover { background: #6b0000; }
-
-        .custom-item-tag {
-            font-size: 12px;
-            color: #64748b;
-            background: #f1f5f9;
-            padding: 2px 6px;
-            border-radius: 4px;
-            display: inline-block;
-            margin-top: 2px;
-        }
 
         /* 👥 「其他人點了什麼」與「曾點過」表格專用樣式 */
         .history-modal-content {
@@ -1510,7 +1468,7 @@
     </div>
 </div>
 
-<!-- 客製化 / 購物車 Modal 彈窗 -->
+<!-- 購物車 / 提示 Modal 彈窗 -->
 <div id="custom-modal" class="modal-overlay">
     <div class="modal-container">
         <div class="modal-header">
@@ -1817,7 +1775,7 @@ window.addEventListener('pageshow', function (event) {
 
 const menuItems = [
     // === 飽胃主食類系列 ===
-    {id: 1, name: "日式炒烏龍麵", price: 85, category: "飽胃主食類", icon:"🍜", hasSoupOption: true},
+    {id: 1, name: "日式炒烏龍麵", price: 85, category: "飽胃主食類", icon:"🍜"},
     {id: 2, name: "黃金魚炒飯", price: 85, category: "飽胃主食類", icon:"🍙"},
     {id: 3, name: "蝦仁炒飯", price: 85, category: "飽胃主食類", icon:"🍤"},
     {id: 4, name: "肉絲炒飯", price: 80, category: "飽胃主食類", icon:"🍖"},
@@ -1829,44 +1787,44 @@ const menuItems = [
     // 精選小菜與飲品
     {id: 9, name: "蒜泥肉片", price: 55, category: "精選小菜與飲品", icon:"🍖"},
     {id: 10, name: "起司燒肉", price: 75, category: "精選小菜與飲品", icon:"🍖"},
-    {id: 11, name: "豬舌", price: 40, category: "精選小菜與飲品", icon:"🐷", hasSoupOption: true},
-    {id: 12, name: "粉腸", price: 40, category: "精選小菜與飲品", icon:"🐷", hasSoupOption: true},
-    {id: 13, name: "骨仔肉", price: 40, category: "精選小菜與飲品", icon:"🐷", hasSoupOption: true},
+    {id: 11, name: "豬舌", price: 40, category: "精選小菜與飲品", icon:"🐷"},
+    {id: 12, name: "粉腸", price: 40, category: "精選小菜與飲品", icon:"🐷"},
+    {id: 13, name: "骨仔肉", price: 40, category: "精選小菜與飲品", icon:"🐷"},
     {id: 14, name: "蛋花湯", price: 40, category: "精選小菜與飲品", icon:"🥚"},
     {id: 15, name: "烏龍茶", price: 35, category: "精選小菜與飲品", icon:"🍵"},
 
-    // 暖心關東煮 (全數預設可選湯/乾)
-    {id: 16, name: "豬肉片", price: 35, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 17, name: "時蔬", price: 30, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 18, name: "蟹肉棒 (3個)", price: 25, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 19, name: "芋頭肉丸 (3個)", price: 25, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 20, name: "貢丸 (3顆)", price: 25, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 21, name: "蝦丸 (3顆)", price: 25, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 22, name: "龍蝦沙拉 (3顆)", price: 25, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 23, name: "魚豆腐 (3個)", price: 25, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 24, name: "金針菇", price: 20, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 25, name: "豆皮 (1塊)", price: 25, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 26, name: "干貝燒 (3個)", price: 20, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 27, name: "黑輪 (1條)", price: 15, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 28, name: "炸蛋", price: 15, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 29, name: "白蘿蔔", price: 15, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 30, name: "王子麵", price: 15, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 31, name: "冬粉", price: 15, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 32, name: "麻辣肉餡丸 (1個)", price: 10, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 33, name: "手作肉丸 (1顆)", price: 10, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 34, name: "甜不辣 (1片)", price: 10, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 35, name: "香菇", price: 10, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 36, name: "杏鮑菇", price: 10, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 37, name: "三角油豆腐 (3個)", price: 10, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 38, name: "百頁豆腐 (2個)", price: 10, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 39, name: "米血糕 (1片)", price: 10, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 40, name: "鑫鑫腸 (3個)", price: 10, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 41, name: "黃金魚丸 (2個)", price: 10, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 42, name: "竹輪 (2個)", price: 10, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 43, name: "魚餃 (3個)", price: 20, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 44, name: "魚卵捲 (3個)", price: 10, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 45, name: "魚包蛋 (1個)", price: 10, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
-    {id: 46, name: "麻辣肉丸餡 (2個)", price: 25, category: "暖心關東煮", icon:"🍢", hasSoupOption: true},
+    // 暖心關東煮
+    {id: 16, name: "豬肉片", price: 35, category: "暖心關東煮", icon:"🍢"},
+    {id: 17, name: "時蔬", price: 30, category: "暖心關東煮", icon:"🍢"},
+    {id: 18, name: "蟹肉棒 (3個)", price: 25, category: "暖心關東煮", icon:"🍢"},
+    {id: 19, name: "芋頭肉丸 (3個)", price: 25, category: "暖心關東煮", icon:"🍢"},
+    {id: 20, name: "貢丸 (3顆)", price: 25, category: "暖心關東煮", icon:"🍢"},
+    {id: 21, name: "蝦丸 (3顆)", price: 25, category: "暖心關東煮", icon:"🍢"},
+    {id: 22, name: "龍蝦沙拉 (3顆)", price: 25, category: "暖心關東煮", icon:"🍢"},
+    {id: 23, name: "魚豆腐 (3個)", price: 25, category: "暖心關東煮", icon:"🍢"},
+    {id: 24, name: "金針菇", price: 20, category: "暖心關東煮", icon:"🍢"},
+    {id: 25, name: "豆皮 (1塊)", price: 25, category: "暖心關東煮", icon:"🍢"},
+    {id: 26, name: "干貝燒 (3個)", price: 20, category: "暖心關東煮", icon:"🍢"},
+    {id: 27, name: "黑輪 (1條)", price: 15, category: "暖心關東煮", icon:"🍢"},
+    {id: 28, name: "炸蛋", price: 15, category: "暖心關東煮", icon:"🍢"},
+    {id: 29, name: "白蘿蔔", price: 15, category: "暖心關東煮", icon:"🍢"},
+    {id: 30, name: "王子麵", price: 15, category: "暖心關東煮", icon:"🍢"},
+    {id: 31, name: "冬粉", price: 15, category: "暖心關東煮", icon:"🍢"},
+    {id: 32, name: "麻辣肉餡丸 (1個)", price: 10, category: "暖心關東煮", icon:"🍢"},
+    {id: 33, name: "手作肉丸 (1顆)", price: 10, category: "暖心關東煮", icon:"🍢"},
+    {id: 34, name: "甜不辣 (1片)", price: 10, category: "暖心關東煮", icon:"🍢"},
+    {id: 35, name: "香菇", price: 10, category: "暖心關東煮", icon:"🍢"},
+    {id: 36, name: "杏鮑菇", price: 10, category: "暖心關東煮", icon:"🍢"},
+    {id: 37, name: "三角油豆腐 (3個)", price: 10, category: "暖心關東煮", icon:"🍢"},
+    {id: 38, name: "百頁豆腐 (2個)", price: 10, category: "暖心關東煮", icon:"🍢"},
+    {id: 39, name: "米血糕 (1片)", price: 10, category: "暖心關東煮", icon:"🍢"},
+    {id: 40, name: "鑫鑫腸 (3個)", price: 10, category: "暖心關東煮", icon:"🍢"},
+    {id: 41, name: "黃金魚丸 (2個)", price: 10, category: "暖心關東煮", icon:"🍢"},
+    {id: 42, name: "竹輪 (2個)", price: 10, category: "暖心關東煮", icon:"🍢"},
+    {id: 43, name: "魚餃 (3個)", price: 20, category: "暖心關東煮", icon:"🍢"},
+    {id: 44, name: "魚卵捲 (3個)", price: 10, category: "暖心關東煮", icon:"🍢"},
+    {id: 45, name: "魚包蛋 (1個)", price: 10, category: "暖心關東煮", icon:"🍢"},
+    {id: 46, name: "麻辣肉丸餡 (2個)", price: 25, category: "暖心關東煮", icon:"🍢"},
     {id: 47, name: "白飯", price: 15, category: "暖心關東煮", icon:"🍚"}
 ];
 
@@ -1879,9 +1837,6 @@ let customAlertCallback = null;
 let finalTotal = 0;
 let finalSummary = "";
 let globalEmployeesMap = {};
-
-let currentTypeVal = "湯";
-let currentNoteVal = "無";
 
 let cutoffTimerInterval = null;
 let targetCutoffStr = null;
@@ -2422,8 +2377,7 @@ async function syncPricesFromBackend() {
             subName: item.subName || item.description || '',
             price: Number(item.price),
             category: category,
-            icon: item.icon || (category === "飽胃主食類" ? "🍜" : (category === "精選小菜與飲品" ? "🍵" : "🍢")),
-            hasSoupOption: item.hasSoupOption ?? (category === "暖心關東煮" || cleanName.includes("烏龍") || cleanName.includes("豬舌") || cleanName.includes("粉腸") || cleanName.includes("骨仔肉"))
+            icon: item.icon || (category === "飽胃主食類" ? "🍜" : (category === "精選小菜與飲品" ? "🍵" : "🍢"))
         };
     });
 
@@ -2755,14 +2709,13 @@ function renderMenu(items) {
         items.filter(i => i.category === cat).forEach(item => {
             const card = document.createElement("div");
             card.className = "item-card";
-            
-            let currentQty = 0;
-            Object.keys(cart).forEach(key => {
-                if (cart[key].baseName === item.name) {
-                    currentQty += cart[key].qty;
+            card.onclick = (e) => {
+                if (e.target.tagName !== 'BUTTON') {
+                    clickAddItem(item.name);
                 }
-            });
-
+            };
+            
+            const currentQty = cart[item.name] ? cart[item.name].qty : 0;
             const displayPrice = typeof item.price === 'number' ? `$${item.price}` : item.price;
 
             card.innerHTML = `
@@ -2778,9 +2731,9 @@ function renderMenu(items) {
                     ${currentQty > 0 ? `<div style="position:absolute; top:-6px; right:-6px; background:var(--accent); color:white; font-size:11px; font-weight:bold; border-radius:10px; padding:2px 6px;">${currentQty}</div>` : ''}
                 </div>
                 <div class="action-zone" style="margin-left: 10px;">
-                    <button class="btn-qty" onclick="removeOneBaseItem('${item.name}')">-</button>
+                    <button class="btn-qty" onclick="event.stopPropagation(); removeOneBaseItem('${item.name}')">-</button>
                     <span class="qty-num">${currentQty}</span>
-                    <button class="btn-qty" onclick="clickAddItem('${item.name}')">+</button>
+                    <button class="btn-qty" onclick="event.stopPropagation(); clickAddItem('${item.name}')">+</button>
                 </div>
             `;
             grid.appendChild(card);
@@ -2810,97 +2763,31 @@ function filterMenu() {
     renderMenu(currentFilteredItems);
 }
 
-function selectOpt(group, val, el) {
-    if (group === 'type') currentTypeVal = val;
-    if (group === 'note') currentNoteVal = val;
-
-    const parent = el.parentElement;
-    parent.querySelectorAll('.opt-chip').forEach(chip => chip.classList.remove('active'));
-    el.classList.add('active');
-}
-
 function clickAddItem(name) {
     const item = menuItems.find(m => m.name === name);
     if (!item) return;
 
-    let bodyHtml = `
-        <div style="text-align:center; font-size:18px; font-weight:bold; margin-bottom:12px; color:var(--primary);">
-            ${item.icon || '🍱'} ${item.name} ($${item.price})
-        </div>
-    `;
-
-    if (item.hasSoupOption || item.category === "暖心關東煮") {
-        currentTypeVal = "湯";
-        bodyHtml += `
-            <div class="opt-group">
-                <label>🥣 料理方式</label>
-                <div class="opt-grid">
-                    <div class="opt-chip active" onclick="selectOpt('type', '湯', this)">🥣 湯的</div>
-                    <div class="opt-chip" onclick="selectOpt('type', '乾', this)">🥢 乾的</div>
-                </div>
-            </div>
-        `;
+    if (cart[item.name]) {
+        cart[item.name].qty += 1;
     } else {
-        currentNoteVal = "無";
-        bodyHtml += `
-            <div class="opt-group">
-                <label>📝 備註需求</label>
-                <div class="opt-grid">
-                    <div class="opt-chip active" onclick="selectOpt('note', '無', this)">無特別需求</div>
-                    <div class="opt-chip" onclick="selectOpt('note', '外帶', this)">🥡 外帶</div>
-                </div>
-            </div>
-        `;
+        cart[item.name] = {
+            key: item.name,
+            baseName: item.name,
+            price: item.price || 0,
+            qty: 1
+        };
     }
 
-    showCustomModal({
-        title: "請選擇餐點客製化選項",
-        bodyHtml: bodyHtml,
-        confirmText: "加入購物車",
-        cancelText: "取消",
-        showCancel: true,
-        onConfirm: () => {
-            let typeVal = "無";
-            let noteVal = "無";
-
-            if (item.hasSoupOption || item.category === "暖心關東煮") {
-                typeVal = currentTypeVal;
-            } else {
-                noteVal = currentNoteVal;
-            }
-
-            const unitPrice = item.price;
-            const customKey = `${item.name}|${typeVal}|${noteVal}`;
-
-            if (cart[customKey]) {
-                cart[customKey].qty += 1;
-            } else {
-                cart[customKey] = {
-                    key: customKey,
-                    baseName: item.name,
-                    price: unitPrice,
-                    qty: 1,
-                    typeOpt: typeVal,
-                    note: noteVal,
-                    hasTypeOption: (item.hasSoupOption || item.category === "暖心關東煮")
-                };
-            }
-
-            renderCart();
-            renderMenu(currentFilteredItems);
-            closeModal();
-        }
-    });
+    renderCart();
+    renderMenu(currentFilteredItems);
 }
 
 function removeOneBaseItem(baseName) {
-    const keys = Object.keys(cart).filter(k => cart[k].baseName === baseName);
-    if (keys.length === 0) return;
+    if (!cart[baseName]) return;
 
-    const lastKey = keys[keys.length - 1];
-    cart[lastKey].qty -= 1;
-    if (cart[lastKey].qty <= 0) {
-        delete cart[lastKey];
+    cart[baseName].qty -= 1;
+    if (cart[baseName].qty <= 0) {
+        delete cart[baseName];
     }
     renderCart();
     renderMenu(currentFilteredItems);
@@ -2918,15 +2805,7 @@ function renderCart() {
         totalCount += item.qty;
         const sub = item.qty * item.price;
         finalTotal += sub;
-        
-        let optText = "";
-        if (item.hasTypeOption) {
-            optText = item.typeOpt;
-        } else {
-            optText = item.note !== "無" ? item.note : "標準";
-        }
-
-        finalSummary += `${item.baseName}(${optText})*${item.qty} `;
+        finalSummary += `${item.baseName}*${item.qty} `;
     });
 
     const badgeEl = document.getElementById("cart-badge");
@@ -3000,17 +2879,9 @@ function renderModalCartList() {
         const div = document.createElement("div");
         div.className = "cart-item";
 
-        let optTag = "";
-        if (item.hasTypeOption) {
-            optTag = `🥣 做法: ${item.typeOpt}`;
-        } else {
-            optTag = `📌 備註: ${item.note}`;
-        }
-
         div.innerHTML = `
             <div style="flex:1; padding-right: 8px;">
                 <div style="font-weight:600; font-size:14px;">${item.baseName}</div>
-                <div class="custom-item-tag">${optTag}</div>
                 <div style="color:var(--accent); font-weight:700; font-size:13px; margin-top:2px;">單價 $${item.price} / 小計 $${sub}</div>
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
