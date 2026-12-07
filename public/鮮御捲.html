@@ -408,7 +408,6 @@
         .fab-cart { background-color: var(--primary); }
         .fab-exit { background-color: #64748b; }
 
-        /* 電腦版：累計金額圓框（純顯示） */
         .fab-menu { 
             display: flex; 
             background-color: #0284c7; 
@@ -449,7 +448,7 @@
         }
         .others-float-btn svg { fill: none !important; stroke: #ffffff; }
 
-        /* ⏱️ 截止時間懸浮元件 (電腦版右下角懸浮) */
+        /* ⏱️ 截止時間懸浮元件 */
         .cutoff-float-badge {
             position: fixed;
             bottom: 305px;
@@ -714,7 +713,7 @@
             color: var(--primary-hover);
         }
 
-        .opt-card:hover {
+        .opt-card:hover:not(.disabled) {
             border-color: #94a3b8;
         }
 
@@ -723,6 +722,18 @@
             background-color: var(--primary-light);
             color: var(--primary);
             font-weight: 700;
+        }
+
+        .opt-card.disabled {
+            background-color: #f1f5f9;
+            border-color: #e2e8f0;
+            color: #94a3b8;
+            cursor: not-allowed;
+            opacity: 0.75;
+        }
+        .opt-card.disabled small {
+            color: #94a3b8;
+            font-size: 11px;
         }
 
         .custom-item-tag {
@@ -1094,7 +1105,6 @@
             .menu-grid { grid-template-columns: 1fr; }
             .option-grid-3 { grid-template-columns: repeat(3, 1fr); }
 
-            /* ⏱️ 手機版：拉高「截止時間懸浮框」，與底部工作列保持適度間距 */
             .cutoff-float-badge { 
                 position: fixed !important;
                 bottom: calc(62px + env(safe-area-inset-bottom, 0px) + 14px) !important;
@@ -1141,7 +1151,6 @@
                 white-space: nowrap !important;
             }
 
-            /* 📱 底部固定工作導覽列 (Bottom Navigation Bar) */
             .fab-container {
                 position: fixed;
                 bottom: 0;
@@ -1223,7 +1232,6 @@
             .cart-icon-wrapper { position: relative; display: flex; align-items: center; justify-content: center; }
             .cart-badge { top: -6px; right: -10px; font-size: 10px; min-width: 16px; height: 16px; padding: 0 4px; border-width: 1px; }
 
-            /* ==================== 手機版「今日其他人點了什麼 / 曾點過」卡片化樣式 ==================== */
             .history-modal-content {
                 width: 95vw !important;
                 max-height: 88vh !important;
@@ -1837,8 +1845,11 @@ const categorySubtitles = {
     "蛋包飯": "可選 番茄醬 或 咖哩醬（素食蛋包飯固定單一口味）",
     "鐵板麵": "可選 磨菇醬 或 黑胡椒醬",
     "義大利麵": "可選 紅醬 或 白醬",
-    "湯品": "可選 加購價($25) 或 原價($35)"
+    "湯品": "點任一主餐享加購價 $25・單點原價 $35（自動辨識）"
 };
+
+// 享有湯品加購價資格的主餐分類
+const ELIGIBLE_SOUP_CATEGORIES = ["海苔飯捲", "素飯捲", "蛋包飯", "鐵板麵", "義大利麵"];
 
 const menuItems = [
     // === 1. 海苔飯捲 (小捲 | 標準 | 加大) ===
@@ -2731,7 +2742,81 @@ function formatDisplayTime(obj) {
     return '-';
 }
 
-/* ==================== 菜單與點餐邏輯 (無加辣選項) ==================== */
+/* ==================== 菜單與點餐邏輯 (含湯品自動辨識主餐加購價) ==================== */
+// 取得購物車內符合加購資格的主餐總數量（海苔飯捲、素飯捲、蛋包飯、鐵板麵、義大利麵）
+function getEligibleMainMealCount() {
+    let mainCount = 0;
+    Object.values(cart).forEach(cartItem => {
+        const menuDef = menuItems.find(m => m.name === cartItem.baseName);
+        if (menuDef && ELIGIBLE_SOUP_CATEGORIES.includes(menuDef.category)) {
+            mainCount += cartItem.qty;
+        }
+    });
+    return mainCount;
+}
+
+// 取得購物車內目前已享「加購價」的湯品總數量
+function getDiscountedSoupCount() {
+    let soupCount = 0;
+    Object.values(cart).forEach(cartItem => {
+        const menuDef = menuItems.find(m => m.name === cartItem.baseName);
+        if (menuDef && menuDef.category === "湯品" && cartItem.options && cartItem.options.includes("加購價")) {
+            soupCount += cartItem.qty;
+        }
+    });
+    return soupCount;
+}
+
+// 自動同步購物車內湯品價格（1份主餐最多對應1碗加購價湯品）
+function reconcileSoupPricing() {
+    let remainingSlots = getEligibleMainMealCount();
+    const soupEntries = Object.values(cart).filter(item => {
+        const menuDef = menuItems.find(m => m.name === item.baseName);
+        return menuDef && menuDef.category === "湯品";
+    });
+
+    if (soupEntries.length === 0) return;
+
+    // 統計每種湯品的總碗數
+    const soupQtyByName = {};
+    soupEntries.forEach(entry => {
+        soupQtyByName[entry.baseName] = (soupQtyByName[entry.baseName] || 0) + entry.qty;
+        delete cart[entry.key];
+    });
+
+    // 重新依照主餐額度分配：有主餐額度優先配「加購價 $25」，超出則配「原價 $35」
+    Object.entries(soupQtyByName).forEach(([soupName, totalQty]) => {
+        const menuDef = menuItems.find(m => m.name === soupName);
+        const addonPrice = menuDef?.options?.["加購價"] ?? 25;
+        const origPrice = menuDef?.options?.["原價"] ?? 35;
+
+        const addonQty = Math.min(totalQty, remainingSlots);
+        remainingSlots -= addonQty;
+        const origQty = totalQty - addonQty;
+
+        if (addonQty > 0) {
+            const key = `${soupName}|加購價`;
+            cart[key] = {
+                key: key,
+                baseName: soupName,
+                price: addonPrice,
+                qty: addonQty,
+                options: ["加購價"]
+            };
+        }
+        if (origQty > 0) {
+            const key = `${soupName}|原價`;
+            cart[key] = {
+                key: key,
+                baseName: soupName,
+                price: origPrice,
+                qty: origQty,
+                options: ["原價"]
+            };
+        }
+    });
+}
+
 function renderMenu(items) {
     const categories = [...new Set(items.map(i => i.category))];
     
@@ -2751,6 +2836,8 @@ function renderMenu(items) {
 
     const menuList = document.getElementById("menu-list");
     menuList.innerHTML = "";
+
+    const hasMainMeal = getEligibleMainMealCount() > getDiscountedSoupCount();
 
     categories.forEach((cat, idx) => {
         const block = document.createElement("div");
@@ -2777,7 +2864,16 @@ function renderMenu(items) {
                 }
             });
 
-            const priceDisplay = item.customType === 'none' ? `$${item.price}` : `$${item.price} 起`;
+            let priceDisplay = "";
+            if (item.customType === 'none') {
+                priceDisplay = `$${item.price}`;
+            } else if (item.customType === 'soup') {
+                priceDisplay = hasMainMeal
+                    ? `$${item.options["加購價"]} <span style="font-size:12px; font-weight:500; color:#64748b;">(符合加購 / 原價$${item.options["原價"]})</span>`
+                    : `$${item.options["原價"]} <span style="font-size:12px; font-weight:500; color:#64748b;">(點主餐加購$${item.options["加購價"]})</span>`;
+            } else {
+                priceDisplay = `$${item.price} 起`;
+            }
 
             card.innerHTML = `
                 <div class="item-info">
@@ -2879,18 +2975,34 @@ function clickAddItem(name) {
             </div>
         `;
     } else if (item.customType === "soup") {
-        // 湯品：加購價 / 原價
-        const optEntries = Object.entries(item.options);
-        initialTotal = optEntries[0][1];
+        // 湯品：自動辨識購物車內是否有主餐額度（海苔飯捲 / 素飯捲 / 蛋包飯 / 鐵板麵 / 義大利麵）
+        const availableAddonQuota = getEligibleMainMealCount() - getDiscountedSoupCount();
+        const canUseAddon = availableAddonQuota > 0;
+        const addonPrice = item.options["加購價"];
+        const origPrice = item.options["原價"];
+
+        initialTotal = canUseAddon ? addonPrice : origPrice;
+
+        const statusBannerHtml = canUseAddon
+            ? `<div style="font-size:13px; color:#1b5e20; background:#e8f5e9; padding:8px 12px; border-radius:8px; margin-bottom:14px; border-left:3px solid #2e7d32;">
+                ✅ 系統偵測購物車已有主餐（剩餘 <b>${availableAddonQuota}</b> 份加購額度），已自動為您套用 <b>加購價 $${addonPrice}</b>！
+               </div>`
+            : `<div style="font-size:13px; color:#9a3412; background:#fff7ed; padding:8px 12px; border-radius:8px; margin-bottom:14px; border-left:3px solid #ea580c;">
+                ℹ️ 購物車目前無可折抵的主餐（海苔飯捲/素飯捲/蛋包飯/鐵板麵/義大利麵），自動為您套用 <b>原價 $${origPrice}</b>。<br>
+                <span style="font-size:12px; color:#64748b;">（若稍後加點任一主餐，系統將自動幫您降為加購價 $${addonPrice}）</span>
+               </div>`;
+
         bodyHtml += `
+            ${statusBannerHtml}
             <div class="option-section">
-                <div class="option-section-title"><span class="required">*</span>選擇方案 <span class="option-section-hint">(必選)</span></div>
+                <div class="option-section-title"><span class="required">*</span>價格方案 <span class="option-section-hint">(系統自動辨識，必選)</span></div>
                 <div class="option-grid">
-                    ${optEntries.map(([optName, optPrice], idx) => `
-                        <div class="opt-card ${idx === 0 ? 'selected' : ''}" data-group="primaryChoice" data-value="${optName}" data-price="${optPrice}">
-                            ${optName}<small>$${optPrice}</small>
-                        </div>
-                    `).join('')}
+                    <div class="opt-card ${canUseAddon ? 'selected' : 'disabled'}" data-group="primaryChoice" data-value="加購價" data-price="${addonPrice}" data-disabled="${!canUseAddon}">
+                        加購價<small>${canUseAddon ? `$${addonPrice} (符合資格)` : `$${addonPrice} (須點主餐)`}</small>
+                    </div>
+                    <div class="opt-card ${!canUseAddon ? 'selected' : ''}" data-group="primaryChoice" data-value="原價" data-price="${origPrice}" data-disabled="false">
+                        原價<small>$${origPrice}</small>
+                    </div>
                 </div>
             </div>
         `;
@@ -2942,6 +3054,9 @@ function clickAddItem(name) {
     setTimeout(() => {
         document.querySelectorAll('#modal-body .opt-card').forEach(card => {
             card.onclick = function() {
+                if (this.getAttribute('data-disabled') === 'true') {
+                    return;
+                }
                 const group = this.getAttribute('data-group');
                 if (group === 'primaryChoice') {
                     document.querySelectorAll('#modal-body .opt-card[data-group="primaryChoice"]').forEach(c => c.classList.remove('selected'));
@@ -2971,6 +3086,7 @@ function addItemToCart(item, unitPrice, optionsArray) {
         };
     }
 
+    reconcileSoupPricing();
     renderCart();
     renderMenu(currentFilteredItems);
 }
@@ -2984,6 +3100,8 @@ function removeOneBaseItem(baseName) {
     if (cart[lastKey].qty <= 0) {
         delete cart[lastKey];
     }
+
+    reconcileSoupPricing();
     renderCart();
     renderMenu(currentFilteredItems);
 }
@@ -3098,6 +3216,7 @@ function changeQtyByKey(key, delta) {
         if (cart[key].qty <= 0) {
             delete cart[key];
         }
+        reconcileSoupPricing();
         renderCart();
         renderMenu(currentFilteredItems);
 
