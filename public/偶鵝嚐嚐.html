@@ -789,6 +789,15 @@
             margin: 2px;
             min-height: 32px;
         }
+        .btn-reorder-order {
+            background-color: #f6ffed;
+            color: #237804;
+            border: 1px solid #95de64;
+        }
+        .btn-reorder-order:hover {
+            background-color: #389e0d;
+            color: #ffffff;
+        }
         .btn-edit-order {
             background-color: #e6f4ff;
             color: #0958d9;
@@ -1730,6 +1739,7 @@ const shopUrlMap = {
     '麵匡匡拉麵食堂': '麵匡匡.html',
     '偶鵝嚐嚐': '偶鵝嚐嚐.html',
     '偶鵝嚐嚐 鹿港店': '偶鵝嚐嚐.html',
+    '偶鵝嚐嚐鵝肉專賣店': '偶鵝嚐嚐.html',
     '統元豆花': '統元豆花.html'
 };
 
@@ -1896,6 +1906,129 @@ function updateHeaderUserInfo(cardId) {
     });
 }
 
+/* ==================== 🔄 自動解析與套用「曾點過」歷史訂單 ==================== */
+function parseMealStringToItems(mealText, totalAmount, rawNote) {
+    let content = String(mealText || '').trim();
+    // 移除開頭的「店家名稱：」或「店家名稱:」
+    content = content.replace(/^[^：:]+[：:]\s*/, '');
+
+    // 擷取整筆訂單的備註（若有【...】格式）
+    let globalOption = '';
+    const bracketMatch = content.match(/【([^】]+)】/);
+    if (bracketMatch) {
+        globalOption = bracketMatch[1].trim();
+        content = content.replace(bracketMatch[0], '').trim();
+    }
+
+    // 依照「品項名稱*數量」格式拆解所有餐點（完整保留如：招牌糖燻鵝肉 (1~2人份)*1）
+    const items = [];
+    const itemRegex = /([^\s*(]+(?:\s*\([^)]*\))?)\s*\*\s*(\d+)/g;
+    let match;
+    while ((match = itemRegex.exec(content)) !== null) {
+        items.push({
+            name: match[1].trim(),
+            qty: parseInt(match[2], 10) || 1,
+            option: globalOption
+        });
+    }
+
+    if (items.length === 0 && content) {
+        items.push({
+            name: content,
+            qty: 1,
+            option: globalOption
+        });
+    }
+
+    return {
+        items: items,
+        globalOption: globalOption,
+        totalAmount: Number(totalAmount) || 0,
+        rawMealText: mealText,
+        rawNote: rawNote || ''
+    };
+}
+
+function applyReorderDataToCart(reorderData, openModalAfter = true) {
+    if (!reorderData || !Array.isArray(reorderData.items)) return;
+
+    reorderData.items.forEach(histItem => {
+        const cleanHistName = histItem.name.replace(/\s+/g, '');
+        // 優先精準比對品名（含括號規格如 "招牌糖燻鵝肉 (1~2人份)"），其次比對去空白或基礎品名
+        let menuMatch = menuItems.find(m => m.name === histItem.name)
+            || menuItems.find(m => m.name.replace(/\s+/g, '') === cleanHistName);
+
+        let optionsArray = [];
+        if (!menuMatch) {
+            const baseCandidate = histItem.name.replace(/\s*\([^)]*\)$/, '').trim();
+            menuMatch = menuItems.find(m => m.name === baseCandidate);
+            const optMatch = histItem.name.match(/\(([^)]+)\)$/);
+            if (optMatch && optMatch[1]) {
+                optionsArray = optMatch[1].split('/').map(s => s.trim()).filter(Boolean);
+            }
+        }
+
+        const baseName = menuMatch ? menuMatch.name : histItem.name;
+        const unitPrice = menuMatch ? menuMatch.price : 0;
+        const optStr = optionsArray.join(',');
+        const customKey = `${baseName}|${optStr}`;
+
+        if (cart[customKey]) {
+            cart[customKey].qty += histItem.qty;
+        } else {
+            cart[customKey] = {
+                key: customKey,
+                baseName: baseName,
+                price: unitPrice,
+                qty: histItem.qty,
+                options: optionsArray
+            };
+        }
+    });
+
+    renderMenu(currentFilteredItems);
+    renderCart();
+    if (openModalAfter) {
+        setTimeout(() => {
+            openCartModal();
+        }, 250);
+    }
+}
+
+function reorderFromHistory(shopName, mealText, totalAmount, rawNote) {
+    let targetShop = shopName;
+
+    if (targetShop && !shopUrlMap[targetShop]) {
+        const cleanTarget = targetShop.replace(/\s+/g, '');
+        const matchedKey = Object.keys(shopUrlMap).find(k => {
+            const cleanKey = k.replace(/\s+/g, '');
+            return cleanTarget.includes(cleanKey) || cleanKey.includes(cleanTarget);
+        });
+        if (matchedKey) targetShop = matchedKey;
+    }
+
+    const parsedPayload = parseMealStringToItems(mealText, totalAmount, rawNote);
+    parsedPayload.shopName = targetShop;
+    parsedPayload.timestamp = Date.now();
+
+    // 若點的本來就是「偶鵝嚐嚐」，直接在當前頁面帶入購物車
+    if (targetShop === '偶鵝嚐嚐' || targetShop === '偶鵝嚐嚐 鹿港店' || targetShop === '偶鵝嚐嚐鵝肉專賣店') {
+        closeHistoryModal();
+        applyReorderDataToCart(parsedPayload, true);
+        return;
+    }
+
+    const url = shopUrlMap[targetShop];
+    if (!url) {
+        callCustomAlert('提示', `⚠️ 找不到 <strong>${shopName || '該店家'}</strong> 的對應點餐網頁，無法自動帶入。`, null, false);
+        return;
+    }
+
+    sessionStorage.setItem('reorderPayload', JSON.stringify(parsedPayload));
+    const empName = localStorage.getItem('currentEmpName') || currentCardId;
+    window.location.href = `${url}?cardId=${encodeURIComponent(currentCardId)}&empName=${encodeURIComponent(empName)}&reorder=1`;
+}
+
 // ==================== 2. 頁面初始化 ====================
 window.onload = async function() {
     currentCardId = checkAccess();
@@ -1917,7 +2050,21 @@ window.onload = async function() {
     renderMenu(menuItems);
     await syncPricesFromBackend();
     setInterval(syncPricesFromBackend, 10000);
-    renderCart();
+
+    // 檢查是否有從「曾點過」帶入的歷史訂單資料
+    const rawPayload = sessionStorage.getItem('reorderPayload');
+    if (rawPayload) {
+        try {
+            const reorderData = JSON.parse(rawPayload);
+            sessionStorage.removeItem('reorderPayload'); // 讀取後立刻清除，避免重新整理重複加入
+            applyReorderDataToCart(reorderData, true);
+        } catch (e) {
+            console.error('解析曾點過資料失敗:', e);
+            renderCart();
+        }
+    } else {
+        renderCart();
+    }
 
     await fetchEmployeeList();
     updateHeaderUserInfo(currentCardId);
@@ -2099,9 +2246,13 @@ async function fetchGlobalOrders(targetCardId) {
             const timeKey = order.timestamp || order.time || order.Time || '';
             const orderId = order.orderId || order.order_id || order.id || '';
 
-            const safeOrderId = String(orderId).replace(/'/g, "\'").replace(/"/g, '&quot;');
-            const safeTimeKey = String(timeKey).replace(/'/g, "\'").replace(/"/g, '&quot;');
-            const safeShopName = String(shopName).replace(/'/g, "\'").replace(/"/g, '&quot;');
+            const safeOrderId = String(orderId).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            const safeTimeKey = String(timeKey).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            const safeShopName = String(shopName).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            const safeMealText = String(fullMealText).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            const safeNoteText = String(order.note || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+
+            const reorderBtnHtml = `<button class="order-action-btn btn-reorder-order" onclick="reorderFromHistory('${safeShopName}', '${safeMealText}', ${Number(totalAmount) || 0}, '${safeNoteText}')">🔄 再點一次</button>`;
 
             const tdAction = document.createElement('td');
             tdAction.style.textAlign = 'center';
@@ -2110,13 +2261,17 @@ async function fetchGlobalOrders(targetCardId) {
             const canModify = isTodayOrYesterdayOrder(order);
             if (isAllowCancel && canModify) {
                 tdAction.innerHTML = `
+                    ${reorderBtnHtml}
                     <button class="order-action-btn btn-edit-order" onclick="editOrder('${safeOrderId}', '${safeTimeKey}', '${safeShopName}')">修改</button>
                     <button class="order-action-btn btn-cancel-order" onclick="cancelOrder('${safeOrderId}', '${safeTimeKey}')">取消</button>
                 `;
             } else if (!isAllowCancel && canModify) {
-                tdAction.innerHTML = `<span class="cart-cancel-disabled">🚫 關閉取消</span>`;
+                tdAction.innerHTML = `
+                    ${reorderBtnHtml}
+                    <span class="cart-cancel-disabled">🚫 關閉取消</span>
+                `;
             } else {
-                tdAction.innerHTML = `<span style="color: #888; font-size: 12px;">已結案</span>`;
+                tdAction.innerHTML = reorderBtnHtml;
             }
             
             tr.appendChild(tdUser);
@@ -2315,7 +2470,7 @@ function spinWheel() {
 function goSelectedShop() {
     if (selectedWheelShop) {
         closeWheelModal();
-        if (selectedWheelShop === '偶鵝嚐嚐' || selectedWheelShop === '偶鵝嚐嚐 鹿港店') return;
+        if (selectedWheelShop === '偶鵝嚐嚐' || selectedWheelShop === '偶鵝嚐嚐 鹿港店' || selectedWheelShop === '偶鵝嚐嚐鵝肉專賣店') return;
         redirectToShop(selectedWheelShop);
     }
 }
@@ -2379,10 +2534,17 @@ async function syncPricesFromBackend() {
         if (matched && matched.price !== undefined && item.price !== Number(matched.price)) {
             item.price = Number(matched.price);
             updated = true;
+
+            Object.keys(cart).forEach(k => {
+                if (cart[k].baseName === item.name) {
+                    cart[k].price = Number(matched.price);
+                }
+            });
         }
     });
 
     if (updated) {
+        renderCart();
         renderMenu(currentFilteredItems);
     }
 }
