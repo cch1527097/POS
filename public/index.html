@@ -3222,55 +3222,57 @@
             verifyAuthOrRedirect();
         });
 
-        // ==================== 2. 登出與登入畫面切換清理邏輯 ====================
-        function showLoginSection() {
-            window.scrollTo(0, 0);
-            loggedInCardId = '';
-            isSubmitting = false;
-            
-            // 清除所有登入、滾動記憶與暫存資料
-            localStorage.removeItem('currentCardId');
-            localStorage.removeItem('currentEmpName');
-            localStorage.removeItem('currentDepartment');
-            localStorage.removeItem('isOfflineMode');
-            sessionStorage.removeItem('orderScrollY');
-            sessionStorage.clear();
+        function showLoginSection(isManualLogout = false) {
+    window.scrollTo(0, 0);
+    loggedInCardId = '';
+    isSubmitting = false;
+    
+    // 清除所有登入與滾動記憶
+    localStorage.removeItem('currentCardId');
+    localStorage.removeItem('currentEmpName');
+    localStorage.removeItem('currentDepartment');
+    localStorage.removeItem('isOfflineMode');
+    sessionStorage.removeItem('orderScrollY');
 
-            // 重置網址（清除 GET 參數如 ?groupId=...），防止上一頁紀錄殘留
-            if (window.history && window.history.replaceState) {
-                window.history.replaceState(null, '', window.location.pathname);
-            }
-
-            // UI 重置
-            const userNameEl = document.getElementById('user-name');
-            if (userNameEl) userNameEl.innerText = ''; 
-            
-            const userDeptEl = document.getElementById('user-department');
-            if (userDeptEl) userDeptEl.innerText = '未劃分';
-            
-            const loginBtn = document.getElementById('submit-login-btn');
-            if (loginBtn) { loginBtn.disabled = false; }
-            
-            const cardInput = document.getElementById('cardId');
-            if (cardInput) { 
-                cardInput.value = ''; 
-                cardInput.disabled = false; 
-                cardInput.setCustomValidity(''); 
-            }
-            
-            document.getElementById('offline-tag').style.display = 'none';
-            document.getElementById('order-section').classList.add('hidden');
-            document.getElementById('login-section').classList.remove('hidden');
-            document.body.classList.remove('order-mode');
-            document.body.classList.add('login-mode');
-
-            requestAnimationFrame(() => { 
-                if (cardInput) { 
-                    cardInput.focus(); 
-                    cardInput.select(); 
-                } 
-            });
+    // 💡 修正重點：只有「使用者主動點擊登出」時，才清空揪團暫存與網址參數
+    // 如果是未登入狀態透過揪團連結進入，必須保留 pendingGroupRedirect！
+    if (isManualLogout) {
+        sessionStorage.removeItem('pendingGroupRedirect');
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname);
         }
+    }
+
+    // UI 重置
+    const userNameEl = document.getElementById('user-name');
+    if (userNameEl) userNameEl.innerText = ''; 
+    
+    const userDeptEl = document.getElementById('user-department');
+    if (userDeptEl) userDeptEl.innerText = '未劃分';
+    
+    const loginBtn = document.getElementById('submit-login-btn');
+    if (loginBtn) { loginBtn.disabled = false; }
+    
+    const cardInput = document.getElementById('cardId');
+    if (cardInput) { 
+        cardInput.value = ''; 
+        cardInput.disabled = false; 
+        cardInput.setCustomValidity(''); 
+    }
+    
+    document.getElementById('offline-tag').style.display = 'none';
+    document.getElementById('order-section').classList.add('hidden');
+    document.getElementById('login-section').classList.remove('hidden');
+    document.body.classList.remove('order-mode');
+    document.body.classList.add('login-mode');
+
+    requestAnimationFrame(() => { 
+        if (cardInput) { 
+            cardInput.focus(); 
+            cardInput.select(); 
+        } 
+    });
+}
 
         /* 🎉 揪團彈窗與網址生成邏輯 */
         function openGroupModal() {
@@ -3939,12 +3941,12 @@
         }
 
         function executeLogout() {
-            callCustomAlert('提示', '🚪 確定要登出系統嗎？', (confirmed) => {
-                if (confirmed) {
-                    showLoginSection();
-                }
-            }, true);
+    callCustomAlert('提示', '🚪 確定要登出系統嗎？', (confirmed) => {
+        if (confirmed) {
+            showLoginSection(true); // 傳入 true 表示主動登出
         }
+    }, true);
+}
 
         function navigateToAdmin() { window.location.href = 'admin.html'; }
 
