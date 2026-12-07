@@ -654,63 +654,6 @@
         }
         .btn-modal-confirm:hover { background: var(--primary-hover); }
 
-        /* 客製化選單 - 按鈕網格 */
-        .option-section {
-            margin-bottom: 20px;
-        }
-
-        .option-section-title {
-            font-size: 14px;
-            font-weight: 700;
-            color: #475569;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .option-section-title span.required {
-            color: var(--primary);
-            font-size: 16px;
-            margin-right: 2px;
-        }
-
-        .option-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-        }
-
-        .opt-card {
-            background: #ffffff;
-            border: 1px solid #d1d5db;
-            border-radius: 12px;
-            padding: 10px 6px;
-            text-align: center;
-            font-size: 13px;
-            font-weight: 600;
-            color: #334155;
-            cursor: pointer;
-            user-select: none;
-            transition: all 0.15s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 42px;
-            box-sizing: border-box;
-        }
-
-        .opt-card:hover {
-            border-color: #94a3b8;
-        }
-
-        .opt-card.selected {
-            border: 2px solid var(--primary);
-            background-color: var(--primary-light);
-            color: var(--primary);
-            font-weight: 700;
-        }
-
         .custom-item-tag {
             font-size: 12px;
             color: #64748b;
@@ -1078,7 +1021,6 @@
             .store-logo { width: 60px; height: 60px; font-size: 24px; border-radius: 12px; }
             .store-details h1 { font-size: 18px; }
             .menu-grid { grid-template-columns: 1fr; }
-            .option-grid { grid-template-columns: repeat(2, 1fr); }
 
             /* ⏱️ 手機版：拉高「截止時間懸浮框」，與底部工作列保持適度間距 */
             .cutoff-float-badge { 
@@ -1511,11 +1453,11 @@
     </div>
 </div>
 
-<!-- 客製化 / 購物車 Modal 彈窗 -->
+<!-- 購物車 / 提示 Modal 彈窗 -->
 <div id="custom-modal" class="modal-overlay">
     <div class="modal-container">
         <div class="modal-header">
-            <h3 id="modal-title" class="modal-title">請選擇規格</h3>
+            <h3 id="modal-title" class="modal-title">提示</h3>
             <button class="modal-close" onclick="closeModal()">&times;</button>
         </div>
         <div id="modal-body" class="modal-body"></div>
@@ -1801,7 +1743,6 @@ const branchUrls = {
 };
 
 function goBack() {
-    // 點擊「離開點餐」：使用 replace 替換當前頁面歷史紀錄退回 index.html
     window.location.replace('index.html');
 }
 
@@ -1815,7 +1756,6 @@ function goDrinkPage() {
     window.location.replace('index.html');
 }
 
-// 攔截瀏覽器快取 (BFCache) 與上一頁載入
 window.addEventListener('pageshow', function (event) {
     if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
         checkAccess();
@@ -1846,14 +1786,14 @@ const menuItems = [
     {name: "鵝飽湯飯", price: 65, category: "人氣主食", icon: "🥣", tag: "★主打", hasCustom: false},
     {name: "香蔥鵝油飯", price: 25, category: "人氣主食", icon: "🍚", hasCustom: false},
     {name: "古早味瓜仔鵝燥飯", price: 40, category: "人氣主食", icon: "🍚", hasCustom: false},
-    {name: "乾麵", price: 40, category: "人氣主食", icon: "🍜", hasCustom: true, customType: "dry_soup_noodle"},
-    {name: "湯麵", price: 40, category: "人氣主食", icon: "🍜", hasCustom: true, customType: "dry_soup_noodle"},
-    {name: "鵝肉乾麵", price: 90, category: "人氣主食", icon: "🍜", hasCustom: true, customType: "dry_soup_goose_noodle"},
-    {name: "鵝肉湯麵", price: 90, category: "人氣主食", icon: "🍜", hasCustom: true, customType: "dry_soup_goose_noodle"},
-    {name: "湯冬粉", price: 40, category: "人氣主食", icon: "🍜", hasCustom: true, customType: "dry_soup_vermicelli"},
-    {name: "乾冬粉", price: 40, category: "人氣主食", icon: "🍜", hasCustom: true, customType: "dry_soup_vermicelli"},
-    {name: "鵝肉乾冬粉", price: 90, category: "人氣主食", icon: "🍜", hasCustom: true, customType: "dry_soup_goose_vermicelli"},
-    {name: "鵝肉湯冬粉", price: 90, category: "人氣主食", icon: "🍜", hasCustom: true, customType: "dry_soup_goose_vermicelli"},
+    {name: "乾麵", price: 40, category: "人氣主食", icon: "🍜", hasCustom: false},
+    {name: "湯麵", price: 40, category: "人氣主食", icon: "🍜", hasCustom: false},
+    {name: "鵝肉乾麵", price: 90, category: "人氣主食", icon: "🍜", hasCustom: false},
+    {name: "鵝肉湯麵", price: 90, category: "人氣主食", icon: "🍜", hasCustom: false},
+    {name: "湯冬粉", price: 40, category: "人氣主食", icon: "🍜", hasCustom: false},
+    {name: "乾冬粉", price: 40, category: "人氣主食", icon: "🍜", hasCustom: false},
+    {name: "鵝肉乾冬粉", price: 90, category: "人氣主食", icon: "🍜", hasCustom: false},
+    {name: "鵝肉湯冬粉", price: 90, category: "人氣主食", icon: "🍜", hasCustom: false},
     {name: "白飯", price: 15, category: "人氣主食", icon: "🍚", hasCustom: false},
 
     // === 鮮美湯品 ===
@@ -1875,8 +1815,8 @@ const menuItems = [
     {name: "鵝頭 (2隻)", price: 100, category: "美味小菜", icon: "🦢", hasCustom: false},
     {name: "鵝心+肝", price: 60, category: "美味小菜", icon: "🥘", hasCustom: false},
     {name: "鵝肉香腸", price: 60, category: "美味小菜", icon: "🌭", hasCustom: false},
-    {name: "酸菜鵝腸", price: 80, category: "美味小菜", icon: "🥬", hasCustom: true, customType: "intestine_flavor"},
-    {name: "韭菜鵝腸", price: 80, category: "美味小菜", icon: "🥬", hasCustom: true, customType: "intestine_flavor"},
+    {name: "酸菜鵝腸", price: 80, category: "美味小菜", icon: "🥬", hasCustom: false},
+    {name: "韭菜鵝腸", price: 80, category: "美味小菜", icon: "🥬", hasCustom: false},
     {name: "桂竹筍", price: 60, category: "美味小菜", icon: "🎍", hasCustom: false},
     {name: "燙青菜", price: 50, category: "美味小菜", icon: "🥬", hasCustom: false},
     {name: "麻辣鴨血", price: 50, category: "美味小菜", icon: "🌶️", hasCustom: false},
@@ -2489,7 +2429,7 @@ async function fetchCutoffSetting() {
             }
 
             if (rawVal.includes(':')) {
-                const match = rawVal.match(/([01]?\d|2[0-3]):[0-5]\d/);
+                const match = rawVal.match(/ ([01]?\d|2[0-3]):[0-5]\d/);
                 if (match) {
                     latestTime = match[0];
                     break;
@@ -2805,92 +2745,7 @@ function clickAddItem(name) {
     const item = menuItems.find(m => m.name === name);
     if (!item) return;
 
-    if (!item.hasCustom) {
-        addItemToCart(item, 0, []);
-        return;
-    }
-
-    let primaryChoicesHtml = '';
-    if (item.customType === 'dry_soup_noodle') {
-        primaryChoicesHtml = `
-            <div class="opt-card selected" data-group="style" data-value="乾麵" data-price="0">乾麵</div>
-            <div class="opt-card" data-group="style" data-value="湯麵" data-price="0">湯麵</div>
-        `;
-    } else if (item.customType === 'dry_soup_goose_noodle') {
-        primaryChoicesHtml = `
-            <div class="opt-card selected" data-group="style" data-value="鵝肉乾麵" data-price="0">鵝肉乾麵</div>
-            <div class="opt-card" data-group="style" data-value="鵝肉湯麵" data-price="0">鵝肉湯麵</div>
-        `;
-    } else if (item.customType === 'dry_soup_vermicelli') {
-        primaryChoicesHtml = `
-            <div class="opt-card selected" data-group="style" data-value="乾冬粉" data-price="0">乾冬粉</div>
-            <div class="opt-card" data-group="style" data-value="湯冬粉" data-price="0">湯冬粉</div>
-        `;
-    } else if (item.customType === 'dry_soup_goose_vermicelli') {
-        primaryChoicesHtml = `
-            <div class="opt-card selected" data-group="style" data-value="鵝肉乾冬粉" data-price="0">鵝肉乾冬粉</div>
-            <div class="opt-card" data-group="style" data-value="鵝肉湯冬粉" data-price="0">鵝肉湯冬粉</div>
-        `;
-    } else if (item.customType === 'intestine_flavor') {
-        primaryChoicesHtml = `
-            <div class="opt-card selected" data-group="style" data-value="酸菜鵝腸" data-price="0">酸菜鵝腸</div>
-            <div class="opt-card" data-group="style" data-value="韭菜鵝腸" data-price="0">韭菜鵝腸</div>
-        `;
-    }
-
-    let bodyHtml = `
-        <div class="option-section">
-            <div class="option-section-title"><span class="required">*</span>Step 1: 口味 / 做法選擇</div>
-            <div class="option-grid">
-                ${primaryChoicesHtml}
-            </div>
-        </div>
-        <div class="option-section">
-            <div class="option-section-title">Step 2: 口味微調（可複選）</div>
-            <div class="option-grid">
-                <div class="opt-card" data-group="custom" data-value="不加蔥" data-price="0">不加蔥</div>
-                <div class="opt-card" data-group="custom" data-value="不加蒜" data-price="0">不加蒜</div>
-                <div class="opt-card" data-group="custom" data-value="加辣" data-price="0">加辣</div>
-            </div>
-        </div>
-    `;
-
-    showCustomModal({
-        title: `選擇「${item.name}」規格`,
-        bodyHtml: bodyHtml,
-        confirmText: "加入購物車",
-        cancelText: "取消",
-        showCancel: true,
-        onConfirm: () => {
-            let addPrice = 0;
-            let options = [];
-
-            document.querySelectorAll('#modal-body .opt-card.selected').forEach(card => {
-                const val = card.getAttribute('data-value');
-                const price = parseInt(card.getAttribute('data-price') || 0);
-
-                addPrice += price;
-                if (val) options.push(val);
-            });
-
-            addItemToCart(item, addPrice, options);
-            closeModal();
-        }
-    });
-
-    setTimeout(() => {
-        document.querySelectorAll('#modal-body .opt-card').forEach(card => {
-            card.onclick = function() {
-                const group = this.getAttribute('data-group');
-                if (group === 'style') {
-                    document.querySelectorAll(`#modal-body .opt-card[data-group="${group}"]`).forEach(c => c.classList.remove('selected'));
-                    this.classList.add('selected');
-                } else {
-                    this.classList.toggle('selected');
-                }
-            };
-        });
-    }, 50);
+    addItemToCart(item, 0, []);
 }
 
 function addItemToCart(item, extraPrice, optionsArray) {
