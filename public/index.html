@@ -815,6 +815,16 @@
             color: #ffffff;
         }
 
+        .btn-reorder-order {
+            background-color: #f6ffed;
+            color: #237804;
+            border: 1px solid #95de64;
+        }
+        .btn-reorder-order:hover {
+            background-color: #389e0d;
+            color: #ffffff;
+        }
+
         .btn-cancel-order {
             background-color: #ffeef0;
             color: #d9363e;
@@ -4245,6 +4255,83 @@
                 }
             }, true);
         }
+        
+        function parseMealStringToItems(mealText, totalAmount, rawNote) {
+            let content = String(mealText || '').trim();
+            // 移除開頭的「店家名稱：」或「店家名稱:」
+            content = content.replace(/^[^：:]+[：:]\s*/, '');
+
+            // 擷取整筆訂單的備註（例如：【湯底：乾拌 / 辣度：不辣】）
+            let globalOption = '';
+            const bracketMatch = content.match(/【([^】]+)】/);
+            if (bracketMatch) {
+                globalOption = bracketMatch[1].trim();
+                content = content.replace(bracketMatch[0], '').trim();
+            }
+
+            // 依照「品項名稱*數量」格式拆解所有餐點
+            const items = [];
+            const itemRegex = /([^\s*]+(?:\([^)]*\))?)\s*\*\s*(\d+)/g;
+            let match;
+            while ((match = itemRegex.exec(content)) !== null) {
+                items.push({
+                    name: match[1].trim(),
+                    qty: parseInt(match[2], 10) || 1,
+                    option: globalOption
+                });
+            }
+
+            // 若無 *數量 格式，則整段視為單一品項
+            if (items.length === 0 && content) {
+                items.push({
+                    name: content,
+                    qty: 1,
+                    option: globalOption
+                });
+            }
+
+            return {
+                items: items,
+                globalOption: globalOption,
+                totalAmount: Number(totalAmount) || 0,
+                rawMealText: mealText,
+                rawNote: rawNote || ''
+            };
+        }
+
+        function reorderFromHistory(shopName, mealText, totalAmount, rawNote) {
+            let targetShop = shopName;
+
+            if (targetShop && !shopUrlMap[targetShop]) {
+                const cleanTarget = targetShop.replace(/\s+/g, '');
+                const matchedKey = Object.keys(shopUrlMap).find(k => {
+                    const cleanKey = k.replace(/\s+/g, '');
+                    return cleanTarget.includes(cleanKey) || cleanKey.includes(cleanTarget);
+                });
+                if (matchedKey) targetShop = matchedKey;
+            }
+
+            const url = shopUrlMap[targetShop];
+            if (!url) {
+                callCustomAlert('提示', `⚠️ 找不到 <strong>${shopName || '該店家'}</strong> 的對應點餐網頁，無法自動帶入。`, null, false);
+                return;
+            }
+
+            // 解析品項與數量並存入 sessionStorage
+            const parsedPayload = parseMealStringToItems(mealText, totalAmount, rawNote);
+            parsedPayload.shopName = targetShop;
+            parsedPayload.timestamp = Date.now();
+
+            sessionStorage.setItem('reorderPayload', JSON.stringify(parsedPayload));
+
+            // 紀錄目前瀏覽位置與分類
+            localStorage.setItem('selectedCategory', currentCategoryView);
+            sessionStorage.setItem('orderScrollY', String(window.scrollY));
+
+            const empName = localStorage.getItem('currentEmpName') || loggedInCardId;
+            const targetUrl = `${url}?cardId=${encodeURIComponent(loggedInCardId)}&empName=${encodeURIComponent(empName)}&reorder=1`;
+            window.location.href = targetUrl;
+        }
 
         async function executeCancelLogic(orderId, timestamp, showAlert = true) {
             const cardId = loggedInCardId;
@@ -4406,14 +4493,24 @@
                     tdAction.style.textAlign = 'center';
                     tdAction.style.whiteSpace = 'nowrap';
 
+                    const safeMealText = String(fullMealText).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                    const safeNoteText = String(order.note || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                    const reorderBtnHtml = `<button class="order-action-btn btn-reorder-order" onclick="reorderFromHistory('${safeShopName}', '${safeMealText}', ${Number(totalAmount) || 0}, '${safeNoteText}')">🔄 再點一次</button>`;
+
                     const canModify = isTodayOrYesterdayOrder(order);
                     if (isAllowCancel && canModify) {
                         tdAction.innerHTML = `
+                            ${reorderBtnHtml}
                             <button class="order-action-btn btn-edit-order" onclick="editOrder('${safeOrderId}', '${safeTimeKey}', '${safeShopName}')">修改</button>
                             <button class="order-action-btn btn-cancel-order" onclick="cancelOrder('${safeOrderId}', '${safeTimeKey}')">取消</button>
                         `;
                     } else if (!isAllowCancel && canModify) {
-                        tdAction.innerHTML = `<span class="cart-cancel-disabled">🚫 關閉取消</span>`;
+                        tdAction.innerHTML = `
+                            ${reorderBtnHtml}
+                            <span class="cart-cancel-disabled">🚫 關閉取消</span>
+                        `;
+                    } else {
+                        tdAction.innerHTML = reorderBtnHtml;
                     } else {
                         tdAction.innerHTML = `<span style="color: #888; font-size: 12px;">已結案</span>`;
                     }
