@@ -457,7 +457,8 @@ async function initDatabase() {
             { id: 'store_67', name: '米米煎', category: '美味餐點', isOpen: false },
             { id: 'store_68', name: '美川越南', category: '美味餐點', isOpen: false },
             { id: 'store_69', name: '紘鐵板燒', category: '美味餐點', isOpen: false },
-            { id: 'store_70', name: '阿龍排骨便當', category: '美味餐點', isOpen: false }
+            { id: 'store_70', name: '阿龍排骨便當', category: '美味餐點', isOpen: false },
+            { id: 'store_71', name: '鮮御捲', category: '美味餐點', isOpen: false }
         ];
 
         const currentStoreRes = await pool.query("SELECT value FROM settings WHERE key = 'store_list';");
