@@ -3868,60 +3868,76 @@
         }
 
         async function executeLogin() {
-            if (isSubmitting) return;
-            
-            const cardInput = document.getElementById('cardId');
-            const loginBtn = document.getElementById('submit-login-btn');
-            
-            if (!cardInput) return;
+    if (isSubmitting) return;
+    
+    const cardInput = document.getElementById('cardId');
+    const loginBtn = document.getElementById('submit-login-btn');
+    
+    if (!cardInput) return;
 
-            cardInput.setCustomValidity('');
+    cardInput.setCustomValidity('');
 
-            if (!cardInput.value.trim()) {
-                cardInput.reportValidity();
-                return;
-            }
+    if (!cardInput.value.trim()) {
+        cardInput.reportValidity();
+        return;
+    }
 
-            const cardId = cardInput.value.trim();
-            isSubmitting = true;
-            if (loginBtn) loginBtn.disabled = true;
+    const cardId = cardInput.value.trim();
+    isSubmitting = true;
+    if (loginBtn) {
+        loginBtn.disabled = true;
+        loginBtn.textContent = '連線驗證中...'; // 提示使用者正在等待後端回應
+    }
 
-            try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 2000);
-                
-                const response = await fetch('/api/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ cardId: cardId }),
-                    signal: controller.signal
-                });
-                clearTimeout(timeoutId);
-                
-                const data = await response.json();
-                if (data.success) {
-                    if (!globalEmployeesMap || !globalEmployeesMap[cardId]) {
-                        await fetchEmployeeList();
-                    }
-                    const dept = (globalEmployeesMap[cardId] && globalEmployeesMap[cardId].department) ? globalEmployeesMap[cardId].department : '未劃分';
-                    
-                    isSubmitting = false;
-                    if (loginBtn) loginBtn.disabled = false;
-                    showOrderSection(cardId, data.empName || cardId, dept, false);
-                } else {
-                    cardInput.setCustomValidity(`${data.message || '無此卡號'}`);
-                    cardInput.reportValidity();
-                    if (loginBtn) loginBtn.disabled = false;
-                    isSubmitting = false;
-                }
-            } catch (error) {
-                if (loginBtn) loginBtn.disabled = false;
-                isSubmitting = false;
-                
-                const dept = (globalEmployeesMap[cardId] && globalEmployeesMap[cardId].department) ? globalEmployeesMap[cardId].department : '未劃分';
-                showOrderSection(cardId, cardId, dept, true);
-            }
+    try {
+        // 移除 2 秒逾時限制，持續等待後端回應
+        const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ cardId: cardId })
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP 錯誤狀態: ${response.status}`);
         }
+        
+        const data = await response.json();
+        if (data.success) {
+            if (!globalEmployeesMap || !globalEmployeesMap[cardId]) {
+                await fetchEmployeeList();
+            }
+            const dept = (globalEmployeesMap[cardId] && globalEmployeesMap[cardId].department) 
+                ? globalEmployeesMap[cardId].department 
+                : '未劃分';
+            
+            isSubmitting = false;
+            if (loginBtn) {
+                loginBtn.disabled = false;
+                loginBtn.textContent = '登入系統';
+            }
+            showOrderSection(cardId, data.empName || cardId, dept, false);
+        } else {
+            cardInput.setCustomValidity(`${data.message || '無此卡號'}`);
+            cardInput.reportValidity();
+            if (loginBtn) {
+                loginBtn.disabled = false;
+                loginBtn.textContent = '登入系統';
+            }
+            isSubmitting = false;
+        }
+    } catch (error) {
+        // 連線失敗或後端未啟動時，不進入離線模式，直接提示錯誤並擋在登入畫面
+        console.error('後端連線失敗:', error);
+        if (loginBtn) {
+            loginBtn.disabled = false;
+            loginBtn.textContent = '登入系統';
+        }
+        isSubmitting = false;
+        
+        cardInput.setCustomValidity('後端伺服器連線失敗，請稍候再試！');
+        cardInput.reportValidity();
+    }
+}
 
         function redirectToShop(shopName) {
             let targetShop = shopName;
