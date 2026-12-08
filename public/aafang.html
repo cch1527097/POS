@@ -825,6 +825,15 @@
             margin: 2px;
             min-height: 32px;
         }
+.btn-reorder-order {
+    background-color: #f6ffed;
+    color: #237804;
+    border: 1px solid #95de64;
+}
+.btn-reorder-order:hover {
+    background-color: #389e0d;
+    color: #ffffff;
+}
         .btn-edit-order {
             background-color: #e6f4ff;
             color: #0958d9;
@@ -2090,6 +2099,140 @@ function updateHeaderUserInfo(cardId) {
     });
 }
 
+/* ==================== 🔄 自動解析與套用「曾點過」歷史訂單 ==================== */
+function parseMealStringToItems(mealText, totalAmount, rawNote) {
+    let content = String(mealText || '').trim();
+    // 移除開頭的「飯大廚：」或「店家名稱：」
+    content = content.replace(/^[^：:]+[：:]\s*/, '');
+
+    let globalOption = '';
+    const bracketMatch = content.match(/【([^】]+)】/);
+    if (bracketMatch) {
+        globalOption = bracketMatch[1].trim();
+        content = content.replace(bracketMatch[0], '').trim();
+    }
+
+    // 拆解「品項名稱(辣度/飯量/加蛋)*數量」格式
+    const items = [];
+    const itemRegex = /([^\s*(]+(?:\s*\([^)]*\))?)\s*\*\s*(\d+)/g;
+    let match;
+    while ((match = itemRegex.exec(content)) !== null) {
+        items.push({
+            name: match[1].trim(),
+            qty: parseInt(match[2], 10) || 1,
+            option: globalOption
+        });
+    }
+
+    if (items.length === 0 && content) {
+        items.push({
+            name: content,
+            qty: 1,
+            option: globalOption
+        });
+    }
+
+    return {
+        items: items,
+        globalOption: globalOption,
+        totalAmount: Number(totalAmount) || 0,
+        rawMealText: mealText,
+        rawNote: rawNote || ''
+    };
+}
+
+function applyReorderDataToCart(reorderData, openModalAfter = true) {
+    if (!reorderData || !Array.isArray(reorderData.items)) return;
+
+    reorderData.items.forEach(histItem => {
+        let baseCandidate = histItem.name;
+        let spicy = '不辣';
+        let rice = '不加飯';
+        let egg = '不加蛋';
+
+        // 1. 先直接比對完整品名（處理本身名稱就含括號的品項，例如：蛋包飯-茄汁(純蛋包飯)）
+        let menuMatch = menuItems.find(m => m.name === histItem.name);
+
+        // 2. 若未直接命中，解析尾端括號內的客製化規格：(辣度/飯量/加蛋)
+        if (!menuMatch) {
+            const optMatch = histItem.name.match(/\(([^)]+)\)$/);
+            if (optMatch && optMatch[1]) {
+                const parts = optMatch[1].split('/').map(s => s.trim());
+                if (parts.length === 3) {
+                    baseCandidate = histItem.name.replace(/\s*\([^)]+\)$/, '').trim();
+                    spicy = parts[0] || '不辣';
+                    rice = parts[1] || '不加飯';
+                    egg = parts[2] || '不加蛋';
+                    menuMatch = menuItems.find(m => m.name === baseCandidate);
+                }
+            }
+        }
+
+        if (!menuMatch) return; // 找不到對應菜單品項則略過
+
+        // 計算加蛋 (+15元) 差價
+        const isEggAdded = egg !== '不加蛋';
+        const unitPrice = menuMatch.price + (isEggAdded ? 15 : 0);
+        const customKey = `${menuMatch.name}|${spicy}|${rice}|${egg}`;
+
+        if (cart[customKey]) {
+            cart[customKey].qty += histItem.qty;
+        } else {
+            cart[customKey] = {
+                key: customKey,
+                baseName: menuMatch.name,
+                price: unitPrice,
+                qty: histItem.qty,
+                spicy: spicy,
+                rice: rice,
+                egg: egg
+            };
+        }
+    });
+
+    renderMenu(currentFilteredItems);
+    renderCart();
+    if (openModalAfter) {
+        setTimeout(() => {
+            openCartModal();
+        }, 250);
+    }
+}
+
+function reorderFromHistory(shopName, mealText, totalAmount, rawNote) {
+    let targetShop = shopName;
+
+    if (targetShop && !shopUrlMap[targetShop]) {
+        const cleanTarget = targetShop.replace(/\s+/g, '');
+        const matchedKey = Object.keys(shopUrlMap).find(k => {
+            const cleanKey = k.replace(/\s+/g, '');
+            return cleanTarget.includes(cleanKey) || cleanKey.includes(cleanTarget);
+        });
+        if (matchedKey) targetShop = matchedKey;
+    }
+
+    const parsedPayload = parseMealStringToItems(mealText, totalAmount, rawNote);
+    parsedPayload.shopName = targetShop;
+    parsedPayload.timestamp = Date.now();
+
+    // 若點的是「飯大廚」，直接在當前頁面帶入購物車
+    if (targetShop === '飯大廚' || targetShop === '飯大廚 鹿港店') {
+        closeHistoryModal();
+        applyReorderDataToCart(parsedPayload, true);
+        return;
+    }
+
+    const url = shopUrlMap[targetShop];
+    if (!url) {
+        callCustomAlert('提示', `⚠️ 找不到 <strong>${shopName || '該店家'}</strong> 的對應點餐網頁，無法自動帶入。`, null, false);
+        return;
+    }
+
+    sessionStorage.setItem('reorderPayload', JSON.stringify(parsedPayload));
+    const empName = localStorage.getItem('currentEmpName') || currentCardId;
+    window.location.href = `${url}?cardId=${encodeURIComponent(currentCardId)}&empName=${encodeURIComponent(empName)}&reorder=1`;
+}
+
 window.onload = async function() {
     currentCardId = checkAccess();
     if (!currentCardId) return;
@@ -2110,12 +2253,31 @@ window.onload = async function() {
     renderMenu(menuItems);
     await syncPricesFromBackend();
     setInterval(syncPricesFromBackend, 10000);
-    renderCart();
+
+    // 檢查是否有從「曾點過」帶入的歷史訂單資料
+    const rawPayload = sessionStorage.getItem('reorderPayload');
+    if (rawPayload) {
+        try {
+            const reorderData = JSON.parse(rawPayload);
+            sessionStorage.removeItem('reorderPayload'); // 讀取後立刻清除，避免重新整理重複加入
+            applyReorderDataToCart(reorderData, true);
+        } catch (e) {
+            console.error('解析曾點過資料失敗:', e);
+            renderCart();
+        }
+    } else {
+        renderCart();
+    }
 
     await fetchEmployeeList();
     updateHeaderUserInfo(currentCardId);
     startCutoffCountdown();
 };
+
+window.addEventListener('storage', (e) => {
+    fetchCutoffSetting();
+    updateCountdownUI();
+});
 
 /* ==================== 頂部導覽列互動功能 (選擇院區 / 付款介紹 / 曾點過 / 拉霸機) ==================== */
 function callCustomAlert(title, message, callback, showCancel = true) {

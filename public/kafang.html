@@ -831,6 +831,15 @@
             margin: 2px;
             min-height: 32px;
         }
+.btn-reorder-order {
+    background-color: #f6ffed;
+    color: #237804;
+    border: 1px solid #95de64;
+}
+.btn-reorder-order:hover {
+    background-color: #389e0d;
+    color: #ffffff;
+}
         .btn-edit-order {
             background-color: #e6f4ff;
             color: #0958d9;
@@ -1963,6 +1972,125 @@ function updateHeaderUserInfo(cardId) {
     });
 }
 
+/* ==================== 🔁 曾點過自動帶入購物車邏輯 ==================== */
+function reorderFromHistory(shopName, mealText, noteText) {
+    let targetShop = shopName;
+    if (targetShop && !shopUrlMap[targetShop]) {
+        const cleanTarget = targetShop.replace(/\s+/g, '');
+        const matchedKey = Object.keys(shopUrlMap).find(k => {
+            const cleanKey = k.replace(/\s+/g, '');
+            return cleanTarget.includes(cleanKey) || cleanKey.includes(cleanTarget);
+        });
+        if (matchedKey) targetShop = matchedKey;
+    }
+
+    const payload = {
+        shopName: targetShop || shopName,
+        mealText: mealText,
+        noteText: noteText
+    };
+
+    const isCurrentShop = (targetShop && (targetShop.includes('北斗賓') || targetShop.includes('肉圓'))) || 
+                          (mealText && (mealText.includes('北斗賓') || mealText.includes('肉圓')));
+
+    if (isCurrentShop) {
+        closeHistoryModal();
+        applyReorderDataToCart(payload, false);
+    } else {
+        if (!targetShop || !shopUrlMap[targetShop]) {
+            callCustomAlert('提示', `⚠️ 無法辨識店家 <strong>${shopName || '未知店家'}</strong> 的點餐頁面。`, null, false);
+            return;
+        }
+        sessionStorage.setItem('reorderPayload', JSON.stringify(payload));
+        closeHistoryModal();
+        redirectToShop(targetShop);
+    }
+}
+
+function applyReorderDataToCart(payload, isFromRedirect = false) {
+    if (!payload || !payload.mealText) return;
+
+    let rawMeal = String(payload.mealText).trim();
+    // 剝除店名前綴（例如 "北斗賓肉圓："）
+    rawMeal = rawMeal.replace(/^[^：:]+[：:]\s*/, '').trim();
+
+    if (!rawMeal) return;
+
+    // 切割格式：品項名(辣度/口味備註)*數量 或 品項名*數量
+    const itemRegex = /([^*]+?)\*(\d+)/g;
+    let match;
+    let addedCount = 0;
+    let unmatchedItems = [];
+
+    while ((match = itemRegex.exec(rawMeal)) !== null) {
+        let fullName = match[1].trim();
+        let qty = parseInt(match[2], 10) || 1;
+
+        if (!fullName) continue;
+
+        let baseName = fullName;
+        let spicy = "不辣";
+        let note = "無特殊需求";
+
+        // 1. 先直接比對完整菜單名稱（保護「肉圓 (小) 2粒」、「麵 (乾)」、「綜合湯 (豆腐+貢丸)」等本身帶括號的品項）
+        let menuItem = menuItems.find(m => m.name === fullName);
+
+        // 2. 若未直接命中，檢查末尾是否有辣度/備註括號，例如 "(小辣/不加香菜)"
+        if (!menuItem) {
+            const optMatch = fullName.match(/^(.+?)\(([^()]+)\)$/);
+            if (optMatch) {
+                baseName = optMatch[1].trim();
+                const optParts = optMatch[2].split('/').map(s => s.trim());
+                if (optParts[0]) spicy = optParts[0];
+                if (optParts[1]) note = optParts[1];
+            }
+            menuItem = menuItems.find(m => m.name === baseName);
+            if (!menuItem) {
+                menuItem = menuItems.find(m => baseName.includes(m.name) || m.name.includes(baseName));
+            }
+        }
+
+        if (!menuItem || typeof menuItem.price !== 'number') {
+            unmatchedItems.push(baseName);
+            continue;
+        }
+
+        const customKey = `${menuItem.name}|${spicy}|${note}`;
+
+        if (cart[customKey]) {
+            cart[customKey].qty += qty;
+        } else {
+            cart[customKey] = {
+                key: customKey,
+                baseName: menuItem.name,
+                price: menuItem.price || 0,
+                qty: qty,
+                spicy: spicy,
+                note: note
+            };
+        }
+        addedCount += qty;
+    }
+
+    renderCart();
+    renderMenu(currentFilteredItems);
+
+    if (addedCount > 0) {
+        let msg = `✅ 已將曾點過的 <b>${addedCount}</b> 份餐點加入購物車！`;
+        if (unmatchedItems.length > 0) {
+            msg += `<br><span style="font-size:13px; color:#d9363e;">（以下品項已變更或無販售，未自動帶入：${unmatchedItems.join('、')}）</span>`;
+        }
+        setTimeout(() => {
+            openCartModal();
+            if (unmatchedItems.length > 0) {
+                callCustomAlert('部分品項未帶入', msg, null, false);
+            }
+        }, isFromRedirect ? 250 : 100);
+    } else if (unmatchedItems.length > 0) {
+        callCustomAlert('提示', `⚠️ 歷史餐點（${unmatchedItems.join('、')}）已無販售或名稱變更，請重新選擇餐點。`, null, false);
+    }
+}
+
 window.onload = async function() {
     currentCardId = checkAccess();
     if (!currentCardId) return;
@@ -1983,12 +2111,31 @@ window.onload = async function() {
     renderMenu(menuItems);
     await syncPricesFromBackend();
     setInterval(syncPricesFromBackend, 10000);
-    renderCart();
+
+    // 檢查是否有從「曾點過」帶入的歷史訂單資料
+    const rawPayload = sessionStorage.getItem('reorderPayload');
+    if (rawPayload) {
+        try {
+            const reorderData = JSON.parse(rawPayload);
+            sessionStorage.removeItem('reorderPayload'); // 讀取後立刻清除，避免重新整理重複加入
+            applyReorderDataToCart(reorderData, true);
+        } catch (e) {
+            console.error('解析曾點過資料失敗:', e);
+            renderCart();
+        }
+    } else {
+        renderCart();
+    }
 
     await fetchEmployeeList();
     updateHeaderUserInfo(currentCardId);
     startCutoffCountdown();
 };
+
+window.addEventListener('storage', (e) => {
+    fetchCutoffSetting();
+    updateCountdownUI();
+});
 
 /* ==================== 頂部導覽列互動功能 (選擇院區 / 付款介紹 / 曾點過 / 拉霸機) ==================== */
 function callCustomAlert(title, message, callback, showCancel = true) {
@@ -2168,22 +2315,25 @@ async function fetchGlobalOrders(targetCardId) {
             const safeOrderId = String(orderId).replace(/'/g, "\\'").replace(/"/g, '&quot;');
             const safeTimeKey = String(timeKey).replace(/'/g, "\\'").replace(/"/g, '&quot;');
             const safeShopName = String(shopName).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            const safeMealText = String(fullMealText).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            const safeNoteText = String(order.note || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
             const tdAction = document.createElement('td');
             tdAction.style.textAlign = 'center';
             tdAction.style.whiteSpace = 'nowrap';
 
+            let actionBtns = `<button class="order-action-btn btn-reorder-order" onclick="reorderFromHistory('${safeShopName}', '${safeMealText}', '${safeNoteText}')">曾點過</button>`;
+
             const canModify = isTodayOrYesterdayOrder(order);
             if (isAllowCancel && canModify) {
-                tdAction.innerHTML = `
+                actionBtns += `
                     <button class="order-action-btn btn-edit-order" onclick="editOrder('${safeOrderId}', '${safeTimeKey}', '${safeShopName}')">修改</button>
                     <button class="order-action-btn btn-cancel-order" onclick="cancelOrder('${safeOrderId}', '${safeTimeKey}')">取消</button>
                 `;
             } else if (!isAllowCancel && canModify) {
-                tdAction.innerHTML = `<span class="cart-cancel-disabled">🚫 關閉取消</span>`;
-            } else {
-                tdAction.innerHTML = `<span style="color: #888; font-size: 12px;">已結案</span>`;
+                actionBtns += `<span class="cart-cancel-disabled">🚫 關閉取消</span>`;
             }
+            tdAction.innerHTML = actionBtns;
             
             tr.appendChild(tdUser);
             tr.appendChild(tdDept);
