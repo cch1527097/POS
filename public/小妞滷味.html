@@ -2299,7 +2299,7 @@ async function fetchGlobalOrders(targetCardId) {
             const safeMealText = String(fullMealText).replace(/'/g, "\\'").replace(/"/g, '&quot;');
             const safeNoteText = String(order.note || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
-            const reorderBtnHtml = `<button class="order-action-btn btn-reorder-order" onclick="reorderFromHistory('${safeShopName}', '${safeMealText}', ${Number(totalAmount) || 0}, '${safeNoteText}')">🔄 曾點過</button>`;
+            const reorderBtnHtml = `<button class="order-action-btn btn-reorder-order" onclick="reorderFromHistory('${safeShopName}', '${safeMealText}', ${Number(totalAmount) || 0}, '${safeNoteText}')">曾點過</button>`;
 
             const tdAction = document.createElement('td');
             tdAction.style.textAlign = 'center';
