@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>鮮御捲海苔飯捲 - 醫鹿訂餐系統</title>
+    <title>和可咖喱 - 醫鹿訂餐系統</title>
     <!-- 設定分頁 Favicon 圖示 -->
     <link rel="icon" href="logo.gif" type="image/gif">
     <link rel="shortcut icon" href="logo.gif" type="image/gif">
@@ -11,10 +11,10 @@
         html { scroll-behavior: smooth; }
 
         :root { 
-            --primary: #2e7d32;       /* 品牌主題色：海苔翠綠 */
-            --primary-light: #e8f5e9; /* 淺綠底色 */
-            --primary-hover: #1b5e20; /* 深綠 Hover */
-            --accent: #d97706;        /* 強調色：玉子燒金黃 */
+            --primary: #d97706;       /* 品牌主題色：濃厚咖哩金 */
+            --primary-light: #fef3c7; /* 淺暖黃底色 */
+            --primary-hover: #b45309; /* 深焦糖 Hover */
+            --accent: #b91c1c;        /* 強調色：和風赤紅 */
             --bg-main: #f8fafc;       
             --text-dark: #0f172a;      
             --text-muted: #64748b;    
@@ -245,7 +245,7 @@
             justify-content: center;
             font-size: 32px;
             font-weight: bold;
-            box-shadow: 0 4px 10px rgba(46, 125, 50, 0.25);
+            box-shadow: 0 4px 10px rgba(217, 119, 6, 0.28);
             flex-shrink: 0;
         }
         .store-details h1 { margin: 0 0 8px 0; font-size: 22px; font-weight: 700; color: var(--text-dark); }
@@ -275,7 +275,7 @@
         }
 
         .promo-text { color: #1e293b; }
-        .promo-text b { font-weight: 800; color: var(--primary); }
+        .promo-text b { font-weight: 800; color: var(--primary-hover); }
 
         .info-banner { 
             background: #e0f2fe; 
@@ -311,12 +311,12 @@
         }
         .side-cat-item:hover, .side-cat-item.active { 
             background: var(--primary-light); 
-            color: var(--primary); 
+            color: var(--primary-hover); 
         }
 
         .menu-content { flex: 1; min-width: 0; }
         .category-block { margin-bottom: 30px; scroll-margin-top: 130px; }
-        .category-title { font-size: 18px; font-weight: 700; color: var(--primary); margin: 0 0 14px 0; border-bottom: 2px solid var(--primary-light); padding-bottom: 6px; display: flex; align-items: center; justify-content: space-between; }
+        .category-title { font-size: 18px; font-weight: 700; color: var(--primary-hover); margin: 0 0 14px 0; border-bottom: 2px solid var(--primary-light); padding-bottom: 6px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
         .category-subtitle { font-size: 12px; font-weight: 500; color: var(--text-muted); }
         
         .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
@@ -334,21 +334,24 @@
         }
         .item-card:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.05); }
         .item-info { flex: 1; padding-right: 12px; display: flex; flex-direction: column; height: 100%; justify-content: space-between; min-width: 0; }
-        .item-name { font-weight: 700; color: var(--text-dark); font-size: 15px; margin-bottom: 4px; word-break: break-word; }
+        .item-name { font-weight: 700; color: var(--text-dark); font-size: 15px; margin-bottom: 4px; word-break: break-word; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+        .badge-tag { font-size: 11px; padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+        .badge-hot { background: #dbeafe; color: #1d4ed8; }
+        .badge-new { background: #fee2e2; color: #dc2626; }
         .item-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .item-price-zone { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
-        .item-price { color: var(--primary); font-weight: 800; font-size: 15px; }
+        .item-price { color: var(--primary-hover); font-weight: 800; font-size: 15px; }
         
         .item-img-placeholder {
             width: 66px;
             height: 66px;
-            background: #f8fafc;
+            background: #fffbeb;
             border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 24px;
-            border: 1px solid #f1f5f9;
+            border: 1px solid #fef3c7;
             flex-shrink: 0;
             cursor: pointer;
             position: relative;
@@ -477,7 +480,7 @@
 
         .cutoff-title {
             font-size: 11px;
-            color: var(--primary);
+            color: var(--primary-hover);
             font-weight: bold;
             margin-bottom: 2px;
             display: flex;
@@ -488,7 +491,7 @@
         .cutoff-time-text {
             font-size: 12px;
             font-weight: 800;
-            color: var(--primary);
+            color: var(--primary-hover);
             margin-bottom: 3px;
             line-height: 1.2;
         }
@@ -639,7 +642,7 @@
             font-weight: 600;
             border-radius: 8px;
             cursor: pointer;
-            box-shadow: 0 2px 6px rgba(46, 125, 50, 0.3);
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3);
         }
         .btn-modal-confirm:hover { background: var(--primary-hover); }
 
@@ -720,7 +723,7 @@
         .opt-card.selected {
             border: 2px solid var(--primary);
             background-color: var(--primary-light);
-            color: var(--primary);
+            color: var(--primary-hover);
             font-weight: 700;
         }
 
@@ -767,7 +770,7 @@
 
         .history-table th {
             background-color: var(--primary-light);
-            color: var(--primary);
+            color: var(--primary-hover);
             font-weight: bold;
             padding: 12px 14px;
             border-bottom: 2px solid var(--primary);
@@ -817,8 +820,8 @@
             border-bottom: 1px solid #f5f5f5;
         }
         .branch-item:hover {
-            background-color: #f0f7ee;
-            color: #2b4c23;
+            background-color: #fef3c7;
+            color: #92400e;
         }
         .branch-item .check-icon {
             display: none;
@@ -826,8 +829,8 @@
             font-weight: bold;
         }
         .branch-item.active {
-            background-color: #eef7ed;
-            color: #2b4c23;
+            background-color: #fef3c7;
+            color: #92400e;
             font-weight: bold;
         }
         .branch-item.active .check-icon {
@@ -844,7 +847,7 @@
             background-color: #f8f9fa;
             border-radius: 10px;
             padding: 12px 16px;
-            border-left: 4px solid #4e803c;
+            border-left: 4px solid var(--primary);
             display: flex;
             flex-direction: column;
             gap: 4px;
@@ -852,7 +855,7 @@
         .payment-title {
             font-size: 15px;
             font-weight: bold;
-            color: #2b4c23;
+            color: #92400e;
         }
         .payment-detail {
             font-size: 14px;
@@ -871,15 +874,15 @@
             margin: 2px;
             min-height: 32px;
         }
-.btn-reorder-order {
-    background-color: #f6ffed;
-    color: #237804;
-    border: 1px solid #95de64;
-}
-.btn-reorder-order:hover {
-    background-color: #389e0d;
-    color: #ffffff;
-}
+        .btn-reorder-order {
+            background-color: #f6ffed;
+            color: #237804;
+            border: 1px solid #95de64;
+        }
+        .btn-reorder-order:hover {
+            background-color: #389e0d;
+            color: #ffffff;
+        }
         .btn-edit-order {
             background-color: #e6f4ff;
             color: #0958d9;
@@ -912,7 +915,7 @@
 
         /* ==================== 🎰 吃啥拉霸機樣式 ==================== */
         .slot-machine-body {
-            background: linear-gradient(145deg, #1e3a1e, #2b4c23);
+            background: linear-gradient(145deg, #451a03, #78350f);
             border: 4px solid #d4af37;
             border-radius: 16px;
             padding: 16px 12px;
@@ -998,7 +1001,7 @@
             padding: 8px 4px;
             font-size: 15px;
             font-weight: bold;
-            color: #2b4c23;
+            color: #78350f;
             text-align: center;
             word-break: break-word;
             line-height: 1.25;
@@ -1226,7 +1229,7 @@
             .mobile-accumulated-val {
                 font-size: 17px !important;
                 font-weight: 800 !important;
-                color: var(--primary) !important;
+                color: var(--primary-hover) !important;
                 line-height: 1.1;
             }
 
@@ -1384,7 +1387,7 @@
                     <circle cx="11" cy="11" r="8"/>
                     <path d="M21 21l-4.35-4.35"/>
                 </svg>
-                <input type="text" id="search" oninput="debounceFilterMenu()" placeholder="搜尋商品（例如：飯捲、蛋包飯、咖哩、義大利麵...）">
+                <input type="text" id="search" oninput="debounceFilterMenu()" placeholder="搜尋商品（例如：咖哩、烏龍麵、定食、燒肉、沙拉...）">
             </div>
         </div>
 
@@ -1511,23 +1514,22 @@
 <div class="container">
     <div class="store-banner">
         <div class="store-info-left">
-            <div class="store-logo">捲</div>
+            <div class="store-logo">和</div>
             <div class="store-details">
-                <h1>鮮御捲海苔飯捲</h1>
+                <h1>和可咖喱 鹿港店</h1>
                 <div class="store-meta">
-                    <span class="rating">⭐ 4.3 (24)</span>
-                    <span>🕒 10:30 ~ 13:30，16:00 ~ 19:00</span>
-                    <span>📍 505彰化縣鹿港鎮景福里民族路52號</span>
-                    <span>📞 04-776-2636</span>
+                    <span class="rating">⭐ 4.6 (58)</span>
+                    <span>🕒 11:00 ~ 14:00，17:00 ~ 20:00</span>
+                    <span>🍛 蛋包咖哩 / 日式咖哩 / 豪華咖哩 / 湯咖哩烏龍麵 / 定食</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- 低消訊息橫幅 -->
+    <!-- 餐點特色訊息橫幅 -->
     <div class="promo-banner">
-        <span class="promo-badge">低消</span>
-        <span class="promo-text">外送最低金額 <b>1500</b> 元</span>
+        <span class="promo-badge">推薦</span>
+        <span class="promo-text">咖哩全系列可選 <b>蛋包咖哩 / 日式咖哩 / 豪華咖哩</b>，可加購起司片 <b>+$15</b></span>
     </div>
 
     <div id="card-status" class="info-banner">🔍 正在讀取卡號資訊...</div>
@@ -1589,7 +1591,7 @@
 <div id="branchModal" class="modal-overlay" onclick="closeBranchModal(event)">
     <div class="modal-container" style="max-width: 420px;" onclick="event.stopPropagation()">
         <div class="modal-header">
-            <h3 class="modal-title" style="color: #2b4c23;">請選擇服務院區</h3>
+            <h3 class="modal-title" style="color: #92400e;">請選擇服務院區</h3>
             <button class="modal-close" onclick="closeBranchModal()">&times;</button>
         </div>
         <div class="branch-list">
@@ -1625,7 +1627,7 @@
 <div id="paymentModal" class="modal-overlay" onclick="closePaymentModal(event)">
     <div class="modal-container" style="max-width: 420px;" onclick="event.stopPropagation()">
         <div class="modal-header">
-            <h3 class="modal-title" style="color: #2b4c23;">💵 付款方式說明</h3>
+            <h3 class="modal-title" style="color: #92400e;">💵 付款方式說明</h3>
             <button class="modal-close" onclick="closePaymentModal()">&times;</button>
         </div>
         <div class="payment-modal-body">
@@ -1649,26 +1651,26 @@
 <div id="historyModal" class="modal-overlay" onclick="closeHistoryModal(event)">
     <div class="modal-container history-modal-content" onclick="event.stopPropagation()">
         <div class="modal-header">
-            <h3 class="modal-title" style="display: flex; align-items: center; gap: 8px; color: #2b4c23;">
+            <h3 class="modal-title" style="display: flex; align-items: center; gap: 8px; color: #92400e;">
                 🏛️ 曾點過歷史點餐軌跡
             </h3>
             <button class="modal-close" onclick="closeHistoryModal()">&times;</button>
         </div>
         <div class="modal-body" style="padding: 18px;">
-            <div style="margin-bottom: 12px; font-size: 13px; color: #668062; font-weight: bold; text-align: right;">
+            <div style="margin-bottom: 12px; font-size: 13px; color: #b45309; font-weight: bold; text-align: right;">
                 資料來源：Neon PostgreSQL 資料庫
             </div>
             <div class="history-table-wrapper">
                 <table class="history-table">
                     <thead>
                         <tr>
-                            <th style="width: 13%; background-color: #eff7ee; color: #2b4c23; border-bottom-color: #d6ebd3;">卡號 / 姓名</th>
-                            <th style="width: 10%; background-color: #eff7ee; color: #2b4c23; border-bottom-color: #d6ebd3;">部門</th>
-                            <th style="width: 17%; background-color: #eff7ee; color: #2b4c23; border-bottom-color: #d6ebd3;">日期時間</th>
-                            <th style="width: 26%; background-color: #eff7ee; color: #2b4c23; border-bottom-color: #d6ebd3;">點餐店家 / 內容</th>
-                            <th style="width: 9%; background-color: #eff7ee; color: #2b4c23; border-bottom-color: #d6ebd3;">金額</th>
-                            <th style="width: 12%; background-color: #eff7ee; color: #2b4c23; border-bottom-color: #d6ebd3;">備註說明</th>
-                            <th style="width: 13%; background-color: #eff7ee; color: #2b4c23; border-bottom-color: #d6ebd3; text-align: center;">操作</th>
+                            <th style="width: 13%; background-color: #fef3c7; color: #92400e; border-bottom-color: #fde68a;">卡號 / 姓名</th>
+                            <th style="width: 10%; background-color: #fef3c7; color: #92400e; border-bottom-color: #fde68a;">部門</th>
+                            <th style="width: 17%; background-color: #fef3c7; color: #92400e; border-bottom-color: #fde68a;">日期時間</th>
+                            <th style="width: 26%; background-color: #fef3c7; color: #92400e; border-bottom-color: #fde68a;">點餐店家 / 內容</th>
+                            <th style="width: 9%; background-color: #fef3c7; color: #92400e; border-bottom-color: #fde68a;">金額</th>
+                            <th style="width: 12%; background-color: #fef3c7; color: #92400e; border-bottom-color: #fde68a;">備註說明</th>
+                            <th style="width: 13%; background-color: #fef3c7; color: #92400e; border-bottom-color: #fde68a; text-align: center;">操作</th>
                         </tr>
                     </thead>
                     <tbody id="global-history-list">
@@ -1686,7 +1688,7 @@
 <div id="wheelModal" class="modal-overlay" onclick="closeWheelModal(event)">
     <div class="modal-container" onclick="event.stopPropagation()" style="max-width: 460px; text-align: center;">
         <div class="modal-header">
-            <h3 class="modal-title" style="color: #2b4c23;">🎰 今天吃什麼~吃啥拉霸機</h3>
+            <h3 class="modal-title" style="color: #92400e;">🎰 今天吃什麼~吃啥拉霸機</h3>
             <button class="modal-close" onclick="closeWheelModal()">&times;</button>
         </div>
         <div style="padding: 20px 16px; display: flex; flex-direction: column; align-items: center; position: relative;">
@@ -1711,7 +1713,7 @@
                 </div>
             </div>
 
-            <div id="wheelResult" style="margin-top: 18px; font-size: 18px; font-weight: bold; color: #2b4c23; min-height: 28px;">
+            <div id="wheelResult" style="margin-top: 18px; font-size: 18px; font-weight: bold; color: #92400e; min-height: 28px;">
                 點擊下方按鈕啟動拉霸機！
             </div>
 
@@ -1847,86 +1849,70 @@ window.addEventListener('pageshow', function (event) {
     }
 });
 
-// ==================== 鮮御捲海苔飯捲 六大分區與完整品項 ====================
+// ==================== 咖哩・CURRY 完整菜單分區與品項 ====================
 const categorySubtitles = {
-    "海苔飯捲": "可選 小捲 / 標準 / 加大・加起司+$10、加蛋+$10",
-    "素飯捲": "素食友善・可選 小捲 / 標準 / 加大・加起司+$10、加蛋+$10",
-    "蛋包飯": "可選 番茄醬 或 咖哩醬（素食蛋包飯固定單一口味）",
-    "鐵板麵": "可選 磨菇醬 或 黑胡椒醬",
-    "義大利麵": "可選 紅醬 或 白醬",
-    "湯品": "點任一主餐享加購價 $25・單點原價 $35（自動辨識）"
+    "咖哩・CURRY": "可選 蛋包咖哩 / 日式咖哩 / 豪華咖哩・起司片 +$15",
+    "湯咖哩烏龍麵": "湯底揉合微辣香料，入口溫潤微辛，建議依個人口味適量享用",
+    "定食 ていしょく": "和風主食定食組合",
+    "燒肉HOT": "可選 正常 ($100) 或 肉多多 ($159)",
+    "輕食沙拉": "健康清爽溫沙拉系列",
+    "喫茶一下": "佐餐日式無糖冷泡茶飲",
+    "單點區": "咖哩醬、可樂餅與主菜單點加購"
 };
 
-// 享有湯品加購價資格的主餐分類
-const ELIGIBLE_SOUP_CATEGORIES = ["海苔飯捲", "素飯捲", "蛋包飯", "鐵板麵", "義大利麵"];
-
 const menuItems = [
-    // === 1. 海苔飯捲 (小捲 | 標準 | 加大) ===
-    { name: "蔬果沙拉海苔飯捲", desc: "小捲 $75 / 標準 $85 / 加大 $95", price: 75, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 75, "標準": 85, "加大": 95 } },
-    { name: "三合一總匯海苔飯捲", desc: "小捲 $75 / 標準 $85 / 加大 $95", price: 75, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 75, "標準": 85, "加大": 95 } },
-    { name: "泡菜卡拉海苔飯捲", desc: "微辣風味｜小捲 $75 / 標準 $85 / 加大 $95", price: 75, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 75, "標準": 85, "加大": 95 } },
-    { name: "泡菜燒肉海苔飯捲", desc: "微辣風味｜小捲 $70 / 標準 $85 / 加大 $95", price: 70, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 70, "標準": 85, "加大": 95 } },
-    { name: "泡菜牛肉海苔飯捲", desc: "微辣風味｜小捲 $70 / 標準 $85 / 加大 $95", price: 70, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 70, "標準": 85, "加大": 95 } },
-    { name: "泡菜雞丁海苔飯捲", desc: "微辣風味｜小捲 $70 / 標準 $85 / 加大 $95", price: 70, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 70, "標準": 85, "加大": 95 } },
-    { name: "蘋果雞丁海苔飯捲", desc: "小捲 $70 / 標準 $85 / 加大 $95", price: 70, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 70, "標準": 85, "加大": 95 } },
-    { name: "鮪魚肉鬆海苔飯捲", desc: "小捲 $70 / 標準 $85 / 加大 $95", price: 70, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 70, "標準": 85, "加大": 95 } },
-    { name: "黑胡椒燒肉海苔飯捲", desc: "小捲 $65 / 標準 $80 / 加大 $90", price: 65, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 65, "標準": 80, "加大": 90 } },
-    { name: "卡拉雞腿海苔飯捲", desc: "小捲 $65 / 標準 $80 / 加大 $90", price: 65, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 65, "標準": 80, "加大": 90 } },
-    { name: "沙茶牛肉海苔飯捲", desc: "小捲 $65 / 標準 $80 / 加大 $90", price: 65, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 65, "標準": 80, "加大": 90 } },
-    { name: "梅子牛肉海苔飯捲", desc: "小捲 $65 / 標準 $80 / 加大 $90", price: 65, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 65, "標準": 80, "加大": 90 } },
-    { name: "梅子燒肉海苔飯捲", desc: "小捲 $65 / 標準 $80 / 加大 $90", price: 65, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 65, "標準": 80, "加大": 90 } },
-    { name: "梅子雞丁海苔飯捲", desc: "小捲 $65 / 標準 $80 / 加大 $90", price: 65, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 65, "標準": 80, "加大": 90 } },
-    { name: "辣子雞丁海苔飯捲", desc: "微辣風味｜小捲 $65 / 標準 $80 / 加大 $90", price: 65, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 65, "標準": 80, "加大": 90 } },
-    { name: "咖哩雞丁海苔飯捲", desc: "小捲 $65 / 標準 $80 / 加大 $90", price: 65, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 65, "標準": 80, "加大": 90 } },
-    { name: "日式豬排海苔飯捲", desc: "小捲 $65 / 標準 $80 / 加大 $90", price: 65, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 65, "標準": 80, "加大": 90 } },
-    { name: "鮪魚沙拉海苔飯捲", desc: "小捲 $65 / 標準 $75 / 加大 $85", price: 65, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 65, "標準": 75, "加大": 85 } },
-    { name: "肉鬆沙拉海苔飯捲", desc: "小捲 $65 / 標準 $75 / 加大 $85", price: 65, category: "海苔飯捲", icon: "🍙", customType: "roll", sizes: { "小捲": 65, "標準": 75, "加大": 85 } },
+    // === 1. 咖哩・CURRY (蛋包咖哩 | 日式咖哩 | 豪華咖哩，起司片+15) ===
+    { name: "原味咖哩", desc: "蛋包咖哩 $90 / 日式咖哩 $100 / 豪華咖哩 $125", price: 90, category: "咖哩・CURRY", icon: "🍛", customType: "curry", tiers: { "蛋包咖哩": 90, "日式咖哩": 100, "豪華咖哩": 125 } },
+    { name: "日式唐揚雞咖哩", desc: "👍推薦｜蛋包咖哩 $150 / 日式咖哩 $160 / 豪華咖哩 $185", price: 150, tag: "推薦", category: "咖哩・CURRY", icon: "🍛", customType: "curry", tiers: { "蛋包咖哩": 150, "日式咖哩": 160, "豪華咖哩": 185 } },
+    { name: "綜合可樂餅咖哩(蔬菜、起司)", desc: "蛋包咖哩 $155 / 日式咖哩 $165 / 豪華咖哩 $190", price: 155, category: "咖哩・CURRY", icon: "🍛", customType: "curry", tiers: { "蛋包咖哩": 155, "日式咖哩": 165, "豪華咖哩": 190 } },
+    { name: "日式炸豬排咖哩", desc: "👍推薦｜蛋包咖哩 $160 / 日式咖哩 $170 / 豪華咖哩 $195", price: 160, tag: "推薦", category: "咖哩・CURRY", icon: "🍛", customType: "curry", tiers: { "蛋包咖哩": 160, "日式咖哩": 170, "豪華咖哩": 195 } },
+    { name: "日式漢堡排咖哩", desc: "🆕新推｜蛋包咖哩 $160 / 日式咖哩 $170 / 豪華咖哩 $195", price: 160, tag: "新推", category: "咖哩・CURRY", icon: "🍛", customType: "curry", tiers: { "蛋包咖哩": 160, "日式咖哩": 170, "豪華咖哩": 195 } },
+    { name: "義式烤雞腿咖哩", desc: "👍推薦｜蛋包咖哩 $160 / 日式咖哩 $170 / 豪華咖哩 $195", price: 160, tag: "推薦", category: "咖哩・CURRY", icon: "🍛", customType: "curry", tiers: { "蛋包咖哩": 160, "日式咖哩": 170, "豪華咖哩": 195 } },
+    { name: "鹽烤鯖魚咖哩", desc: "蛋包咖哩 $195 / 日式咖哩 $205 / 豪華咖哩 $225", price: 195, category: "咖哩・CURRY", icon: "🍛", customType: "curry", tiers: { "蛋包咖哩": 195, "日式咖哩": 205, "豪華咖哩": 225 } },
 
-    // === 2. 素飯捲 (小捲 | 標準 | 加大) ===
-    { name: "豆絲火腿素飯捲", desc: "小捲 $65 / 標準 $75 / 加大 $85", price: 65, category: "素飯捲", icon: "🥬", customType: "roll", sizes: { "小捲": 65, "標準": 75, "加大": 85 } },
-    { name: "香酥素鬆素飯捲", desc: "小捲 $65 / 標準 $75 / 加大 $85", price: 65, category: "素飯捲", icon: "🥬", customType: "roll", sizes: { "小捲": 65, "標準": 75, "加大": 85 } },
-    { name: "韓式泡菜素飯捲", desc: "微辣風味｜小捲 $65 / 標準 $80 / 加大 $90", price: 65, category: "素飯捲", icon: "🥬", customType: "roll", sizes: { "小捲": 65, "標準": 80, "加大": 90 } },
-    { name: "泡菜火腿素飯捲", desc: "微辣風味｜小捲 $70 / 標準 $80 / 加大 $90", price: 70, category: "素飯捲", icon: "🥬", customType: "roll", sizes: { "小捲": 70, "標準": 80, "加大": 90 } },
-    { name: "招牌綜合素飯捲", desc: "小捲 $70 / 標準 $80 / 加大 $90", price: 70, category: "素飯捲", icon: "🥬", customType: "roll", sizes: { "小捲": 70, "標準": 80, "加大": 90 } },
-    { name: "蔬果沙拉素飯捲", desc: "小捲 $75 / 標準 $85 / 加大 $95", price: 75, category: "素飯捲", icon: "🥬", customType: "roll", sizes: { "小捲": 75, "標準": 85, "加大": 95 } },
+    // === 2. 湯咖哩烏龍麵 ===
+    { name: "原味叉燒湯咖哩烏龍麵", desc: "湯底揉合微辣香料，入口溫潤微辛", price: 120, category: "湯咖哩烏龍麵", icon: "🍜", customType: "none" },
+    { name: "日式唐揚雞湯咖哩烏龍麵", desc: "湯底揉合微辣香料，入口溫潤微辛", price: 180, category: "湯咖哩烏龍麵", icon: "🍜", customType: "none" },
+    { name: "日式炸豬排湯咖哩烏龍麵", desc: "湯底揉合微辣香料，入口溫潤微辛", price: 185, category: "湯咖哩烏龍麵", icon: "🍜", customType: "none" },
+    { name: "綜合可樂餅湯咖哩烏龍麵", desc: "湯底揉合微辣香料，入口溫潤微辛", price: 185, category: "湯咖哩烏龍麵", icon: "🍜", customType: "none" },
+    { name: "義式烤雞腿湯咖哩烏龍麵", desc: "湯底揉合微辣香料，入口溫潤微辛", price: 190, category: "湯咖哩烏龍麵", icon: "🍜", customType: "none" },
 
-    // === 3. 蛋包飯 (番茄 | 咖哩) ===
-    { name: "原味蛋包飯", desc: "番茄 $75 / 咖哩 $80", price: 75, category: "蛋包飯", icon: "🍳", customType: "sauce", sauces: { "番茄": 75, "咖哩": 80 } },
-    { name: "肉鬆蛋包飯", desc: "番茄 $80 / 咖哩 $85", price: 80, category: "蛋包飯", icon: "🍳", customType: "sauce", sauces: { "番茄": 80, "咖哩": 85 } },
-    { name: "鮪魚蛋包飯", desc: "番茄 $85 / 咖哩 $90", price: 85, category: "蛋包飯", icon: "🍳", customType: "sauce", sauces: { "番茄": 85, "咖哩": 90 } },
-    { name: "泡菜蛋包飯", desc: "番茄 $85 / 咖哩 $90", price: 85, category: "蛋包飯", icon: "🍳", customType: "sauce", sauces: { "番茄": 85, "咖哩": 90 } },
-    { name: "雞丁蛋包飯", desc: "番茄 $85 / 咖哩 $90", price: 85, category: "蛋包飯", icon: "🍳", customType: "sauce", sauces: { "番茄": 85, "咖哩": 90 } },
-    { name: "蝦仁蛋包飯", desc: "番茄 $85 / 咖哩 $90", price: 85, category: "蛋包飯", icon: "🍳", customType: "sauce", sauces: { "番茄": 85, "咖哩": 90 } },
-    { name: "培根蛋包飯", desc: "番茄 $85 / 咖哩 $90", price: 85, category: "蛋包飯", icon: "🍳", customType: "sauce", sauces: { "番茄": 85, "咖哩": 90 } },
-    { name: "燒肉蛋包飯", desc: "番茄 $90 / 咖哩 $95", price: 90, category: "蛋包飯", icon: "🍳", customType: "sauce", sauces: { "番茄": 90, "咖哩": 95 } },
-    { name: "牛肉蛋包飯", desc: "番茄 $90 / 咖哩 $95", price: 90, category: "蛋包飯", icon: "🍳", customType: "sauce", sauces: { "番茄": 90, "咖哩": 95 } },
-    { name: "豬排蛋包飯", desc: "番茄 $95 / 咖哩 $100", price: 95, category: "蛋包飯", icon: "🍳", customType: "sauce", sauces: { "番茄": 95, "咖哩": 100 } },
-    { name: "卡拉蛋包飯", desc: "番茄 $100 / 咖哩 $105", price: 100, category: "蛋包飯", icon: "🍳", customType: "sauce", sauces: { "番茄": 100, "咖哩": 105 } },
-    { name: "素食蛋包飯", desc: "單一口味 $75", price: 75, category: "蛋包飯", icon: "🍳", customType: "none" },
+    // === 3. 定食 ていしょく ===
+    { name: "蒲燒鯛魚定食", desc: "和風主食定食", price: 120, category: "定食 ていしょく", icon: "🍱", customType: "none" },
+    { name: "日式唐揚雞定食", desc: "和風主食定食", price: 130, category: "定食 ていしょく", icon: "🍱", customType: "none" },
+    { name: "日式炸豬排定食", desc: "和風主食定食", price: 140, category: "定食 ていしょく", icon: "🍱", customType: "none" },
+    { name: "日式漢堡排定食", desc: "🆕新推・👍推薦｜和風主食定食", price: 140, tag: "新推", category: "定食 ていしょく", icon: "🍱", customType: "none" },
+    { name: "義式烤雞定食", desc: "和風主食定食", price: 145, category: "定食 ていしょく", icon: "🍱", customType: "none" },
+    { name: "鹽烤鯖魚定食", desc: "👍推薦｜和風主食定食", price: 170, tag: "推薦", category: "定食 ていしょく", icon: "🍱", customType: "none" },
+    { name: "香煎鮭魚定食", desc: "和風主食定食", price: 200, category: "定食 ていしょく", icon: "🍱", customType: "none" },
+    { name: "柚香鮭魚定食", desc: "👍推薦｜和風主食定食", price: 200, tag: "推薦", category: "定食 ていしょく", icon: "🍱", customType: "none" },
 
-    // === 4. 鐵板麵 (磨菇 | 黑胡椒) ===
-    { name: "鐵板麵＋蛋", desc: "磨菇 $60 / 黑胡椒 $60", price: 60, category: "鐵板麵", icon: "🍝", customType: "sauce", sauces: { "磨菇": 60, "黑胡椒": 60 } },
-    { name: "燻雞鐵板麵", desc: "磨菇 $80 / 黑胡椒 $80", price: 80, category: "鐵板麵", icon: "🍝", customType: "sauce", sauces: { "磨菇": 80, "黑胡椒": 80 } },
-    { name: "培根鐵板麵", desc: "磨菇 $80 / 黑胡椒 $80", price: 80, category: "鐵板麵", icon: "🍝", customType: "sauce", sauces: { "磨菇": 80, "黑胡椒": 80 } },
-    { name: "泡菜鐵板麵", desc: "磨菇 $80 / 黑胡椒 $80", price: 80, category: "鐵板麵", icon: "🍝", customType: "sauce", sauces: { "磨菇": 80, "黑胡椒": 80 } },
-    { name: "牛肉鐵板麵", desc: "磨菇 $85 / 黑胡椒 $85", price: 85, category: "鐵板麵", icon: "🍝", customType: "sauce", sauces: { "磨菇": 85, "黑胡椒": 85 } },
-    { name: "燒肉鐵板麵", desc: "磨菇 $85 / 黑胡椒 $85", price: 85, category: "鐵板麵", icon: "🍝", customType: "sauce", sauces: { "磨菇": 85, "黑胡椒": 85 } },
-    { name: "豬排鐵板麵", desc: "磨菇 $85 / 黑胡椒 $85", price: 85, category: "鐵板麵", icon: "🍝", customType: "sauce", sauces: { "磨菇": 85, "黑胡椒": 85 } },
-    { name: "卡拉鐵板麵", desc: "磨菇 $90 / 黑胡椒 $90", price: 90, category: "鐵板麵", icon: "🍝", customType: "sauce", sauces: { "磨菇": 90, "黑胡椒": 90 } },
+    // === 4. 燒肉HOT (正常 | 肉多多) ===
+    { name: "韓式秘製燒肉(豬)", desc: "正常 $100 / 肉多多 $159", price: 100, category: "燒肉HOT", icon: "🥩", customType: "portion", portions: { "正常": 100, "肉多多": 159 } },
 
-    // === 5. 義大利麵 (紅醬 | 白醬) ===
-    { name: "義大利麵", desc: "紅醬 $70 / 白醬 $70", price: 70, category: "義大利麵", icon: "🍝", customType: "sauce", sauces: { "紅醬": 70, "白醬": 70 } },
-    { name: "培根義大利麵", desc: "紅醬 $85 / 白醬 $85", price: 85, category: "義大利麵", icon: "🍝", customType: "sauce", sauces: { "紅醬": 85, "白醬": 85 } },
-    { name: "雞肉義大利麵", desc: "紅醬 $85 / 白醬 $85", price: 85, category: "義大利麵", icon: "🍝", customType: "sauce", sauces: { "紅醬": 85, "白醬": 85 } },
-    { name: "牛肉義大利麵", desc: "紅醬 $90 / 白醬 $90", price: 90, category: "義大利麵", icon: "🍝", customType: "sauce", sauces: { "紅醬": 90, "白醬": 90 } },
-    { name: "燒肉義大利麵", desc: "紅醬 $90 / 白醬 $90", price: 90, category: "義大利麵", icon: "🍝", customType: "sauce", sauces: { "紅醬": 90, "白醬": 90 } },
-    { name: "豬排義大利麵", desc: "紅醬 $95 / 白醬 $95", price: 95, category: "義大利麵", icon: "🍝", customType: "sauce", sauces: { "紅醬": 95, "白醬": 95 } },
-    { name: "卡拉義大利麵", desc: "紅醬 $100 / 白醬 $100", price: 100, category: "義大利麵", icon: "🍝", customType: "sauce", sauces: { "紅醬": 100, "白醬": 100 } },
+    // === 5. 輕食沙拉 ===
+    { name: "蔬食溫沙拉", desc: "清爽時蔬溫沙拉", price: 80, category: "輕食沙拉", icon: "🥗", customType: "none" },
+    { name: "黑椒舒肥溫沙拉", desc: "黑椒風味舒肥雞胸溫沙拉", price: 145, category: "輕食沙拉", icon: "🥗", customType: "none" },
+    { name: "味噌唐辛舒肥溫沙拉", desc: "味噌唐辛微辣舒肥雞胸溫沙拉", price: 145, category: "輕食沙拉", icon: "🥗", customType: "none" },
 
-    // === 6. 湯品 (加購價 $25 | 原價 $35) ===
-    { name: "貢丸湯", desc: "加購價 $25 / 原價 $35", price: 25, category: "湯品", icon: "🥣", customType: "soup", options: { "加購價": 25, "原價": 35 } },
-    { name: "蛋花湯", desc: "加購價 $25 / 原價 $35", price: 25, category: "湯品", icon: "🥣", customType: "soup", options: { "加購價": 25, "原價": 35 } },
-    { name: "玉米濃湯", desc: "加購價 $25 / 原價 $35", price: 25, category: "湯品", icon: "🥣", customType: "soup", options: { "加購價": 25, "原價": 35 } }
+    // === 6. 喫茶一下 ===
+    { name: "日式冷泡茶", desc: "清香回甘冷泡茶", price: 35, category: "喫茶一下", icon: "🍵", customType: "none" },
+    { name: "日式玄米茶", desc: "焙煎玄米香氣茶飲", price: 35, category: "喫茶一下", icon: "🍵", customType: "none" },
+
+    // === 7. 單點區 ===
+    { name: "咖哩醬", desc: "單點濃郁咖哩醬", price: 50, category: "單點區", icon: "🍲", customType: "none" },
+    { name: "蔬菜可樂餅", desc: "單點炸物", price: 30, category: "單點區", icon: "🥔", customType: "none" },
+    { name: "咖哩可樂餅", desc: "單點炸物", price: 35, category: "單點區", icon: "🥔", customType: "none" },
+    { name: "起司可樂餅", desc: "單點炸物", price: 40, category: "單點區", icon: "🧀", customType: "none" },
+    { name: "綜合可樂餅", desc: "單點炸物", price: 65, category: "單點區", icon: "🥔", customType: "none" },
+    { name: "日式唐揚雞(單點)", desc: "單點主菜", price: 65, category: "單點區", icon: "🍗", customType: "none" },
+    { name: "日式炸豬排(單點)", desc: "單點主菜", price: 70, category: "單點區", icon: "🍖", customType: "none" },
+    { name: "義式烤雞腿(單點)", desc: "單點主菜", price: 70, category: "單點區", icon: "🍗", customType: "none" },
+    { name: "黑椒舒肥雞", desc: "單點主菜", price: 70, category: "單點區", icon: "🥩", customType: "none" },
+    { name: "味噌唐辛舒肥雞", desc: "單點主菜", price: 70, category: "單點區", icon: "🥩", customType: "none" },
+    { name: "鹽烤鯖魚(單點)", desc: "單點主菜", price: 110, category: "單點區", icon: "🐟", customType: "none" },
+    { name: "香煎鮭魚(單點)", desc: "單點主菜", price: 130, category: "單點區", icon: "🐟", customType: "none" },
+    { name: "柚香鮭魚(單點)", desc: "單點主菜", price: 130, category: "單點區", icon: "🐟", customType: "none" }
 ];
 
 let cart = {};
@@ -2016,8 +2002,8 @@ function reorderFromHistory(shopName, mealText, noteText) {
         noteText: noteText
     };
 
-    const isCurrentShop = (targetShop && targetShop.includes('鮮御捲')) || 
-                          (mealText && mealText.includes('鮮御捲'));
+    const isCurrentShop = (targetShop && (targetShop.includes('咖哩') || targetShop.includes('CURRY'))) || 
+                          (mealText && (mealText.includes('咖哩・CURRY') || mealText.includes('咖哩專賣')));
 
     if (isCurrentShop) {
         closeHistoryModal();
@@ -2037,11 +2023,9 @@ function applyReorderDataToCart(payload, isFromRedirect = false) {
     if (!payload || !payload.mealText) return;
 
     let rawMeal = String(payload.mealText).trim();
-    // 剝除店名前綴（例如 "鮮御捲：" 或 "鮮御捲海苔飯捲："）
     rawMeal = rawMeal.replace(/^[^：:]+[：:]\s*/, '').trim();
     if (!rawMeal) return;
 
-    // 切割格式：品名(選項)*數量 或 品名*數量
     const itemRegex = /([^*]+?)\*(\d+)/g;
     let match;
     let addedCount = 0;
@@ -2057,14 +2041,15 @@ function applyReorderDataToCart(payload, isFromRedirect = false) {
 
         const firstParenIdx = fullStr.indexOf('(');
         if (firstParenIdx !== -1 && fullStr.endsWith(')')) {
-            itemName = fullStr.slice(0, firstParenIdx).trim();
-            const innerSpec = fullStr.slice(firstParenIdx + 1, -1).trim();
-            if (innerSpec) {
-                optionsArray = innerSpec.split('/').map(s => s.trim()).filter(Boolean);
+            const innerCheck = fullStr.slice(firstParenIdx + 1, -1).trim();
+            // 排除品名自帶括號如 "(蔬菜、起司)" 或 "(單點)" 或 "(豬)"
+            const isSpecLike = /(蛋包咖哩|日式咖哩|豪華咖哩|起司片|正常|肉多多)/.test(innerCheck);
+            if (isSpecLike) {
+                itemName = fullStr.slice(0, firstParenIdx).trim();
+                optionsArray = innerCheck.split('/').map(s => s.trim()).filter(Boolean);
             }
         }
 
-        // 比對菜單品項（精準 -> 標準化比對 -> 模糊包含）
         let menuItem = menuItems.find(m => m.name === itemName);
         if (!menuItem) {
             const normTarget = normalizeItemName(itemName);
@@ -2079,37 +2064,28 @@ function applyReorderDataToCart(payload, isFromRedirect = false) {
             continue;
         }
 
-        // 依照品項類型計算正確單價並補齊預設規格
         let unitPrice = menuItem.price || 0;
 
-        if (menuItem.customType === 'roll') {
-            // 海苔飯捲 / 素飯捲：依尺寸決定底價，加上起司/加蛋 (+$10)
-            const sizeOpt = optionsArray.find(opt => menuItem.sizes && menuItem.sizes[opt] !== undefined);
-            if (sizeOpt) {
-                unitPrice = menuItem.sizes[sizeOpt];
+        if (menuItem.customType === 'curry') {
+            const tierOpt = optionsArray.find(opt => menuItem.tiers && menuItem.tiers[opt] !== undefined);
+            if (tierOpt) {
+                unitPrice = menuItem.tiers[tierOpt];
             } else {
-                const defaultSize = Object.keys(menuItem.sizes)[0];
-                unitPrice = menuItem.sizes[defaultSize];
-                optionsArray.unshift(defaultSize);
+                const defaultTier = Object.keys(menuItem.tiers)[0];
+                unitPrice = menuItem.tiers[defaultTier];
+                optionsArray.unshift(defaultTier);
             }
-            if (optionsArray.includes('加起司')) unitPrice += 10;
-            if (optionsArray.includes('加蛋')) unitPrice += 10;
+            if (optionsArray.includes('加起司片')) unitPrice += 15;
 
-        } else if (menuItem.customType === 'sauce') {
-            // 蛋包飯 / 鐵板麵 / 義大利麵：依醬汁決定價格
-            const sauceOpt = optionsArray.find(opt => menuItem.sauces && menuItem.sauces[opt] !== undefined);
-            if (sauceOpt) {
-                unitPrice = menuItem.sauces[sauceOpt];
+        } else if (menuItem.customType === 'portion') {
+            const portionOpt = optionsArray.find(opt => menuItem.portions && menuItem.portions[opt] !== undefined);
+            if (portionOpt) {
+                unitPrice = menuItem.portions[portionOpt];
             } else {
-                const defaultSauce = Object.keys(menuItem.sauces)[0];
-                unitPrice = menuItem.sauces[defaultSauce];
-                optionsArray.unshift(defaultSauce);
+                const defaultPortion = Object.keys(menuItem.portions)[0];
+                unitPrice = menuItem.portions[defaultPortion];
+                optionsArray.unshift(defaultPortion);
             }
-
-        } else if (menuItem.customType === 'soup') {
-            // 湯品先給原價，稍後統一由 reconcileSoupPricing() 依主餐數量自動轉為加購價 $25
-            unitPrice = menuItem.options?.['原價'] ?? 35;
-            if (optionsArray.length === 0) optionsArray = ['原價'];
         }
 
         const optStr = optionsArray.join(',');
@@ -2129,8 +2105,6 @@ function applyReorderDataToCart(payload, isFromRedirect = false) {
         addedCount += qty;
     }
 
-    // 自動重算湯品加購價資格
-    reconcileSoupPricing();
     renderCart();
     renderMenu(currentFilteredItems);
 
@@ -2171,7 +2145,7 @@ window.onload = async function() {
     renderMenu(menuItems);
     await syncPricesFromBackend();
     setInterval(syncPricesFromBackend, 10000);
-    // 檢查是否有從「曾點過」帶入的歷史訂單資料
+
     const rawPayload = sessionStorage.getItem('reorderPayload');
     if (rawPayload) {
         try {
@@ -2186,7 +2160,7 @@ window.onload = async function() {
         renderCart();
     }
 
-await fetchEmployeeList();
+    await fetchEmployeeList();
     updateHeaderUserInfo(currentCardId);
     startCutoffCountdown();
 };
@@ -2590,7 +2564,6 @@ function spinWheel() {
 function goSelectedShop() {
     if (selectedWheelShop) {
         closeWheelModal();
-        if (selectedWheelShop === '鮮御捲' || selectedWheelShop === '鮮御捲海苔飯捲') return;
         redirectToShop(selectedWheelShop);
     }
 }
@@ -2642,7 +2615,7 @@ async function syncPricesFromBackend() {
 
     if (!stores || !Array.isArray(stores)) return;
 
-    const store = stores.find(s => s.id === 'store_xianyujuan' || (s.name && s.name.includes('鮮御捲')));
+    const store = stores.find(s => s.id === 'store_curry' || (s.name && (s.name.includes('咖哩') || s.name.includes('CURRY'))));
     if (!store || !store.items || store.items.length === 0) return;
 
     const itemPriceMap = {};
@@ -2853,8 +2826,8 @@ async function fetchOthersOrders() {
                 <td>${nameDisplay}</td>
                 <td><span class="dept-badge">${dept}</span></td>
                 <td>${formatDisplayTime(order)}</td>
-                <td style="font-weight: bold; color: var(--primary);">${mealText}</td>
-                <td style="color: var(--primary); font-weight: bold;">$${totalAmount || '-'}</td>
+                <td style="font-weight: bold; color: var(--primary-hover);">${mealText}</td>
+                <td style="color: var(--primary-hover); font-weight: bold;">$${totalAmount || '-'}</td>
             </tr>
         `;
     }).join('');
@@ -2924,81 +2897,7 @@ function formatDisplayTime(obj) {
     return '-';
 }
 
-/* ==================== 菜單與點餐邏輯 (含湯品自動辨識主餐加購價) ==================== */
-// 取得購物車內符合加購資格的主餐總數量（海苔飯捲、素飯捲、蛋包飯、鐵板麵、義大利麵）
-function getEligibleMainMealCount() {
-    let mainCount = 0;
-    Object.values(cart).forEach(cartItem => {
-        const menuDef = menuItems.find(m => m.name === cartItem.baseName);
-        if (menuDef && ELIGIBLE_SOUP_CATEGORIES.includes(menuDef.category)) {
-            mainCount += cartItem.qty;
-        }
-    });
-    return mainCount;
-}
-
-// 取得購物車內目前已享「加購價」的湯品總數量
-function getDiscountedSoupCount() {
-    let soupCount = 0;
-    Object.values(cart).forEach(cartItem => {
-        const menuDef = menuItems.find(m => m.name === cartItem.baseName);
-        if (menuDef && menuDef.category === "湯品" && cartItem.options && cartItem.options.includes("加購價")) {
-            soupCount += cartItem.qty;
-        }
-    });
-    return soupCount;
-}
-
-// 自動同步購物車內湯品價格（1份主餐最多對應1碗加購價湯品）
-function reconcileSoupPricing() {
-    let remainingSlots = getEligibleMainMealCount();
-    const soupEntries = Object.values(cart).filter(item => {
-        const menuDef = menuItems.find(m => m.name === item.baseName);
-        return menuDef && menuDef.category === "湯品";
-    });
-
-    if (soupEntries.length === 0) return;
-
-    // 統計每種湯品的總碗數
-    const soupQtyByName = {};
-    soupEntries.forEach(entry => {
-        soupQtyByName[entry.baseName] = (soupQtyByName[entry.baseName] || 0) + entry.qty;
-        delete cart[entry.key];
-    });
-
-    // 重新依照主餐額度分配：有主餐額度優先配「加購價 $25」，超出則配「原價 $35」
-    Object.entries(soupQtyByName).forEach(([soupName, totalQty]) => {
-        const menuDef = menuItems.find(m => m.name === soupName);
-        const addonPrice = menuDef?.options?.["加購價"] ?? 25;
-        const origPrice = menuDef?.options?.["原價"] ?? 35;
-
-        const addonQty = Math.min(totalQty, remainingSlots);
-        remainingSlots -= addonQty;
-        const origQty = totalQty - addonQty;
-
-        if (addonQty > 0) {
-            const key = `${soupName}|加購價`;
-            cart[key] = {
-                key: key,
-                baseName: soupName,
-                price: addonPrice,
-                qty: addonQty,
-                options: ["加購價"]
-            };
-        }
-        if (origQty > 0) {
-            const key = `${soupName}|原價`;
-            cart[key] = {
-                key: key,
-                baseName: soupName,
-                price: origPrice,
-                qty: origQty,
-                options: ["原價"]
-            };
-        }
-    });
-}
-
+/* ==================== 菜單與點餐邏輯 ==================== */
 function renderMenu(items) {
     const categories = [...new Set(items.map(i => i.category))];
     
@@ -3018,8 +2917,6 @@ function renderMenu(items) {
 
     const menuList = document.getElementById("menu-list");
     menuList.innerHTML = "";
-
-    const hasMainMeal = getEligibleMainMealCount() > getDiscountedSoupCount();
 
     categories.forEach((cat, idx) => {
         const block = document.createElement("div");
@@ -3046,21 +2943,18 @@ function renderMenu(items) {
                 }
             });
 
-            let priceDisplay = "";
-            if (item.customType === 'none') {
-                priceDisplay = `$${item.price}`;
-            } else if (item.customType === 'soup') {
-                priceDisplay = hasMainMeal
-                    ? `$${item.options["加購價"]} <span style="font-size:12px; font-weight:500; color:#64748b;">(符合加購 / 原價$${item.options["原價"]})</span>`
-                    : `$${item.options["原價"]} <span style="font-size:12px; font-weight:500; color:#64748b;">(點主餐加購$${item.options["加購價"]})</span>`;
-            } else {
-                priceDisplay = `$${item.price} 起`;
+            const priceDisplay = (item.customType === 'none') ? `$${item.price}` : `$${item.price} 起`;
+            let badgeHtml = '';
+            if (item.tag === '推薦') {
+                badgeHtml = `<span class="badge-tag badge-hot">👍 推薦</span>`;
+            } else if (item.tag === '新推') {
+                badgeHtml = `<span class="badge-tag badge-new">🆕 新推</span>`;
             }
 
             card.innerHTML = `
                 <div class="item-info">
                     <div>
-                        <div class="item-name">${item.name}</div>
+                        <div class="item-name">${item.name}${badgeHtml}</div>
                         ${item.desc ? `<div class="item-desc" title="${item.desc}">${item.desc}</div>` : ''}
                     </div>
                     <div class="item-price-zone">
@@ -3068,7 +2962,7 @@ function renderMenu(items) {
                     </div>
                 </div>
                 <div class="item-img-placeholder" onclick="clickAddItem('${item.name}')">
-                    ${item.icon || '🍙'}
+                    ${item.icon || '🍛'}
                     ${currentQty > 0 ? `<div style="position:absolute; top:-6px; right:-6px; background:var(--accent); color:white; font-size:11px; font-weight:bold; border-radius:10px; padding:2px 6px;">${currentQty}</div>` : ''}
                 </div>
                 <div class="action-zone">
@@ -3117,74 +3011,41 @@ function clickAddItem(name) {
     let bodyHtml = `${item.desc ? `<div style="font-size:13px; color:#64748b; background:#f8fafc; padding:8px 12px; border-radius:8px; margin-bottom:14px; border-left:3px solid var(--primary);">${item.desc}</div>` : ''}`;
     let initialTotal = item.price;
 
-    if (item.customType === "roll") {
-        // 海苔飯捲 / 素飯捲：尺寸選擇 + 加料 (起司+$10 / 加蛋+$10)
-        const sizeEntries = Object.entries(item.sizes);
-        initialTotal = sizeEntries[0][1];
+    if (item.customType === "curry") {
+        // 咖哩：蛋包咖哩 / 日式咖哩 / 豪華咖哩 + 加料 (起司片 +$15)
+        const tierEntries = Object.entries(item.tiers);
+        initialTotal = tierEntries[0][1];
         bodyHtml += `
             <div class="option-section">
-                <div class="option-section-title"><span class="required">*</span>選擇尺寸 <span class="option-section-hint">(必選)</span></div>
+                <div class="option-section-title"><span class="required">*</span>選擇咖哩類型 <span class="option-section-hint">(必選)</span></div>
                 <div class="option-grid option-grid-3">
-                    ${sizeEntries.map(([sizeName, sizePrice], idx) => `
-                        <div class="opt-card ${idx === 0 ? 'selected' : ''}" data-group="primaryChoice" data-value="${sizeName}" data-price="${sizePrice}">
-                            ${sizeName}<small>$${sizePrice}</small>
+                    ${tierEntries.map(([tierName, tierPrice], idx) => `
+                        <div class="opt-card ${idx === 0 ? 'selected' : ''}" data-group="primaryChoice" data-value="${tierName}" data-price="${tierPrice}">
+                            ${tierName}<small>$${tierPrice}</small>
                         </div>
                     `).join('')}
                 </div>
             </div>
             <div class="option-section">
-                <div class="option-section-title">加料選項 <span class="option-section-hint">(可複選)</span></div>
+                <div class="option-section-title">加料選項 <span class="option-section-hint">(可選)</span></div>
                 <div class="option-grid">
-                    <div class="opt-card" data-group="addons" data-value="加起司" data-price="10">+起司<small>+$10</small></div>
-                    <div class="opt-card" data-group="addons" data-value="加蛋" data-price="10">+加蛋<small>+$10</small></div>
+                    <div class="opt-card" data-group="addons" data-value="加起司片" data-price="15">🧀 起司片<small>+$15</small></div>
                 </div>
             </div>
         `;
-    } else if (item.customType === "sauce") {
-        // 蛋包飯 / 鐵板麵 / 義大利麵：醬汁選擇
-        const sauceEntries = Object.entries(item.sauces);
-        initialTotal = sauceEntries[0][1];
+    } else if (item.customType === "portion") {
+        // 燒肉HOT：正常 / 肉多多
+        const portionEntries = Object.entries(item.portions);
+        initialTotal = portionEntries[0][1];
         bodyHtml += `
             <div class="option-section">
-                <div class="option-section-title"><span class="required">*</span>選擇醬汁 <span class="option-section-hint">(必選)</span></div>
+                <div class="option-section-title"><span class="required">*</span>選擇份量 <span class="option-section-hint">(必選)</span></div>
                 <div class="option-grid">
-                    ${sauceEntries.map(([sauceName, saucePrice], idx) => `
-                        <div class="opt-card ${idx === 0 ? 'selected' : ''}" data-group="primaryChoice" data-value="${sauceName}" data-price="${saucePrice}">
-                            ${sauceName}<small>$${saucePrice}</small>
+                    ${portionEntries.map(([portionName, portionPrice], idx) => `
+                        <div class="opt-card ${idx === 0 ? 'selected' : ''}" data-group="primaryChoice" data-value="${portionName}" data-price="${portionPrice}">
+                            ${portionName}<small>$${portionPrice}</small>
                         </div>
                     `).join('')}
-                </div>
-            </div>
-        `;
-    } else if (item.customType === "soup") {
-        // 湯品：自動辨識購物車內是否有主餐額度（海苔飯捲 / 素飯捲 / 蛋包飯 / 鐵板麵 / 義大利麵）
-        const availableAddonQuota = getEligibleMainMealCount() - getDiscountedSoupCount();
-        const canUseAddon = availableAddonQuota > 0;
-        const addonPrice = item.options["加購價"];
-        const origPrice = item.options["原價"];
-
-        initialTotal = canUseAddon ? addonPrice : origPrice;
-
-        const statusBannerHtml = canUseAddon
-            ? `<div style="font-size:13px; color:#1b5e20; background:#e8f5e9; padding:8px 12px; border-radius:8px; margin-bottom:14px; border-left:3px solid #2e7d32;">
-                ✅ 系統偵測購物車已有主餐（剩餘 <b>${availableAddonQuota}</b> 份加購額度），已自動為您套用 <b>加購價 $${addonPrice}</b>！
-               </div>`
-            : `<div style="font-size:13px; color:#9a3412; background:#fff7ed; padding:8px 12px; border-radius:8px; margin-bottom:14px; border-left:3px solid #ea580c;">
-                ℹ️ 購物車目前無可折抵的主餐（海苔飯捲/素飯捲/蛋包飯/鐵板麵/義大利麵），自動為您套用 <b>原價 $${origPrice}</b>。<br>
-                <span style="font-size:12px; color:#64748b;">（若稍後加點任一主餐，系統將自動幫您降為加購價 $${addonPrice}）</span>
-               </div>`;
-
-        bodyHtml += `
-            ${statusBannerHtml}
-            <div class="option-section">
-                <div class="option-section-title"><span class="required">*</span>價格方案 <span class="option-section-hint">(系統自動辨識，必選)</span></div>
-                <div class="option-grid">
-                    <div class="opt-card ${canUseAddon ? 'selected' : 'disabled'}" data-group="primaryChoice" data-value="加購價" data-price="${addonPrice}" data-disabled="${!canUseAddon}">
-                        加購價<small>${canUseAddon ? `$${addonPrice} (符合資格)` : `$${addonPrice} (須點主餐)`}</small>
-                    </div>
-                    <div class="opt-card ${!canUseAddon ? 'selected' : ''}" data-group="primaryChoice" data-value="原價" data-price="${origPrice}" data-disabled="false">
-                        原價<small>$${origPrice}</small>
-                    </div>
                 </div>
             </div>
         `;
@@ -3268,7 +3129,6 @@ function addItemToCart(item, unitPrice, optionsArray) {
         };
     }
 
-    reconcileSoupPricing();
     renderCart();
     renderMenu(currentFilteredItems);
 }
@@ -3283,7 +3143,6 @@ function removeOneBaseItem(baseName) {
         delete cart[lastKey];
     }
 
-    reconcileSoupPricing();
     renderCart();
     renderMenu(currentFilteredItems);
 }
@@ -3398,7 +3257,6 @@ function changeQtyByKey(key, delta) {
         if (cart[key].qty <= 0) {
             delete cart[key];
         }
-        reconcileSoupPricing();
         renderCart();
         renderMenu(currentFilteredItems);
 
@@ -3498,9 +3356,9 @@ async function submitOrderToServer() {
 
             const payload = {
                 cardId: currentCardId,
-                category: "rice_roll",
+                category: "curry",
                 type: "food",
-                meal: `鮮御捲：${finalSummary.trim()}`,
+                meal: `和可咖喱 ：${finalSummary.trim()}`,
                 spicy: "無",
                 total: finalTotal,
                 note: `總計：$${finalTotal}`
