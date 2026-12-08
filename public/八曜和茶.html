@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>一鳴 義式料理 - 醫鹿訂餐系統</title>
+    <title>八曜和茶 - 醫鹿訂餐系統</title>
     <!-- 設定分頁 Favicon 圖示 -->
     <link rel="icon" href="logo.gif" type="image/gif">
     <link rel="shortcut icon" href="logo.gif" type="image/gif">
@@ -11,10 +11,10 @@
         html { scroll-behavior: smooth; }
 
         :root { 
-            --primary: #1e3a8a;       /* 品牌主題色：深藍 */
-            --primary-light: #eff6ff; /* 淺藍底色 */
-            --primary-hover: #1e40af; /* 深藍 Hover */
-            --accent: #1e3a8a;        
+            --primary: #d97706;       /* 品牌主題色：八曜和茶金棕橘 */
+            --primary-light: #fffbeb; /* 淺暖橘底色 */
+            --primary-hover: #b45309; /* 深金棕 Hover */
+            --accent: #d97706;        
             --bg-main: #f8fafc;       
             --text-dark: #0f172a;      
             --text-muted: #64748b;    
@@ -243,9 +243,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 32px;
+            font-size: 30px;
             font-weight: bold;
-            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+            box-shadow: 0 4px 10px rgba(217, 119, 6, 0.25);
             flex-shrink: 0;
         }
         .store-details h1 { margin: 0 0 8px 0; font-size: 22px; font-weight: 700; color: var(--text-dark); }
@@ -254,6 +254,7 @@
 
         .promo-banner {
             background: var(--primary-light);
+            border: 1px solid #fde68a;
             border-radius: 8px;
             padding: 10px 16px;
             margin-bottom: 24px;
@@ -274,8 +275,8 @@
             flex-shrink: 0;
         }
 
-        .promo-text { color: #1e293b; }
-        .promo-text b { font-weight: 800; color: var(--primary); }
+        .promo-text { color: #78350f; }
+        .promo-text b { font-weight: 800; color: var(--primary-hover); }
 
         .info-banner { 
             background: #e0f2fe; 
@@ -290,7 +291,7 @@
         .main-layout { display: flex; gap: 20px; align-items: flex-start; }
         
         .category-sidebar { 
-            flex: 0 0 200px; 
+            flex: 0 0 210px; 
             background: #fff; 
             border-radius: 12px; 
             padding: 10px; 
@@ -316,9 +317,9 @@
 
         .menu-content { flex: 1; min-width: 0; }
         .category-block { margin-bottom: 30px; scroll-margin-top: 130px; }
-        .category-title { font-size: 18px; font-weight: 700; color: var(--primary); margin: 0 0 14px 0; border-bottom: 2px solid var(--primary-light); padding-bottom: 6px; }
+        .category-title { font-size: 18px; font-weight: 700; color: var(--primary); margin: 0 0 14px 0; border-bottom: 2px solid #fde68a; padding-bottom: 6px; }
         
-        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 16px; }
         
         .item-card {
             background: #fff;
@@ -332,21 +333,22 @@
             transition: transform 0.2s, box-shadow 0.2s;
         }
         .item-card:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.05); }
-        .item-info { flex: 1; padding-right: 12px; display: flex; flex-direction: column; height: 100%; justify-content: space-between; }
-        .item-name { font-weight: 700; color: var(--text-dark); font-size: 15px; margin-bottom: 6px; word-break: break-all; }
+        .item-info { flex: 1; padding-right: 10px; display: flex; flex-direction: column; height: 100%; justify-content: space-between; }
+        .item-name { font-weight: 700; color: var(--text-dark); font-size: 15px; margin-bottom: 4px; word-break: break-word; }
+        .item-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
         .item-price-zone { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
         .item-price { color: var(--text-dark); font-weight: 700; font-size: 15px; }
         
         .item-img-placeholder {
-            width: 70px;
-            height: 70px;
-            background: #f8fafc;
+            width: 64px;
+            height: 64px;
+            background: #fffbeb;
             border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 24px;
-            border: 1px solid #f1f5f9;
+            border: 1px solid #fef3c7;
             flex-shrink: 0;
             cursor: pointer;
             position: relative;
@@ -361,7 +363,7 @@
         .btn-qty { background: #f1f5f9; border: none; color: var(--text-dark); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; user-select: none; transition: background 0.2s; }
         .btn-qty:hover { background: var(--primary); color: white; }
 
-        /* ==================== 懸浮按鈕群 & 截止時間懸浮元件 (電腦預設) ==================== */
+        /* ==================== 懸浮按鈕群 & 截止時間懸浮元件 ==================== */
         .fab-container {
             position: fixed;
             bottom: 24px;
@@ -395,7 +397,6 @@
         .fab-cart { background-color: var(--primary); }
         .fab-exit { background-color: #64748b; }
         
-        /* 電腦版：累計金額圓框（純顯示） */
         .fab-menu { 
             display: flex; 
             background-color: var(--primary); 
@@ -522,7 +523,7 @@
             100% { transform: scale(1); }
         }
 
-        /* ==================== Modal 彈窗樣式 (深藍風格) ==================== */
+        /* ==================== Modal 彈窗樣式 ==================== */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -549,7 +550,7 @@
         .modal-container {
             background: #fff;
             width: 100%;
-            max-width: 480px;
+            max-width: 500px;
             border-radius: 20px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.15);
             overflow: hidden;
@@ -628,13 +629,13 @@
             font-weight: 600;
             border-radius: 10px;
             cursor: pointer;
-            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.3);
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3);
         }
         .btn-modal-confirm:hover { background: var(--primary-hover); }
 
-        /* ==================== 客製化選單 - 按鈕網格 (深藍色風格) ==================== */
+        /* ==================== 客製化選單 - 按鈕網格 ==================== */
         .option-section {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .option-section-title {
@@ -663,9 +664,9 @@
             background: #ffffff;
             border: 1px solid #d1d5db;
             border-radius: 12px;
-            padding: 12px 6px;
+            padding: 10px 6px;
             text-align: center;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             color: #334155;
             cursor: pointer;
@@ -685,7 +686,7 @@
         .opt-card.selected {
             border: 2px solid var(--primary);
             background-color: var(--primary-light);
-            color: var(--primary);
+            color: var(--primary-hover);
             font-weight: 700;
         }
 
@@ -720,16 +721,16 @@
 
         .history-table th {
             background-color: var(--primary-light);
-            color: var(--primary);
+            color: var(--primary-hover);
             font-weight: bold;
             padding: 12px 14px;
-            border-bottom: 2px solid #bfdbfe;
+            border-bottom: 2px solid #fde68a;
             white-space: nowrap;
         }
 
         .history-table td {
             padding: 12px 14px;
-            border-bottom: 1px solid #f0f7ff;
+            border-bottom: 1px solid #fef3c7;
             color: #1e293b;
             vertical-align: middle;
         }
@@ -823,6 +824,15 @@
             transition: all 0.2s ease;
             margin: 2px;
             min-height: 32px;
+        }
+        .btn-reorder-order {
+            background-color: #f6ffed;
+            color: #237804;
+            border: 1px solid #95de64;
+        }
+        .btn-reorder-order:hover {
+            background-color: #389e0d;
+            color: #ffffff;
         }
         .btn-edit-order {
             background-color: #e6f4ff;
@@ -1053,12 +1063,11 @@
             .container { padding: 16px 12px 160px 12px; }
             .store-banner { padding: 16px; flex-direction: column; align-items: flex-start; }
             .store-info-left { gap: 12px; }
-            .store-logo { width: 60px; height: 60px; font-size: 24px; border-radius: 12px; }
+            .store-logo { width: 60px; height: 60px; font-size: 22px; border-radius: 12px; }
             .store-details h1 { font-size: 18px; }
             .menu-grid { grid-template-columns: 1fr; }
             .option-grid { grid-template-columns: repeat(2, 1fr); }
 
-            /* ⏱️ 手機版：拉高「截止時間懸浮框」，與底部工作列保持適度間距 */
             .cutoff-float-badge { 
                 position: fixed !important;
                 bottom: calc(62px + env(safe-area-inset-bottom, 0px) + 14px) !important;
@@ -1105,7 +1114,6 @@
                 white-space: nowrap !important;
             }
 
-            /* 📱 底部固定導覽列 (Bottom Navigation Bar) */
             .fab-container {
                 position: fixed;
                 bottom: 0;
@@ -1305,7 +1313,7 @@
                     <circle cx="11" cy="11" r="8"/>
                     <path d="M21 21l-4.35-4.35"/>
                 </svg>
-                <input type="text" id="search" oninput="debounceFilterMenu()" placeholder="搜尋餐點 (例如：咖哩、烏龍麵、唐揚雞)...">
+                <input type="text" id="search" oninput="debounceFilterMenu()" placeholder="搜尋飲品 (例如：307、和風、白奶茶、柚香)...">
             </div>
         </div>
 
@@ -1389,7 +1397,7 @@
 
 <!-- 📱 底部固定導覽列 / 懸浮按鈕群 -->
 <div class="fab-container">
-    <!-- 1. 累計金額 (電腦版圓框顯示金額；手機版直接醒目大字顯示，無 Icon) -->
+    <!-- 1. 累計金額 -->
     <div class="fab-btn fab-menu" title="目前累計金額" aria-label="累計金額">
         <span class="desktop-accumulated-text" id="desktop-accumulated-total">$0</span>
         <div class="mobile-menu-wrapper" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
@@ -1432,14 +1440,14 @@
 <div class="container">
     <div class="store-banner">
         <div class="store-info-left">
-            <div class="store-logo">鳴</div>
+            <div class="store-logo">8YO</div>
             <div class="store-details">
-                <h1>一鳴 義式料理 鹿港店</h1>
+                <h1>八曜和茶 鹿港店</h1>
                 <div class="store-meta">
-                    <span class="rating">⭐ 4.1 (282)</span>
-                    <span>🕒 11:00 ~ 20:00</span>
-                    <span>📍 505彰化縣鹿港鎮永安里東隆路236之6號</span>
-                    <span>📞 04-777-2991</span>
+                    <span class="rating">⭐ 3.9 (295)</span>
+                    <span>🕒 09:30 ~ 22:00</span>
+                    <span>📍 505彰化縣鹿港鎮順興里中山路324號</span>
+                    <span>📞 04-778-9689</span>
                 </div>
             </div>
         </div>
@@ -1764,61 +1772,74 @@ window.addEventListener('pageshow', function (event) {
     }
 });
 
+// ==================== 八曜和茶完整菜單資料 ====================
 const menuItems = [
-    // === 手作咖哩 ===
-    {name: "咖哩雞排飯", price: 120, category: "手作咖哩 CURRY", icon: "🍛", canChangeRice: true},
-    {name: "咖哩鹹酥雞飯", price: 150, category: "手作咖哩 CURRY", icon: "🍛", canChangeRice: true},
-    {name: "咖哩唐揚雞飯", price: 160, category: "手作咖哩 CURRY", icon: "🍛", canChangeRice: true},
-    {name: "咖哩舒肥雞飯", price: 160, category: "手作咖哩 CURRY", icon: "🍛", canChangeRice: true, hasFlavorOpt: true},
-    {name: "咖哩日式厚切豬排飯", price: 170, category: "手作咖哩 CURRY", icon: "🍛", canChangeRice: true},
-    {name: "炸蝦天婦羅咖哩飯", price: 170, category: "手作咖哩 CURRY", icon: "🍛", canChangeRice: true},
+    // === 和風茶 (無咖啡因) ===
+    { name: "八曜和茶", price: 35, category: "和風茶 (無咖啡因)", icon: "🌾", sub: "無咖啡因 · 穀麥茶", allowToppings: true },
+    { name: "和風308", price: 50, category: "和風茶 (無咖啡因)", icon: "🌾", sub: "無咖啡因 · 焙煎蕎麥", allowToppings: true },
+    { name: "83蜂凝露", price: 55, category: "和風茶 (無咖啡因)", icon: "🍯", sub: "無咖啡因 · 甜度約半糖 · 固定冰量", sweetMode: "fixed_half", iceMode: "fixed_ice", allowToppings: false },
 
-    // === 匠作湯烏龍 ===
-    {name: "日本豆皮湯烏龍", price: 130, category: "匠作湯烏龍 UDON", icon: "🍜", isUdon: true},
-    {name: "特選雪花牛湯烏龍", price: 160, category: "匠作湯烏龍 UDON", icon: "🍜", isUdon: true},
-    {name: "豚梅花湯烏龍", price: 160, category: "匠作湯烏龍 UDON", icon: "🍜", isUdon: true},
+    // === 複方茶 ===
+    { name: "和風307", price: 50, category: "複方茶", icon: "🍵", sub: "輕焙烏龍 + 穀麥", allowToppings: true },
+    { name: "究極308", price: 42, category: "複方茶", icon: "🌾", sub: "固定無糖", sweetMode: "fixed_sugar_free", allowToppings: true },
+    { name: "朝日覺醒紅茶", price: 40, category: "複方茶", icon: "🍂", sub: "果香紅 + 穀麥", allowToppings: true },
+    { name: "83蜂見茶", price: 60, category: "複方茶", icon: "🍯", sub: "甜度約半糖 · 固定冰量", teaBaseOpts: ["紅", "307"], sweetMode: "fixed_half", iceMode: "fixed_ice", allowToppings: false },
 
-    // === 日式炒麵 ===
-    {name: "日式炒泡麵", price: 120, category: "日式炒麵 STIR-FRIED", icon: "🍝"},
-    {name: "日式炒烏龍", price: 130, category: "日式炒麵 STIR-FRIED", icon: "🍝"},
+    // === 自然茶 ===
+    { name: "極上307", price: 37, category: "自然茶", icon: "🍃", sub: "輕焙烏龍 (可選清香/濃厚)", teaStyleOpts: ["清香", "濃厚"], allowToppings: true },
+    { name: "舞伎406紅茶", price: 46, category: "自然茶", icon: "🫖", sub: "果香花香紅茶", allowToppings: true },
+    { name: "大地覺醒紅茶", price: 35, category: "自然茶", icon: "🍂", sub: "果香紅茶", allowToppings: true },
+    { name: "明日清爽茶", price: 35, category: "自然茶", icon: "🌿", sub: "清爽原茶", allowToppings: true },
+    { name: "焙煎黑烏龍", price: 35, category: "自然茶", icon: "🍵", sub: "炭焙黑烏龍", allowToppings: true },
+    { name: "茉妃505", price: 40, category: "自然茶", icon: "🌼", sub: "茉莉綠茶 (可選清香/濃厚)", teaStyleOpts: ["清香", "濃厚"], allowToppings: true },
 
-    // === 職人餐盒 ===
-    {name: "碳烤雞腿餐盒", price: 99, category: "職人餐盒 DONBURI", icon: "🍱", canChangeRice: true},
-    {name: "日式雞排餐盒", price: 99, category: "職人餐盒 DONBURI", icon: "🍱", canChangeRice: true},
-    {name: "打拋豬肉餐盒", price: 99, category: "職人餐盒 DONBURI", icon: "🍱", canChangeRice: true},
-    {name: "和風燒肉餐盒", price: 110, category: "職人餐盒 DONBURI", icon: "🍱", canChangeRice: true},
-    {name: "炙燒豬梅花餐盒", price: 125, category: "職人餐盒 DONBURI", icon: "🍱", canChangeRice: true},
-    {name: "挪威鯖魚(半尾)餐盒", price: 130, category: "職人餐盒 DONBURI", icon: "🍱", canChangeRice: true},
-    {name: "舒肥雞胸餐盒", price: 130, category: "職人餐盒 DONBURI", icon: "🍱", canChangeRice: true, hasFlavorOpt: true},
-    {name: "椒鹽鹹酥雞飯", price: 130, category: "職人餐盒 DONBURI", icon: "🍱", canChangeRice: true},
-    {name: "醬烤鹹酥雞飯", price: 135, category: "職人餐盒 DONBURI", icon: "🍱", canChangeRice: true},
-    {name: "雪花牛肉飯", price: 135, category: "職人餐盒 DONBURI", icon: "🍱", canChangeRice: true},
-    {name: "日式唐揚雞飯", price: 140, category: "職人餐盒 DONBURI", icon: "🍱", canChangeRice: true},
-    {name: "糖醋魚塊飯", price: 140, category: "職人餐盒 DONBURI", icon: "🍱", canChangeRice: true},
-    {name: "厚切豬排飯", price: 150, category: "職人餐盒 DONBURI", icon: "🍱", canChangeRice: true},
-    {name: "炸蝦天婦羅飯", price: 150, category: "職人餐盒 DONBURI", icon: "🍱", canChangeRice: true},
-    {name: "香檸烤鮭魚飯", price: 160, category: "職人餐盒 DONBURI", icon: "🍱", canChangeRice: true},
-    {name: "泰式檸檬魚飯", price: 170, category: "職人餐盒 DONBURI", icon: "🍱", canChangeRice: true},
+    // === 纖果爽 (本區冰數限定) ===
+    { name: "柚香覺醒307", price: 67, category: "纖果爽 (冰數限定)", icon: "🍊", sub: "冰數限定 · 不提供加料", iceMode: "ice_only", allowToppings: false },
+    { name: "柚香覺醒紅茶", price: 65, category: "纖果爽 (冰數限定)", icon: "🍊", sub: "冰數限定 · 不提供加料", iceMode: "ice_only", allowToppings: false },
+    { name: "八曜雙C纖檸露", price: 50, category: "纖果爽 (冰數限定)", icon: "🍋", sub: "無咖啡因 · 冰數限定 · 不提供加料", iceMode: "ice_only", allowToppings: false },
+    { name: "寧夏307", price: 60, category: "纖果爽 (冰數限定)", icon: "🍋", sub: "冰數限定 · 不提供加料", iceMode: "ice_only", allowToppings: false },
+    { name: "明日清爽檸檬茶", price: 55, category: "纖果爽 (冰數限定)", icon: "🍋", sub: "冰數限定 · 不提供加料", iceMode: "ice_only", allowToppings: false },
+    { name: "京楓檸檬紅茶", price: 50, category: "纖果爽 (冰數限定)", icon: "🍋", sub: "冰數限定 · 不提供加料", iceMode: "ice_only", allowToppings: false },
+    { name: "八曜黑檸檬茶", price: 55, category: "纖果爽 (冰數限定)", icon: "🍋", sub: "無咖啡因 · 冰數限定 · 不提供加料", iceMode: "ice_only", allowToppings: false },
+    { name: "83蜂檸爽爽", price: 65, category: "纖果爽 (冰數限定)", icon: "🍯", sub: "最高5分糖 · 固定冰量 · 不提供加料", sweetMode: "max_5", iceMode: "fixed_ice", allowToppings: false },
 
-    // === 輕食小點 ===
-    {name: "酥炸甜不辣", price: 50, category: "輕食小點 SIDE DISH", icon: "🍢"},
-    {name: "醬烤米血", price: 50, category: "輕食小點 SIDE DISH", icon: "🍢"},
-    {name: "手切地瓜", price: 50, category: "輕食小點 SIDE DISH", icon: "🍠"},
-    {name: "蒜香薯條", price: 50, category: "輕食小點 SIDE DISH", icon: "🍟"},
-    {name: "嫩烤豆腐", price: 60, category: "輕食小點 SIDE DISH", icon: "🍢"},
-    {name: "台味鹹酥雞", price: 100, category: "輕食小點 SIDE DISH", icon: "🍗", hasSaltOpt: true},
-    {name: "日式唐揚雞", price: 100, category: "輕食小點 SIDE DISH", icon: "🍗"},
+    // === 極韻白奶茶 ===
+    { name: "8YO極韻白奶茶", price: 79, category: "極韻白奶茶", icon: "🥛", sub: "無咖啡因 · 黑糖甜", sweetMode: "brown_sugar", allowToppings: true },
+    { name: "308極韻白奶茶", price: 79, category: "極韻白奶茶", icon: "🥛", sub: "無咖啡因 · 黑糖甜", sweetMode: "brown_sugar", allowToppings: true },
+    { name: "307極韻白奶茶", price: 89, category: "極韻白奶茶", icon: "🥛", sub: "黑糖甜", sweetMode: "brown_sugar", allowToppings: true },
+    { name: "406極韻白奶茶", price: 89, category: "極韻白奶茶", icon: "🥛", sub: "黑糖甜", sweetMode: "brown_sugar", allowToppings: true },
+    { name: "茉心極韻白奶茶", price: 89, category: "極韻白奶茶", icon: "🥛", sub: "黑糖甜", sweetMode: "brown_sugar", allowToppings: true },
 
-    // === 單點與湯品 ===
-    {name: "外帶湯品", price: 20, category: "單點 / 湯品", icon: "🥣"},
-    {name: "白飯", price: 15, category: "單點 / 湯品", icon: "🍚"},
-    {name: "紫米飯", price: 25, category: "單點 / 湯品", icon: "🍚"},
-    {name: "咖哩醬", price: 30, category: "單點 / 湯品", icon: "🍛"},
+    // === 厚奶茶 ===
+    { name: "覺醒奶茶", price: 55, category: "厚奶茶", icon: "🧋", sub: "黑糖甜", sweetMode: "brown_sugar", allowToppings: true },
+    { name: "匠心奶茶", price: 60, category: "厚奶茶", icon: "🧋", sub: "黑糖甜", sweetMode: "brown_sugar", allowToppings: true },
+    { name: "深煎黑龍奶茶", price: 55, category: "厚奶茶", icon: "🧋", sub: "黑糖甜", sweetMode: "brown_sugar", allowToppings: true },
+    { name: "京彩舞伎奶茶", price: 66, category: "厚奶茶", icon: "🧋", sub: "黑糖甜", sweetMode: "brown_sugar", allowToppings: true },
+    { name: "冬戀奶茶", price: 66, category: "厚奶茶", icon: "🧋", sub: "無咖啡因 · 黑糖甜", sweetMode: "brown_sugar", allowToppings: true },
+    { name: "308炙燒濃乳", price: 66, category: "厚奶茶", icon: "🧋", sub: "無咖啡因 · 黑糖甜", sweetMode: "brown_sugar", allowToppings: true },
+    { name: "83蜂潮奶茶", price: 69, category: "厚奶茶", icon: "🍯", sub: "無咖啡因 · 甜度約半糖 · 固定冰量", sweetMode: "fixed_half", iceMode: "fixed_ice", allowToppings: true },
+    { name: "雪匠奶茶", price: 69, category: "厚奶茶", icon: "🧋", sub: "無咖啡因 · 最低1分糖 · 固定冰量", sweetMode: "min_1", iceMode: "fixed_ice", allowToppings: true },
+    { name: "茉妃雪奶", price: 60, category: "厚奶茶", icon: "🧋", sub: "黑糖甜", sweetMode: "brown_sugar", allowToppings: true },
 
-    // === 經典飲品 ===
-    {name: "冬瓜茶 (500ml)", price: 20, category: "經典飲品 DRINK", icon: "🍹", canAddLemon: true},
-    {name: "紅茶 (500ml)", price: 20, category: "經典飲品 DRINK", icon: "🥤", canAddLemon: true},
-    {name: "可樂 (250ml)", price: 20, category: "經典飲品 DRINK", icon: "🥤", canAddLemon: true}
+    // === 鮮乳定製 (茶乳 / 乳茶 +$10) ===
+    { name: "八曜和風", price: 55, category: "鮮乳定製", icon: "🐄", sub: "無咖啡因 · 茶乳$55 / 乳茶$65", milkRatioOpts: true, allowToppings: true },
+    { name: "牧場覺醒", price: 55, category: "鮮乳定製", icon: "🐄", sub: "茶乳$55 / 乳茶$65", milkRatioOpts: true, allowToppings: true },
+    { name: "牧場黑烏龍", price: 60, category: "鮮乳定製", icon: "🐄", sub: "茶乳$60 / 乳茶$70", milkRatioOpts: true, allowToppings: true },
+    { name: "牧場307", price: 65, category: "鮮乳定製", icon: "🐄", sub: "茶乳$65 / 乳茶$75", milkRatioOpts: true, allowToppings: true },
+    { name: "牧場308", price: 65, category: "鮮乳定製", icon: "🐄", sub: "無咖啡因 · 茶乳$65 / 乳茶$75", milkRatioOpts: true, allowToppings: true },
+    { name: "贅澤香焙歐蕾", price: 66, category: "鮮乳定製", icon: "🐄", sub: "茶乳$66 / 乳茶$76", milkRatioOpts: true, allowToppings: true },
+    { name: "茉妃牧場505", price: 65, category: "鮮乳定製", icon: "🐄", sub: "茶乳$65 / 乳茶$75", milkRatioOpts: true, allowToppings: true },
+
+    // === 乳酸樂多 (本區固定冰量) ===
+    { name: "樂多307", price: 70, category: "乳酸樂多 (固定冰量)", icon: "🍹", sub: "固定冰量", iceMode: "fixed_ice", allowToppings: true },
+    { name: "樂多308", price: 70, category: "乳酸樂多 (固定冰量)", icon: "🍹", sub: "無咖啡因 · 固定冰量", iceMode: "fixed_ice", allowToppings: true },
+    { name: "八曜樂多", price: 60, category: "乳酸樂多 (固定冰量)", icon: "🍹", sub: "無咖啡因 · 固定冰量", iceMode: "fixed_ice", allowToppings: true },
+    { name: "明日樂多", price: 60, category: "乳酸樂多 (固定冰量)", icon: "🍹", sub: "固定冰量", iceMode: "fixed_ice", allowToppings: true },
+    { name: "茉語樂多", price: 70, category: "乳酸樂多 (固定冰量)", icon: "🍹", sub: "固定冰量", iceMode: "fixed_ice", allowToppings: true },
+
+    // === ﾙﾙ益生菌 (本區固定冰量) ===
+    { name: "激酵ﾙﾙ-蜂凝菌乳茶", price: 79, category: "ﾙﾙ益生菌 (固定冰量)", icon: "🥤", sub: "蜂蜜檸檬多多風味 · 固定冰量 · 不提供加料", iceMode: "fixed_ice", allowToppings: false },
+    { name: "順解ﾙﾙ-柚香菌乳茶", price: 79, category: "ﾙﾙ益生菌 (固定冰量)", icon: "🥤", sub: "蜂蜜葡萄柚多多風味 · 固定冰量 · 不提供加料", iceMode: "fixed_ice", allowToppings: false }
 ];
 
 let cart = {};
@@ -1889,6 +1910,139 @@ function updateHeaderUserInfo(cardId) {
     });
 }
 
+/* ==================== 🔁 曾點過自動帶入購物車邏輯 ==================== */
+const bayaoOptionPriceMap = {
+    '乳茶': 10,
+    '蜜漬白玉丸': 10,
+    '蘆薈益生菌': 25
+};
+
+function reorderFromHistory(shopName, mealText, noteText) {
+    let targetShop = shopName;
+    if (targetShop && !shopUrlMap[targetShop]) {
+        const cleanTarget = targetShop.replace(/\s+/g, '');
+        const matchedKey = Object.keys(shopUrlMap).find(k => {
+            const cleanKey = k.replace(/\s+/g, '');
+            return cleanTarget.includes(cleanKey) || cleanKey.includes(cleanTarget);
+        });
+        if (matchedKey) targetShop = matchedKey;
+    }
+
+    const payload = {
+        shopName: targetShop || shopName,
+        mealText: mealText,
+        noteText: noteText
+    };
+
+    const isCurrentShop = (targetShop && targetShop.includes('八曜')) || 
+                          (mealText && (mealText.includes('八曜和茶：') || mealText.includes('八曜：') || mealText.includes('八曜')));
+
+    if (isCurrentShop) {
+        closeHistoryModal();
+        applyReorderDataToCart(payload, false);
+    } else {
+        if (!targetShop || !shopUrlMap[targetShop]) {
+            callCustomAlert('提示', `⚠️ 無法辨識店家 <strong>${shopName || '未知店家'}</strong> 的點餐頁面。`, null, false);
+            return;
+        }
+        sessionStorage.setItem('reorderPayload', JSON.stringify(payload));
+        closeHistoryModal();
+        redirectToShop(targetShop);
+    }
+}
+
+function applyReorderDataToCart(payload, isFromRedirect = false) {
+    if (!payload || !payload.mealText) return;
+
+    let rawMeal = String(payload.mealText).trim();
+    rawMeal = rawMeal.replace(/^[^：:]+[：:]\s*/, '').trim();
+    if (!rawMeal) return;
+
+    const itemRegex = /([^*]+?)\*(\d+)/g;
+    let match;
+    let addedCount = 0;
+    let unmatchedItems = [];
+
+    while ((match = itemRegex.exec(rawMeal)) !== null) {
+        const fullStr = match[1].trim();
+        const qty = parseInt(match[2], 10) || 1;
+        if (!fullStr) continue;
+
+        let itemName = fullStr;
+        let optionsArray = [];
+        let extraPrice = 0;
+
+        const exactMenuMatch = menuItems.find(m => m.name === fullStr || m.name.replace(/\s+/g, '') === fullStr.replace(/\s+/g, ''));
+        if (!exactMenuMatch) {
+            const specMatch = fullStr.match(/^(.+?)\(([^()]+)\)$/);
+            if (specMatch) {
+                itemName = specMatch[1].trim();
+                const rawOpts = specMatch[2].split('/').map(s => s.trim()).filter(Boolean);
+
+                rawOpts.forEach(opt => {
+                    if (['標準', '不加料'].includes(opt)) return;
+                    optionsArray.push(opt);
+                    const matchedKey = Object.keys(bayaoOptionPriceMap).find(k =>
+                        opt === k || opt.startsWith(k)
+                    );
+                    if (matchedKey) {
+                        extraPrice += bayaoOptionPriceMap[matchedKey];
+                    }
+                });
+            }
+        }
+
+        let menuItem = menuItems.find(m => m.name === itemName);
+        if (!menuItem) {
+            const cleanTarget = itemName.replace(/\s+/g, '');
+            menuItem = menuItems.find(m => m.name.replace(/\s+/g, '') === cleanTarget);
+        }
+        if (!menuItem) {
+            menuItem = menuItems.find(m => itemName.includes(m.name) || m.name.includes(itemName));
+        }
+
+        if (!menuItem) {
+            unmatchedItems.push(itemName);
+            continue;
+        }
+
+        const unitPrice = (menuItem.price || 0) + extraPrice;
+        const optStr = optionsArray.join(',');
+        const customKey = `${menuItem.name}|${optStr}`;
+
+        if (cart[customKey]) {
+            cart[customKey].qty += qty;
+        } else {
+            cart[customKey] = {
+                key: customKey,
+                baseName: menuItem.name,
+                price: unitPrice,
+                qty: qty,
+                options: optionsArray
+            };
+        }
+        addedCount += qty;
+    }
+
+    renderCart();
+    renderMenu(currentFilteredItems);
+
+    if (addedCount > 0) {
+        let msg = `✅ 已將曾點過的 <b>${addedCount}</b> 杯飲品加入購物車！`;
+        if (unmatchedItems.length > 0) {
+            msg += `<br><span style="font-size:13px; color:#d9363e;">（以下品項已停售或名稱變更，未自動帶入：${unmatchedItems.join('、')}）</span>`;
+        }
+        setTimeout(() => {
+            openCartModal();
+            if (unmatchedItems.length > 0) {
+                callCustomAlert('部分品項未帶入', msg, null, false);
+            }
+        }, isFromRedirect ? 250 : 100);
+    } else if (unmatchedItems.length > 0) {
+        callCustomAlert('提示', `⚠️ 歷史飲品（${unmatchedItems.join('、')}）已無販售或名稱變更，請重新選擇。`, null, false);
+    }
+}
+
 window.onload = async function() {
     currentCardId = checkAccess();
     if (!currentCardId) return;
@@ -1909,14 +2063,32 @@ window.onload = async function() {
     renderMenu(menuItems);
     await syncPricesFromBackend();
     setInterval(syncPricesFromBackend, 10000);
-    renderCart();
+
+    const rawPayload = sessionStorage.getItem('reorderPayload');
+    if (rawPayload) {
+        try {
+            const reorderData = JSON.parse(rawPayload);
+            sessionStorage.removeItem('reorderPayload');
+            applyReorderDataToCart(reorderData, true);
+        } catch (e) {
+            console.error('解析曾點過資料失敗:', e);
+            renderCart();
+        }
+    } else {
+        renderCart();
+    }
 
     await fetchEmployeeList();
     updateHeaderUserInfo(currentCardId);
     startCutoffCountdown();
 };
 
-/* ==================== 頂部導覽列互動功能 (選擇院區 / 付款介紹 / 曾點過 / 拉霸機) ==================== */
+window.addEventListener('storage', (e) => {
+    fetchCutoffSetting();
+    updateCountdownUI();
+});
+
+/* ==================== 頂部導覽列互動功能 ==================== */
 function callCustomAlert(title, message, callback, showCancel = true) {
     document.getElementById('customAlertTitle').textContent = title;
     document.getElementById('customAlertMessage').innerHTML = message;
@@ -2094,22 +2266,25 @@ async function fetchGlobalOrders(targetCardId) {
             const safeOrderId = String(orderId).replace(/'/g, "\\'").replace(/"/g, '&quot;');
             const safeTimeKey = String(timeKey).replace(/'/g, "\\'").replace(/"/g, '&quot;');
             const safeShopName = String(shopName).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            const safeMealText = String(fullMealText).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            const safeNoteText = String(order.note || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
             const tdAction = document.createElement('td');
             tdAction.style.textAlign = 'center';
             tdAction.style.whiteSpace = 'nowrap';
 
+            let actionBtns = `<button class="order-action-btn btn-reorder-order" onclick="reorderFromHistory('${safeShopName}', '${safeMealText}', '${safeNoteText}')">曾點過</button>`;
+
             const canModify = isTodayOrYesterdayOrder(order);
             if (isAllowCancel && canModify) {
-                tdAction.innerHTML = `
+                actionBtns += `
                     <button class="order-action-btn btn-edit-order" onclick="editOrder('${safeOrderId}', '${safeTimeKey}', '${safeShopName}')">修改</button>
                     <button class="order-action-btn btn-cancel-order" onclick="cancelOrder('${safeOrderId}', '${safeTimeKey}')">取消</button>
                 `;
             } else if (!isAllowCancel && canModify) {
-                tdAction.innerHTML = `<span class="cart-cancel-disabled">🚫 關閉取消</span>`;
-            } else {
-                tdAction.innerHTML = `<span style="color: #888; font-size: 12px;">已結案</span>`;
+                actionBtns += `<span class="cart-cancel-disabled">🚫 關閉取消</span>`;
             }
+            tdAction.innerHTML = actionBtns;
             
             tr.appendChild(tdUser);
             tr.appendChild(tdDept);
@@ -2307,17 +2482,12 @@ function spinWheel() {
 function goSelectedShop() {
     if (selectedWheelShop) {
         closeWheelModal();
-        if (selectedWheelShop === '一鳴' || selectedWheelShop === '一鳴 義式料理') return;
+        if (selectedWheelShop === '八曜和茶') return;
         redirectToShop(selectedWheelShop);
     }
 }
 
 /* ==================== ⏱️ 截止時間與倒數計時邏輯 ==================== */
-window.addEventListener('storage', (e) => {
-    fetchCutoffSetting();
-    updateCountdownUI();
-});
-
 async function startCutoffCountdown() {
     if (cutoffTimerInterval) clearInterval(cutoffTimerInterval);
     await fetchCutoffSetting();
@@ -2355,11 +2525,9 @@ async function syncPricesFromBackend() {
 
     if (!stores || !Array.isArray(stores)) return;
 
-    // 尋找 一鳴 門市 (支援店家 ID 或名稱對照)
-    const store = stores.find(s => s.id === 'store_yiming' || (s.name && s.name.includes('一鳴')));
+    const store = stores.find(s => s.id === 'store_bayao' || (s.name && s.name.includes('八曜')));
     if (!store || !store.items || store.items.length === 0) return;
 
-    // 建立後台品項對照表
     const itemPriceMap = {};
     store.items.forEach(item => {
         if (item.name && item.price !== undefined) {
@@ -2367,7 +2535,6 @@ async function syncPricesFromBackend() {
         }
     });
 
-    // 動態更新 menuItems 價格
     let updated = false;
     menuItems.forEach(item => {
         if (itemPriceMap[item.name] !== undefined && item.price !== itemPriceMap[item.name]) {
@@ -2687,12 +2854,13 @@ function renderMenu(items) {
             card.innerHTML = `
                 <div class="item-info">
                     <div class="item-name">${item.name}</div>
+                    ${item.sub ? `<div class="item-sub">${item.sub}</div>` : ''}
                     <div class="item-price-zone">
-                        <div class="item-price">$${item.price}</div>
+                        <div class="item-price">$${item.price}${item.milkRatioOpts ? ' 起' : ''}</div>
                     </div>
                 </div>
-                <div class="item-img-placeholder">
-                    ${item.icon || '🍲'}
+                <div class="item-img-placeholder" onclick="clickAddItem('${item.name}')">
+                    ${item.icon || '🧋'}
                     ${currentQty > 0 ? `<div style="position:absolute; top:-6px; right:-6px; background:var(--accent); color:white; font-size:11px; font-weight:bold; border-radius:10px; padding:2px 6px;">${currentQty}</div>` : ''}
                 </div>
                 <div class="action-zone" style="margin-left: 10px;">
@@ -2721,7 +2889,8 @@ function filterMenu() {
     } else {
         currentFilteredItems = menuItems.filter(item => 
             item.name.toLowerCase().includes(query) || 
-            item.category.toLowerCase().includes(query)
+            item.category.toLowerCase().includes(query) ||
+            (item.sub && item.sub.toLowerCase().includes(query))
         );
     }
     renderMenu(currentFilteredItems);
@@ -2732,99 +2901,140 @@ function clickAddItem(name) {
     if (!item) return;
 
     let bodyHtml = "";
-    let hasOption = false;
 
+    // 1. 茶底/風味選擇 (例如 83蜂見茶的 紅/307，或 307/505 的 清香/濃厚)
+    if (item.teaBaseOpts) {
+        bodyHtml += `
+            <div class="option-section">
+                <div class="option-section-title"><span class="required">*</span>茶底選擇</div>
+                <div class="option-grid">
+                    ${item.teaBaseOpts.map((opt, idx) => `
+                        <div class="opt-card ${idx === 0 ? 'selected' : ''}" data-group="tea-base" data-value="${opt}" data-price="0">${opt}</div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    if (item.teaStyleOpts) {
+        bodyHtml += `
+            <div class="option-section">
+                <div class="option-section-title"><span class="required">*</span>茶湯風味</div>
+                <div class="option-grid">
+                    ${item.teaStyleOpts.map((opt, idx) => `
+                        <div class="opt-card ${idx === 0 ? 'selected' : ''}" data-group="tea-style" data-value="${opt}" data-price="0">${opt}</div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    // 2. 鮮乳定製比例 (茶乳 / 乳茶 +$10)
+    if (item.milkRatioOpts) {
+        bodyHtml += `
+            <div class="option-section">
+                <div class="option-section-title"><span class="required">*</span>鮮乳比例</div>
+                <div class="option-grid">
+                    <div class="opt-card selected" data-group="milk-ratio" data-value="茶乳" data-price="0">茶乳 ($${item.price})</div>
+                    <div class="opt-card" data-group="milk-ratio" data-value="乳茶" data-price="10">乳茶 ($${item.price + 10})</div>
+                </div>
+            </div>
+        `;
+    }
+
+    // 3. 甜度選項 (依照八曜和茶規則)
+    let sugarOptions = [];
+    let sugarLabelNote = "";
+    switch (item.sweetMode) {
+        case "fixed_sugar_free":
+            sugarOptions = ["無糖(固定)"];
+            sugarLabelNote = " (本品項固定無糖)";
+            break;
+        case "fixed_half":
+            sugarOptions = ["甜度約半糖(固定)"];
+            sugarLabelNote = " (蜂蜜固定比例)";
+            break;
+        case "max_5":
+            sugarOptions = ["無糖", "1分糖", "3分糖", "5分糖"];
+            sugarLabelNote = " (最高5分糖)";
+            break;
+        case "min_1":
+            sugarOptions = ["1分糖", "3分糖", "5分糖", "8分糖"];
+            sugarLabelNote = " (最低1分糖)";
+            break;
+        case "brown_sugar":
+            sugarOptions = ["無糖", "1分糖", "3分糖", "5分糖", "8分糖"];
+            sugarLabelNote = " (黑糖甜)";
+            break;
+        default:
+            sugarOptions = ["無糖", "1分糖", "3分糖", "5分糖", "8分糖"];
+            break;
+    }
+
+    const defaultSugarIdx = sugarOptions.includes("3分糖") ? sugarOptions.indexOf("3分糖") : 0;
     bodyHtml += `
         <div class="option-section">
-            <div class="option-section-title"><span class="required">*</span>容量規格</div>
+            <div class="option-section-title"><span class="required">*</span>甜度選擇${sugarLabelNote}</div>
             <div class="option-grid">
-                <div class="opt-card selected" data-group="size" data-value="標準" data-price="0">標準 ($${item.price})</div>
+                ${sugarOptions.map((s, idx) => `
+                    <div class="opt-card ${idx === defaultSugarIdx ? 'selected' : ''}" data-group="sugar" data-value="${s}" data-price="0">${s}</div>
+                `).join('')}
             </div>
         </div>
     `;
 
-    if (item.canChangeRice) {
-        hasOption = true;
+    // 4. 冰熱選項 (依照八曜和茶規則)
+    let iceOptions = [];
+    let iceLabelNote = "";
+    switch (item.iceMode) {
+        case "fixed_ice":
+            iceOptions = ["固定冰量"];
+            iceLabelNote = " (本區固定冰量)";
+            break;
+        case "ice_only":
+            iceOptions = ["35%冰", "五顆冰", "完全去冰"];
+            iceLabelNote = " (本區冰數限定，恕不提供熱飲)";
+            break;
+        default:
+            iceOptions = ["35%冰", "五顆冰", "完全去冰", "溫", "熱"];
+            break;
+    }
+
+    bodyHtml += `
+        <div class="option-section">
+            <div class="option-section-title"><span class="required">*</span>冰熱選擇${iceLabelNote}</div>
+            <div class="option-grid">
+                ${iceOptions.map((ice, idx) => `
+                    <div class="opt-card ${idx === 0 ? 'selected' : ''}" data-group="ice" data-value="${ice}" data-price="0">${ice}</div>
+                `).join('')}
+            </div>
+        </div>
+    `;
+
+    // 5. 加料選項 (蜜漬白玉丸 +$10 / 蘆薈益生菌 +$25)
+    if (item.allowToppings !== false) {
         bodyHtml += `
             <div class="option-section">
-                <div class="option-section-title"><span class="required">*</span>米飯升級</div>
+                <div class="option-section-title">加料選擇</div>
                 <div class="option-grid">
-                    <div class="opt-card selected" data-group="rice" data-value="白飯" data-price="0">白飯 (預設)</div>
-                    <div class="opt-card" data-group="rice" data-value="換購紫米飯" data-price="15">換購紫米飯(+$15)</div>
+                    <div class="opt-card selected" data-group="topping" data-value="不加料" data-price="0">不加料</div>
+                    <div class="opt-card" data-group="topping" data-value="蜜漬白玉丸" data-price="10">蜜漬白玉丸(+$10)</div>
+                    <div class="opt-card" data-group="topping" data-value="蘆薈益生菌" data-price="25">蘆薈益生菌(+$25)</div>
                 </div>
             </div>
         `;
-    }
-
-    if (item.isUdon) {
-        hasOption = true;
+    } else {
         bodyHtml += `
-            <div class="option-section">
-                <div class="option-section-title">加麵選項</div>
-                <div class="option-grid">
-                    <div class="opt-card selected" data-group="udon-noodle" data-value="不加麵" data-price="0">不加麵</div>
-                    <div class="opt-card" data-group="udon-noodle" data-value="加麵" data-price="30">加麵(+$30)</div>
-                </div>
-            </div>
-            <div class="option-section">
-                <div class="option-section-title">加辣選項</div>
-                <div class="option-grid">
-                    <div class="opt-card selected" data-group="udon-spicy" data-value="不加辣" data-price="0">不加辣</div>
-                    <div class="opt-card" data-group="udon-spicy" data-value="加辣" data-price="30">加辣(+$30)</div>
-                </div>
+            <div style="font-size:12px; color:#64748b; background:#f8fafc; padding:8px 12px; border-radius:8px;">
+                ℹ️ 本飲品含果粒或特殊配方，不提供額外加料。
             </div>
         `;
-    }
-
-    if (item.hasFlavorOpt) {
-        hasOption = true;
-        bodyHtml += `
-            <div class="option-section">
-                <div class="option-section-title"><span class="required">*</span>口味選擇</div>
-                <div class="option-grid">
-                    <div class="opt-card selected" data-group="flavor" data-value="胡椒海鹽" data-price="0">胡椒海鹽</div>
-                    <div class="opt-card" data-group="flavor" data-value="蔥鹽" data-price="0">蔥鹽</div>
-                    <div class="opt-card" data-group="flavor" data-value="椒麻" data-price="0">椒麻</div>
-                </div>
-            </div>
-        `;
-    }
-
-    if (item.hasSaltOpt) {
-        hasOption = true;
-        bodyHtml += `
-            <div class="option-section">
-                <div class="option-section-title"><span class="required">*</span>口味選擇</div>
-                <div class="option-grid">
-                    <div class="opt-card selected" data-group="salt" data-value="椒鹽" data-price="0">椒鹽</div>
-                    <div class="opt-card" data-group="salt" data-value="醬烤" data-price="0">醬烤</div>
-                </div>
-            </div>
-        `;
-    }
-
-    if (item.canAddLemon) {
-        hasOption = true;
-        bodyHtml += `
-            <div class="option-section">
-                <div class="option-section-title">加價風味</div>
-                <div class="option-grid">
-                    <div class="opt-card selected" data-group="lemon" data-value="不加檸檬" data-price="0">不加檸檬</div>
-                    <div class="opt-card" data-group="lemon" data-value="加檸檬" data-price="5">加檸檬(+$5)</div>
-                </div>
-            </div>
-        `;
-    }
-
-    if (!hasOption) {
-        addItemToCart(item, 0, []);
-        return;
     }
 
     showCustomModal({
         title: `請選擇「${item.name}」的規格`,
         bodyHtml: bodyHtml,
-        confirmText: "確定",
+        confirmText: "加入購物車",
         cancelText: "取消",
         showCancel: true,
         onConfirm: () => {
@@ -2832,12 +3042,11 @@ function clickAddItem(name) {
             let options = [];
 
             document.querySelectorAll('#modal-body .opt-card.selected').forEach(card => {
-                const group = card.getAttribute('data-group');
                 const val = card.getAttribute('data-value');
                 const price = parseInt(card.getAttribute('data-price') || 0);
 
                 addPrice += price;
-                if (group !== 'size' && val !== '白飯' && val !== '不加麵' && val !== '不加辣' && val !== '不加檸檬') {
+                if (val && val !== '不加料') {
                     options.push(val);
                 }
             });
@@ -2944,7 +3153,7 @@ function openCartModal() {
 
     let cartContentHtml = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:8px; border-bottom:2px solid #f1f5f9;">
-            <span style="font-weight:bold; font-size:15px;">已點餐點明細</span>
+            <span style="font-weight:bold; font-size:15px;">已點飲品明細</span>
             <button class="btn-clear-all" onclick="clearCartModal()">🗑️ 清空購物車</button>
         </div>
         <div id="modal-cart-list" style="max-height: 280px; overflow-y: auto; margin-bottom: 12px; padding-right: 4px;"></div>
@@ -3073,7 +3282,7 @@ async function submitOrderToServer() {
     if (Object.keys(cart).length === 0) {
         return showCustomModal({
             title: "提示",
-            bodyHtml: "⚠️ 購物車是空的，請先挑選餐點！",
+            bodyHtml: "⚠️ 購物車是空的，請先挑選飲品！",
             confirmText: "確定",
             showCancel: false
         });
@@ -3089,7 +3298,7 @@ async function submitOrderToServer() {
     }
 
     let summaryDetailHtml = `<div style="margin-bottom:6px;">💳 卡號：<b>${currentCardId}</b></div>`;
-    summaryDetailHtml += `<div style="margin-bottom:6px;">📝 餐點明細：<br><span style="color:#475569; font-size:14px;">${finalSummary}</span></div>`;
+    summaryDetailHtml += `<div style="margin-bottom:6px;">📝 飲品明細：<br><span style="color:#475569; font-size:14px;">${finalSummary}</span></div>`;
     summaryDetailHtml += `<div style="font-size:18px; font-weight:bold; margin-top:10px; color:var(--accent);">💰 總金額：$${finalTotal}</div>`;
 
     showCustomModal({
@@ -3105,10 +3314,10 @@ async function submitOrderToServer() {
 
             const payload = {
                 cardId: currentCardId,
-                category: "food",
-                type: "food",
-                meal: `一鳴：${finalSummary.trim()}`,
-                spicy: "依餐點選擇",
+                category: "drink",
+                type: "drink",
+                meal: `八曜和茶：${finalSummary.trim()}`,
+                spicy: "依飲品規格",
                 total: finalTotal,
                 note: `總計：$${finalTotal}`
             };
