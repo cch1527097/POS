@@ -4509,24 +4509,18 @@
                     tdAction.style.textAlign = 'center';
                     tdAction.style.whiteSpace = 'nowrap';
 
-                    const safeMealText = String(fullMealText).replace(/'/g, "\\'").replace(/"/g, '&quot;');
-                    const safeNoteText = String(order.note || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
-                    const reorderBtnHtml = `<button class="order-action-btn btn-reorder-order" onclick="reorderFromHistory('${safeShopName}', '${safeMealText}', ${Number(totalAmount) || 0}, '${safeNoteText}')">🔄 再點一次</button>`;
-
                     const canModify = isTodayOrYesterdayOrder(order);
                     if (isAllowCancel && canModify) {
                         tdAction.innerHTML = `
-                            ${reorderBtnHtml}
                             <button class="order-action-btn btn-edit-order" onclick="editOrder('${safeOrderId}', '${safeTimeKey}', '${safeShopName}')">修改</button>
                             <button class="order-action-btn btn-cancel-order" onclick="cancelOrder('${safeOrderId}', '${safeTimeKey}')">取消</button>
                         `;
                     } else if (!isAllowCancel && canModify) {
                         tdAction.innerHTML = `
-                            ${reorderBtnHtml}
                             <span class="cart-cancel-disabled">🚫 關閉取消</span>
                         `;
                     } else {
-                        tdAction.innerHTML = reorderBtnHtml;
+                        tdAction.innerHTML = `<span style="color: #88a085; font-size: 13px; font-weight: bold;">已結案</span>`;
                     }
                     
                     tr.appendChild(tdUser);
