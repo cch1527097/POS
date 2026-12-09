@@ -2,6 +2,7 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>醫鹿訂餐系統</title>
     <!-- 1. Open Graph 網站名稱 -->
@@ -86,6 +87,127 @@
         }
 
         .hidden { display: none !important; }
+
+        /* ==================== 歷史軌跡圖形化樣式 ==================== */
+.history-dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.stat-card {
+    background: linear-gradient(135deg, #f4faf3 0%, #ffffff 100%);
+    border: 1px solid #d6ebd3;
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.stat-card-title { font-size: 13px; color: #556b52; font-weight: bold; }
+.stat-card-value { font-size: 22px; color: #2b4c23; font-weight: 800; margin-top: 4px; }
+
+.history-charts-row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.chart-box {
+    background: #ffffff;
+    border: 1px solid #e2ebe0;
+    border-radius: 12px;
+    padding: 14px;
+    height: 230px;
+    position: relative;
+}
+
+/* 時間軸卡片列表 */
+.timeline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-left: 3px solid #a4d49d;
+    margin-left: 12px;
+    padding-left: 18px;
+}
+.timeline-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #dcebd9;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    transition: transform 0.2s;
+}
+.timeline-card:hover { transform: translateX(4px); border-color: #4e803c; }
+.timeline-card::before {
+    content: "";
+    position: absolute;
+    left: -25px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background: #4e803c;
+    border: 3px solid #eef7ed;
+    border-radius: 50%;
+}
+.timeline-shop-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #f2f5f1;
+}
+.timeline-content { flex: 1; min-width: 0; }
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.timeline-shop-name { font-size: 16px; font-weight: bold; color: #2b4c23; }
+.timeline-time { font-size: 12.5px; color: #7ba370; }
+.meal-tag {
+    display: inline-block;
+    background: #f0f7ee;
+    color: #2b4c23;
+    border: 1px solid #c8e1c3;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin: 2px 4px 2px 0;
+}
+.option-tag {
+    display: inline-block;
+    background: #fff7e6;
+    color: #d46b08;
+    border: 1px solid #ffd591;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin-top: 4px;
+}
+.timeline-right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+.timeline-price { font-size: 18px; font-weight: 800; color: #1f8a62; }
+
+@media (max-width: 768px) {
+    .history-dashboard, .history-charts-row { grid-template-columns: 1fr; }
+    .timeline-card { flex-direction: column; align-items: flex-start; }
+    .timeline-right { width: 100%; flex-direction: row; justify-content: space-between; align-items: center; }
+}
 
         /* ==================== 頂部 Header 樣式 ==================== */
         .nidin-header {
@@ -2726,41 +2848,48 @@
     </div>
 
     <!-- 曾點過歷史紀錄彈窗 (Modal) -->
-    <div id="historyModal" class="branch-modal-overlay hidden" onclick="closeHistoryModal(event)">
-        <div class="branch-modal-content history-modal-content" onclick="event.stopPropagation()">
-            <div class="branch-modal-header">
-                <h3 style="display: flex; align-items: center; gap: 8px;">
-                    🏛️ 曾點過歷史點餐軌跡
-                </h3>
-                <span class="close-btn" onclick="closeHistoryModal()">&times;</span>
+<div id="historyModal" class="branch-modal-overlay hidden" onclick="closeHistoryModal(event)">
+    <div class="branch-modal-content history-modal-content" onclick="event.stopPropagation()">
+        <div class="branch-modal-header">
+            <h3 style="display: flex; align-items: center; gap: 8px;">
+                📊 曾點過歷史點餐軌跡（視覺化分析）
+            </h3>
+            <span class="close-btn" onclick="closeHistoryModal()">&times;</span>
+        </div>
+        <div class="history-modal-body">
+            <!-- 1. 數據總覽卡片 -->
+            <div class="history-dashboard">
+                <div class="stat-card">
+                    <div class="stat-card-title">🍱 累計點餐次數</div>
+                    <div class="stat-card-value" id="stat-total-count">0 次</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-title">💰 歷史累計花費</div>
+                    <div class="stat-card-value" id="stat-total-spent">$0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-title">🏆 最愛餐廳 TOP 1</div>
+                    <div class="stat-card-value" id="stat-fav-shop" style="font-size: 18px;">-</div>
+                </div>
             </div>
-            <div class="history-modal-body">
-                <div style="margin-bottom: 12px; font-size: 13px; color: #668062; font-weight: bold; text-align: right;">
-                    資料來源：Aiven PostgreSQL 資料庫
+
+            <!-- 2. 雙圖表分析區 -->
+            <div class="history-charts-row">
+                <div class="chart-box">
+                    <canvas id="shopPieChart"></canvas>
                 </div>
-                <div class="history-table-wrapper">
-                    <table class="history-table">
-                        <thead>
-                            <tr>
-                                <th style="width: 13%; background-color: #eff7ee;">卡號 / 姓名</th>
-                                <th style="width: 10%; background-color: #eff7ee;">部門</th>
-                                <th style="width: 17%; background-color: #eff7ee;">日期時間</th>
-                                <th style="width: 26%; background-color: #eff7ee;">點餐店家 / 內容</th>
-                                <th style="width: 9%; background-color: #eff7ee;">金額</th>
-                                <th style="width: 12%; background-color: #eff7ee;">備註說明</th>
-                                <th style="width: 13%; background-color: #eff7ee; text-align: center;">操作</th>
-                            </tr>
-                        </thead>
-                        <tbody id="global-history-list">
-                            <tr>
-                                <td colspan="7" class="no-record">核心資料庫載入中...</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="chart-box">
+                    <canvas id="spendingBarChart"></canvas>
                 </div>
+            </div>
+
+            <!-- 3. 時間軸圖文卡片列表 -->
+            <div id="global-history-timeline" class="timeline-list">
+                <div class="no-record">核心資料庫載入中...</div>
             </div>
         </div>
     </div>
+</div>
 
     <!-- 客製化自訂提示/確認對話框 (Modal) -->
     <div id="customAlertModal" class="branch-modal-overlay hidden" onclick="closeCustomAlert(false)">
@@ -4393,150 +4522,210 @@
             }
         }
 
-        async function fetchGlobalOrders(targetCardId) {
-            const globalHistoryList = document.getElementById('global-history-list');
-            if (!globalHistoryList) return;
-            if (!targetCardId) return;
+        let shopPieChartInstance = null;
+let spendingBarChartInstance = null;
 
-            let isAllowCancel = true;
-            try {
-                const allowRes = await fetch(`/api/allow-cancel?_=${new Date().getTime()}`, { 
-                    cache: 'no-store' 
-                });
-                if (allowRes.ok) {
-                    const allowData = await allowRes.json();
-                    isAllowCancel = (allowData.allowCancel === true || allowData.allowCancel === 'true');
-                }
-            } catch(e) {
-                console.warn('⚠️ 無法讀取取消訂單開關，預設開放:', e);
-            }
+// 自動從首頁 .shop-card 擷取對應店家的圖片網址
+function getShopImageUrl(shopName) {
+    if (!shopName) return 'logo.gif';
+    const cards = document.querySelectorAll('.shop-card');
+    for (const card of cards) {
+        const name = card.querySelector('.shop-name')?.textContent.trim() || '';
+        if (name.includes(shopName) || shopName.includes(name)) {
+            return card.querySelector('img')?.src || 'logo.gif';
+        }
+    }
+    return 'logo.gif';
+}
 
-            try {
-                let orderArray = [];
-                let response = await fetch(`/api/orders?all=true&_=${new Date().getTime()}`, { cache: 'no-store' });
-                if (response.ok) {
-                    orderArray = await response.json();
-                } else {
-                    response = await fetch(`orders.json?v=${new Date().getTime()}`, { cache: 'no-store' });
-                    if (response.ok) {
-                        const allOrders = await response.json();
-                        orderArray = Array.isArray(allOrders) ? allOrders : (allOrders.orders || []);
-                    }
-                }
+async function fetchGlobalOrders(targetCardId) {
+    const timelineContainer = document.getElementById('global-history-timeline');
+    if (!timelineContainer || !targetCardId) return;
 
-                const userOrders = orderArray.filter(order => {
-                    const orderCard = String(order.cardId || order.card_id || '').trim().toLowerCase();
-                    const loginCard = String(targetCardId).trim().toLowerCase();
-                    return orderCard === loginCard;
-                });
+    let isAllowCancel = true;
+    try {
+        const allowRes = await fetch(`/api/allow-cancel?_=${Date.now()}`, { cache: 'no-store' });
+        if (allowRes.ok) {
+            const allowData = await allowRes.json();
+            isAllowCancel = (allowData.allowCancel === true || allowData.allowCancel === 'true');
+        }
+    } catch (e) {}
 
-                if (userOrders.length === 0) {
-                    globalHistoryList.innerHTML = `<tr><td colspan="7" class="no-record">💡 您在全系統資料庫中尚無任何點餐軌跡。</td></tr>`;
-                    return;
-                }
-
-                userOrders.sort((a, b) => getMilliTimestamp(b) - getMilliTimestamp(a));
-
-                const userDept = globalEmployeesMap[targetCardId] ? globalEmployeesMap[targetCardId].department : (localStorage.getItem('currentDepartment') || '未劃分');
-
-                globalHistoryList.innerHTML = '';
-                userOrders.forEach(order => {
-                    const tr = document.createElement('tr');
-                    
-                    const tdUser = document.createElement('td');
-                    tdUser.setAttribute('data-label', '卡號/姓名');
-                    tdUser.textContent = `${order.cardId || order.card_id || ''} ${order.empName || order.name || ''}`;
-
-                    const tdDept = document.createElement('td');
-                    tdDept.setAttribute('data-label', '部門');
-                    tdDept.innerHTML = `<span class="dept-badge">${userDept}</span>`;
-                    
-                    const tdTime = document.createElement('td');
-                    tdTime.setAttribute('data-label', '日期時間');
-                    tdTime.textContent = formatDisplayTime(order);
-                    
-                    const fullMealText = order.meal || '';
-                    const tdMeal = document.createElement('td');
-                    tdMeal.setAttribute('data-label', '點餐店家/內容');
-                    tdMeal.style.fontWeight = 'bold';
-                    tdMeal.textContent = fullMealText || '-';
-                    
-                    const rawPrice = order.total ?? order.Total ?? order.price ?? order.Price ?? order.totalPrice ?? order.amount ?? null;
-                    let totalAmount = (rawPrice !== null && rawPrice !== '') ? rawPrice : 0;
-                    if (!totalAmount && order.note) {
-                        const match = String(order.note).match(/總計:\s*\$(\d+)/);
-                        if (match) totalAmount = parseInt(match[1], 10);
-                    }
-
-                    const tdPrice = document.createElement('td');
-                    tdPrice.setAttribute('data-label', '金額');
-                    tdPrice.textContent = (totalAmount !== null && totalAmount !== '' && totalAmount !== 0) ? `$${totalAmount}` : '-';
-                    
-                    const tdNote = document.createElement('td');
-                    tdNote.setAttribute('data-label', '備註說明');
-                    tdNote.textContent = order.note || '-';
-
-                    let shopName = order.storeName || order.store || order.shopName || '';
-                    if (!shopName && fullMealText) {
-                        const matchedKey = Object.keys(shopUrlMap).find(key => {
-                            const cleanKey = key.replace(/\s+/g, '');
-                            const cleanMeal = fullMealText.replace(/\s+/g, '');
-                            return cleanMeal.includes(cleanKey);
-                        });
-
-                        if (matchedKey) {
-                            shopName = matchedKey;
-                        } else if (fullMealText.includes('：')) {
-                            shopName = fullMealText.split('：')[0].trim();
-                        } else if (fullMealText.includes(':')) {
-                            shopName = fullMealText.split(':')[0].trim();
-                        } else if (fullMealText.includes('-')) {
-                            shopName = fullMealText.split('-')[0].trim();
-                        } else if (fullMealText.includes('[') && fullMealText.includes(']')) {
-                            shopName = fullMealText.substring(fullMealText.indexOf('[') + 1, fullMealText.indexOf(']')).trim();
-                        }
-                    }
-
-                    const timeKey = order.timestamp || order.time || order.Time || '';
-                    const orderId = order.orderId || order.order_id || order.id || '';
-
-                    const safeOrderId = String(orderId).replace(/'/g, "\\'").replace(/"/g, '&quot;');
-                    const safeTimeKey = String(timeKey).replace(/'/g, "\\'").replace(/"/g, '&quot;');
-                    const safeShopName = String(shopName).replace(/'/g, "\\'").replace(/"/g, '&quot;');
-
-                    const tdAction = document.createElement('td');
-                    tdAction.setAttribute('data-label', '控制操作');
-                    tdAction.style.textAlign = 'center';
-                    tdAction.style.whiteSpace = 'nowrap';
-
-                    const canModify = isTodayOrYesterdayOrder(order);
-                    if (isAllowCancel && canModify) {
-                        tdAction.innerHTML = `
-                            <button class="order-action-btn btn-edit-order" onclick="editOrder('${safeOrderId}', '${safeTimeKey}', '${safeShopName}')">修改</button>
-                            <button class="order-action-btn btn-cancel-order" onclick="cancelOrder('${safeOrderId}', '${safeTimeKey}')">取消</button>
-                        `;
-                    } else if (!isAllowCancel && canModify) {
-                        tdAction.innerHTML = `
-                            <span class="cart-cancel-disabled">🚫 關閉取消</span>
-                        `;
-                    } else {
-                        tdAction.innerHTML = `<span style="color: #88a085; font-size: 13px; font-weight: bold;">已結案</span>`;
-                    }
-                    
-                    tr.appendChild(tdUser);
-                    tr.appendChild(tdDept);
-                    tr.appendChild(tdTime);
-                    tr.appendChild(tdMeal);
-                    tr.appendChild(tdPrice);
-                    tr.appendChild(tdNote);
-                    tr.appendChild(tdAction);
-                    globalHistoryList.appendChild(tr);
-                });
-            } catch (error) {
-                console.error(error);
-                globalHistoryList.innerHTML = `<tr><td colspan="7" class="no-record" style="color: #a01010;">❌ 無法載入歷史軌跡。</td></tr>`;
+    try {
+        let orderArray = [];
+        let response = await fetch(`/api/orders?all=true&_=${Date.now()}`, { cache: 'no-store' });
+        if (response.ok) {
+            orderArray = await response.json();
+        } else {
+            response = await fetch(`orders.json?v=${Date.now()}`, { cache: 'no-store' });
+            if (response.ok) {
+                const allOrders = await response.json();
+                orderArray = Array.isArray(allOrders) ? allOrders : (allOrders.orders || []);
             }
         }
+
+        const userOrders = orderArray.filter(order => 
+            String(order.cardId || order.card_id || '').trim().toLowerCase() === String(targetCardId).trim().toLowerCase()
+        );
+
+        if (userOrders.length === 0) {
+            timelineContainer.innerHTML = `<div class="no-record">💡 您在全系統資料庫中尚無任何點餐軌跡。</div>`;
+            return;
+        }
+
+        userOrders.sort((a, b) => getMilliTimestamp(b) - getMilliTimestamp(a));
+
+        // 統計數據彙整
+        let totalSpent = 0;
+        const shopCountMap = {};
+        const monthlySpendMap = {};
+
+        timelineContainer.innerHTML = '';
+
+        userOrders.forEach(order => {
+            const fullMealText = order.meal || '';
+            let shopName = order.storeName || order.store || order.shopName || '';
+            if (!shopName && fullMealText) {
+                const matchedKey = Object.keys(shopUrlMap).find(k => fullMealText.replace(/\s+/g, '').includes(k.replace(/\s+/g, '')));
+                shopName = matchedKey || (fullMealText.includes('：') ? fullMealText.split('：')[0].trim() : '其他店家');
+            }
+
+            // 解析金額
+            const rawPrice = order.total ?? order.Total ?? order.price ?? order.amount ?? null;
+            let totalAmount = Number(rawPrice) || 0;
+            if (!totalAmount && order.note) {
+                const match = String(order.note).match(/總計:\s*\$(\d+)/);
+                if (match) totalAmount = parseInt(match[1], 10);
+            }
+            totalSpent += totalAmount;
+
+            // 統計店家次數
+            shopCountMap[shopName] = (shopCountMap[shopName] || 0) + 1;
+
+            // 統計月份花費 (YYYY/MM)
+            const timeStr = formatDisplayTime(order);
+            const monthMatch = timeStr.match(/(\d{4}[\/-]\d{1,2})/);
+            const monthKey = monthMatch ? monthMatch[1].replace('-', '/') : '近期';
+            monthlySpendMap[monthKey] = (monthlySpendMap[monthKey] || 0) + totalAmount;
+
+            // 拆解餐點成視覺化 Tag
+            const parsed = parseMealStringToItems(fullMealText, totalAmount, order.note);
+            const tagsHtml = parsed.items.map(it => `<span class="meal-tag">${it.name} × ${it.qty}</span>`).join('');
+            const optionHtml = parsed.globalOption ? `<div class="option-tag">📝 ${parsed.globalOption}</div>` : '';
+
+            // 操作按鈕邏輯
+            const timeKey = order.timestamp || order.time || order.Time || '';
+            const orderId = order.orderId || order.order_id || order.id || '';
+            const safeOrderId = String(orderId).replace(/'/g, "\\'");
+            const safeTimeKey = String(timeKey).replace(/'/g, "\\'");
+            const safeShopName = String(shopName).replace(/'/g, "\\'");
+            const canModify = isTodayOrYesterdayOrder(order);
+
+            let actionHtml = '';
+            if (isAllowCancel && canModify) {
+                actionHtml = `
+                    <div>
+                        <button class="order-action-btn btn-edit-order" onclick="editOrder('${safeOrderId}', '${safeTimeKey}', '${safeShopName}')">修改</button>
+                        <button class="order-action-btn btn-cancel-order" onclick="cancelOrder('${safeOrderId}', '${safeTimeKey}')">取消</button>
+                    </div>`;
+            } else if (!isAllowCancel && canModify) {
+                actionHtml = `<span class="cart-cancel-disabled">🚫 關閉取消</span>`;
+            } else {
+                actionHtml = `<span style="color: #88a085; font-size: 12px; font-weight: bold;">✔ 已結案</span>`;
+            }
+
+            // 組合時間軸卡片
+            const cardEl = document.createElement('div');
+            cardEl.className = 'timeline-card';
+            cardEl.innerHTML = `
+                <img class="timeline-shop-img" src="${getShopImageUrl(shopName)}" alt="${shopName}">
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <span class="timeline-shop-name">${shopName}</span>
+                        <span class="timeline-time">🕒 ${timeStr}</span>
+                    </div>
+                    <div>${tagsHtml}</div>
+                    ${optionHtml}
+                </div>
+                <div class="timeline-right">
+                    <div class="timeline-price">$${totalAmount}</div>
+                    ${actionHtml}
+                </div>
+            `;
+            timelineContainer.appendChild(cardEl);
+        });
+
+        // 更新頂部 3 張數據總覽卡
+        document.getElementById('stat-total-count').textContent = `${userOrders.length} 次`;
+        document.getElementById('stat-total-spent').textContent = `$${totalSpent}`;
+        const sortedShops = Object.entries(shopCountMap).sort((a, b) => b[1] - a[1]);
+        document.getElementById('stat-fav-shop').textContent = sortedShops[0] ? `${sortedShops[0][0]} (${sortedShops[0][1]}次)` : '-';
+
+        // 繪製 Chart.js 圖表
+        renderHistoryCharts(sortedShops, monthlySpendMap);
+
+    } catch (error) {
+        console.error(error);
+        timelineContainer.innerHTML = `<div class="no-record" style="color: #a01010;">❌ 無法載入歷史軌跡。</div>`;
+    }
+}
+
+function renderHistoryCharts(sortedShops, monthlySpendMap) {
+    if (typeof Chart === 'undefined') return;
+
+    // 1. 最常點餐廳圓餅圖 (取前 5 名)
+    const topShops = sortedShops.slice(0, 5);
+    const pieCtx = document.getElementById('shopPieChart')?.getContext('2d');
+    if (pieCtx) {
+        if (shopPieChartInstance) shopPieChartInstance.destroy();
+        shopPieChartInstance = new Chart(pieCtx, {
+            type: 'doughnut',
+            data: {
+                labels: topShops.map(s => s[0]),
+                datasets: [{
+                    data: topShops.map(s => s[1]),
+                    backgroundColor: ['#4e803c', '#1f8a62', '#0091ff', '#fa8c16', '#7ba370']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: { display: true, text: '🍽️ 最常點店家比例 (TOP 5)', font: { size: 14 } },
+                    legend: { position: 'right', labels: { boxWidth: 12, font: { size: 12 } } }
+                }
+            }
+        });
+    }
+
+    // 2. 月份花費長條圖
+    const months = Object.keys(monthlySpendMap).reverse();
+    const barCtx = document.getElementById('spendingBarChart')?.getContext('2d');
+    if (barCtx) {
+        if (spendingBarChartInstance) spendingBarChartInstance.destroy();
+        spendingBarChartInstance = new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: months,
+                datasets: [{
+                    label: '點餐金額 ($)',
+                    data: months.map(m => monthlySpendMap[m]),
+                    backgroundColor: '#4e803c',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: { display: true, text: '📈 每月點餐花費統計', font: { size: 14 } },
+                    legend: { display: false }
+                },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    }
+}
     </script>
 </body>
 </html>
