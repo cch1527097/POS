@@ -1721,18 +1721,18 @@
                 <div class="nidin-top-right">
     <div class="nidin-user-info">
         <span>目前登入：</span>
-        <span id="userDeptBadge" class="nidin-user-badge">資訊處</span>
-        <strong id="userNameText">李珈豪</strong>
-        <button id="loginBtn" class="nidin-btn-outline" onclick="openLoginModal()">切換/登入</button>
+        <span id="user-department" class="dept-badge">未劃分</span>
+        <strong id="user-name"></strong>
+        <span id="offline-tag" style="display: none; color: #d9534f; font-size: 12px;">(離線)</span>
     </div>
 
     <!-- 整合進目前登入資訊正下方的截止時間膠囊 -->
     <div id="cutoffBadge" class="cutoff-float-badge">
         <div class="cutoff-title-group">
-            <div class="cutoff-title"><i class="fa-solid fa-clock"></i> 點餐截止：</div>
+            <div class="cutoff-title">⏱️ 點餐截止：</div>
             <div class="cutoff-time-text" id="cutoffTimeDisplay">2026-12-09 10:20</div>
         </div>
-        <div class="cutoff-timer" id="cutoffTimerDisplay">計算中...</div>
+        <div class="cutoff-timer" id="cutoffCountdownDisplay">計算中...</div>
     </div>
 </div>
 
