@@ -1159,6 +1159,63 @@
             }
         }
 
+        /* ==================== 電腦版：整合進右上角登入資訊下方的截止時間列 ==================== */
+@media (min-width: 769px) {
+    .nidin-top-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+    }
+    .cutoff-float-badge {
+        position: static !important; /* 取消右下角懸浮，改放右上角登入資訊下方 */
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 8px !important;
+        padding: 3px 10px !important;
+        border-radius: 16px !important;
+        border: 1px solid #d6ebd3 !important;
+        background: #f4faf3 !important;
+        box-shadow: none !important;
+        min-width: auto !important;
+    }
+    .cutoff-title-group {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 4px !important;
+    }
+    .cutoff-title {
+        font-size: 11.5px !important;
+        color: #4e803c !important;
+        font-weight: bold !important;
+        margin-bottom: 0 !important;
+    }
+    .cutoff-time-text {
+        font-size: 11.5px !important;
+        color: #333 !important;
+        font-weight: 700 !important;
+        margin-bottom: 0 !important;
+    }
+    .cutoff-timer {
+        font-size: 11.5px !important;
+        padding: 1px 8px !important;
+        border-radius: 10px !important;
+        width: auto !important;
+    }
+    .cutoff-float-badge.expired {
+        background: #f8f9fa !important;
+        border-color: #dcdcdc !important;
+    }
+    .cutoff-float-badge.expired .cutoff-title {
+        color: #777 !important;
+    }
+    .cutoff-float-badge.expired .cutoff-timer {
+        color: #6c757d !important;
+        background: #e9ecef !important;
+    }
+}
+
         /* ==================== 4. Modal 彈窗樣式 ==================== */
         .branch-modal-overlay {
             position: fixed;
@@ -1662,14 +1719,22 @@
                 </div>
 
                 <div class="nidin-top-right">
-                    <div class="nidin-user-info">
-                        <span>目前登入：</span>
-                        <span id="user-department" class="dept-badge">未劃分</span>
-                        <span id="user-name" style="color: #0091ff;"></span>
-                        <span id="offline-tag" style="color: #ff4d4f; display: none;">(離線)</span>
-                    </div>
-                </div>
-            </div>
+    <div class="nidin-user-info">
+        <span>目前登入：</span>
+        <span id="userDeptBadge" class="nidin-user-badge">資訊處</span>
+        <strong id="userNameText">李珈豪</strong>
+        <button id="loginBtn" class="nidin-btn-outline" onclick="openLoginModal()">切換/登入</button>
+    </div>
+
+    <!-- 整合進目前登入資訊正下方的截止時間膠囊 -->
+    <div id="cutoffBadge" class="cutoff-float-badge">
+        <div class="cutoff-title-group">
+            <div class="cutoff-title"><i class="fa-solid fa-clock"></i> 點餐截止：</div>
+            <div class="cutoff-time-text" id="cutoffTimeDisplay">2026-12-09 10:20</div>
+        </div>
+        <div class="cutoff-timer" id="cutoffTimerDisplay">計算中...</div>
+    </div>
+</div>
 
             <!-- 第二層：導覽選單 -->
             <nav class="nidin-nav-bar">
@@ -2593,15 +2658,6 @@
                 Copyright ©2027 本網站內容為「醫鹿資訊有限公司」所有 未經授權．禁止轉載
             </div>
         </footer>
-
-        <!-- ⏱️ 右下角/手機版固定底部倒數計時標籤 (標準化結構) -->
-        <div id="cutoffBadge" class="cutoff-float-badge">
-            <div class="cutoff-title-group">
-                <div class="cutoff-title">⏱️ 點餐截止時間</div>
-                <div class="cutoff-time-text" id="cutoffTimeDisplay">09:30</div>
-            </div>
-            <div class="cutoff-timer" id="cutoffCountdownDisplay">載入中...</div>
-        </div>
 
         <!-- 📊 匯出 Excel 懸浮按鈕（桌面端顯示） -->
         <button id="excelExportBtn" class="excel-float-btn" title="匯出揪團 Excel" aria-label="匯出 Excel" onclick="exportGroupOrdersToExcel()">
