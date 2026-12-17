@@ -367,31 +367,6 @@
         .btn-qty { background: #f1f5f9; border: none; color: var(--text-dark); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; user-select: none; }
         .btn-qty:hover { background: var(--primary); color: white; }
 
-        .opt-chip {
-            padding: 8px 16px;
-            border: 1.5px solid #cbd5e1;
-            background: #fff;
-            color: #334155;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            outline: none;
-        }
-
-        .opt-chip:hover {
-            border-color: var(--primary);
-            background: #f8fafc;
-        }
-
-        .opt-chip.active {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-            box-shadow: 0 2px 6px rgba(44, 62, 80, 0.25);
-        }
-
         .cart-item-card {
             display: flex;
             align-items: center;
@@ -401,16 +376,6 @@
             padding: 10px 12px;
             margin-bottom: 10px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-        }
-
-        .custom-badge {
-            font-size: 11px;
-            color: #475569;
-            background: #f1f5f9;
-            padding: 2px 6px;
-            border-radius: 6px;
-            display: inline-block;
-            margin-right: 4px;
         }
 
         /* ==================== 懸浮按鈕群 & 截止時間懸浮元件 (電腦預設) ==================== */
@@ -1518,7 +1483,7 @@
     </div>
 </div>
 
-<!-- 客製化 / 購物車 Modal 彈窗 -->
+<!-- 購物車 / 確認 Modal 彈窗 -->
 <div id="custom-modal" class="modal-overlay">
     <div class="modal-container">
         <div class="modal-header">
@@ -1703,7 +1668,7 @@
     </div>
 </div>
 
-<!-- 客製化自訂提示/確認對話框 (Modal) -->
+<!-- 自訂提示/確認對話框 (Modal) -->
 <div id="customAlertModal" class="modal-overlay" style="z-index: 10002;" onclick="closeCustomAlert(false)">
     <div class="modal-container" style="max-width: 420px;" onclick="event.stopPropagation()">
         <div class="modal-header" style="background-color: #ffffff;">
@@ -1723,78 +1688,78 @@
 <script>
 const shopUrlMap = {
     '八方雲集': 'bafang.html',
-            '飯大廚': 'aafang.html',
-            '鼎森泰式料理': 'cafang.html',
-            '榮郁香廣式燒臘': 'dafang.html',
-            '顏舍關東煮': 'eafang.html',
-            '羹香鴨肉羹': 'fafang.html',
-            '徊香麵線糊': 'gafang.html',
-            '四海遊龍': 'hafang.html',
-            '北斗賓肉圓': 'kafang.html',
-            '得利牛排': 'jafang.html',
-            '老聃飲食': 'iafang.html',
-            '八廚職人弁当': 'lafang.html',
-            '嵐 爌肉・豬腳飯': 'mafang.html',
-            '旺春豐傳統小吃': 'nafang.html',
-            '咕雞 鹽水雞': 'oafang.html',
-            '家灶 傳統爌肉 豬腳專賣': 'pafang.html',
-            '丼滋丼滋': 'qafang.html',
-            '老蕭土魠魚羹麵館': 'rafang.html',
-            '小松丼丼食事處': 'safang.html',
-            '滿座燒肉丼飯屋': 'tafang.html',
-            '地6攤排餐': 'uafang.html',
-            '八鮮雲吞': 'vafang.html',
-            '明美快餐': '明美快餐.html',
-            '森晴餐盒製所': '森晴餐盒製所.html',
-            '廈門沙茶麵': '廈門沙茶麵.html',
-            '李王麻辣專賣': '李王麻辣專賣.html',
-            '員湘園': '員湘園.html',
-            '志氣雞飯': '志氣雞飯.html',
-            '竑食 泰式拌飯': '竑食 泰式拌飯.html',
-            '50嵐': '50嵐.html',
-            'TEA TOP': 'TEA TOP.html',
-            '得正': '得正.html',
-            '尚淳草本茶': '尚淳草本茶.html',
-            '烏弄': '烏弄.html',
-            '烏弄原茶': '烏弄.html',
-            '可不可熟成紅茶': '可不可熟成紅茶.html',
-            '鹿兒角': '鹿兒角.html',
-            '八曜和茶': '八曜和茶.html',
-            '一沐日': '一沐日.html',
-            '粉圓伯': '粉圓伯.html',
-            '先喝道': '先喝道.html',
-            '李珍心綠豆沙專門店': '李珍心綠豆沙專門店.html',
-            '吳家紅茶冰': '吳家紅茶冰.html',
-            '有茶': '有茶.html',
-            '青山': '青山.html',
-            '迷客夏': '迷客夏.html',
-            '茗沏': '茗沏.html',
-            '李記紅茶冰': '李記紅茶冰.html',
-            '旅人阿宏': '旅人阿宏.html',
-            '麻古茶坊': '麻古茶坊.html',
-            '茶湯會': '茶湯會.html',
-            '樂法': '樂法.html',
-            '一鳴': '一鳴.html',
-            '一鳴 義式料理': '一鳴.html',
-            '五路鍋聖': '五路鍋聖.html',
-            '秈鋤料理廚房': '秈鋤料理廚房.html',
-            '江滬上海小籠湯包': '江滬上海小籠湯包.html',
-            '食光飯糰': '食光飯糰.html',
-            '春耕': '春耕.html',
-            '春耕仙草茶': '春耕.html',
-            '和可咖喱': '和可咖喱.html',
-            '名家大餛飩': '名家大餛飩.html',
-            '小宸義大利麵': '小宸義大利麵.html',
-            '阿香師油飯': '阿香師油飯.html',
-            '熱浪小島': '熱浪小島.html',
-            '小妞滷味': '小妞滷味.html',
-            '麵匡匡': '麵匡匡.html',
-            '統元豆花': '統元豆花.html',
-            '偶鵝嚐嚐': '偶鵝嚐嚐.html',
-            '米米煎': '米米煎.html',
-            '美川越南': '美川越南.html',
-            '紘鐵板燒': '紘鐵板燒.html',
-            '阿龍排骨便當': '阿龍排骨便當.html'
+    '飯大廚': 'aafang.html',
+    '鼎森泰式料理': 'cafang.html',
+    '榮郁香廣式燒臘': 'dafang.html',
+    '顏舍關東煮': 'eafang.html',
+    '羹香鴨肉羹': 'fafang.html',
+    '徊香麵線糊': 'gafang.html',
+    '四海遊龍': 'hafang.html',
+    '北斗賓肉圓': 'kafang.html',
+    '得利牛排': 'jafang.html',
+    '老聃飲食': 'iafang.html',
+    '八廚職人弁当': 'lafang.html',
+    '嵐 爌肉・豬腳飯': 'mafang.html',
+    '旺春豐傳統小吃': 'nafang.html',
+    '咕雞 鹽水雞': 'oafang.html',
+    '家灶 傳統爌肉 豬腳專賣': 'pafang.html',
+    '丼滋丼滋': 'qafang.html',
+    '老蕭土魠魚羹麵館': 'rafang.html',
+    '小松丼丼食事處': 'safang.html',
+    '滿座燒肉丼飯屋': 'tafang.html',
+    '地6攤排餐': 'uafang.html',
+    '八鮮雲吞': 'vafang.html',
+    '明美快餐': '明美快餐.html',
+    '森晴餐盒製所': '森晴餐盒製所.html',
+    '廈門沙茶麵': '廈門沙茶麵.html',
+    '李王麻辣專賣': '李王麻辣專賣.html',
+    '員湘園': '員湘園.html',
+    '志氣雞飯': '志氣雞飯.html',
+    '竑食 泰式拌飯': '竑食 泰式拌飯.html',
+    '50嵐': '50嵐.html',
+    'TEA TOP': 'TEA TOP.html',
+    '得正': '得正.html',
+    '尚淳草本茶': '尚淳草本茶.html',
+    '烏弄': '烏弄.html',
+    '烏弄原茶': '烏弄.html',
+    '可不可熟成紅茶': '可不可熟成紅茶.html',
+    '鹿兒角': '鹿兒角.html',
+    '八曜和茶': '八曜和茶.html',
+    '一沐日': '一沐日.html',
+    '粉圓伯': '粉圓伯.html',
+    '先喝道': '先喝道.html',
+    '李珍心綠豆沙專門店': '李珍心綠豆沙專門店.html',
+    '吳家紅茶冰': '吳家紅茶冰.html',
+    '有茶': '有茶.html',
+    '青山': '青山.html',
+    '迷客夏': '迷客夏.html',
+    '茗沏': '茗沏.html',
+    '李記紅茶冰': '李記紅茶冰.html',
+    '旅人阿宏': '旅人阿宏.html',
+    '麻古茶坊': '麻古茶坊.html',
+    '茶湯會': '茶湯會.html',
+    '樂法': '樂法.html',
+    '一鳴': '一鳴.html',
+    '一鳴 義式料理': '一鳴.html',
+    '五路鍋聖': '五路鍋聖.html',
+    '秈鋤料理廚房': '秈鋤料理廚房.html',
+    '江滬上海小籠湯包': '江滬上海小籠湯包.html',
+    '食光飯糰': '食光飯糰.html',
+    '春耕': '春耕.html',
+    '春耕仙草茶': '春耕.html',
+    '和可咖喱': '和可咖喱.html',
+    '名家大餛飩': '名家大餛飩.html',
+    '小宸義大利麵': '小宸義大利麵.html',
+    '阿香師油飯': '阿香師油飯.html',
+    '熱浪小島': '熱浪小島.html',
+    '小妞滷味': '小妞滷味.html',
+    '麵匡匡': '麵匡匡.html',
+    '統元豆花': '統元豆花.html',
+    '偶鵝嚐嚐': '偶鵝嚐嚐.html',
+    '米米煎': '米米煎.html',
+    '美川越南': '美川越南.html',
+    '紘鐵板燒': '紘鐵板燒.html',
+    '阿龍排骨便當': '阿龍排骨便當.html'
 };
 
 const branchUrls = {
@@ -1860,9 +1825,6 @@ let customAlertCallback = null;
 let finalTotal = 0;
 let finalSummary = "";
 let globalEmployeesMap = {};
-
-let selectedSpicy = "不辣";
-let selectedNote = "無特殊需求";
 
 let cutoffTimerInterval = null;
 let targetCutoffStr = null;
@@ -2022,18 +1984,12 @@ function applyReorderDataToCart(payload, isFromRedirect = false) {
         if (!fullName) continue;
 
         let baseName = fullName;
-        let spicy = "不辣";
-        let note = "無特殊需求";
-
         let menuItem = menuItems.find(m => m.name === fullName);
 
         if (!menuItem) {
             const optMatch = fullName.match(/^(.+?)\(([^()]+)\)$/);
             if (optMatch) {
                 baseName = optMatch[1].trim();
-                const optParts = optMatch[2].split('/').map(s => s.trim());
-                if (optParts[0]) spicy = optParts[0];
-                if (optParts[1]) note = optParts[1];
             }
             menuItem = menuItems.find(m => m.name === baseName);
             if (!menuItem) {
@@ -2046,7 +2002,7 @@ function applyReorderDataToCart(payload, isFromRedirect = false) {
             continue;
         }
 
-        const customKey = `${menuItem.name}|${spicy}|${note}`;
+        const customKey = menuItem.name;
 
         if (cart[customKey]) {
             cart[customKey].qty += qty;
@@ -2055,9 +2011,7 @@ function applyReorderDataToCart(payload, isFromRedirect = false) {
                 key: customKey,
                 baseName: menuItem.name,
                 price: menuItem.price || 0,
-                qty: qty,
-                spicy: spicy,
-                note: note
+                qty: qty
             };
         }
         addedCount += qty;
@@ -2929,88 +2883,21 @@ function clickAddItem(name) {
     const item = menuItems.find(m => m.name === name);
     if (!item) return;
 
-    selectedSpicy = "不辣";
-    selectedNote = "無特殊需求";
+    const customKey = item.name;
 
-    const spicyOptions = ["不辣", "微辣", "小辣", "大辣"];
-    const noteOptions = ["無特殊需求", "不加香菜", "醬多", "醬少"];
-
-    const isImgUrl = item.icon && (item.icon.startsWith('http://') || item.icon.startsWith('https://'));
-    const modalIconHtml = isImgUrl 
-        ? `<img src="${item.icon}" alt="${item.name}" style="width:70px; height:70px; object-fit:cover; border-radius:12px; margin-bottom:8px;">`
-        : `<div style="font-size: 48px; margin-bottom: 8px;">${item.icon || '🍱'}</div>`;
-
-    let bodyHtml = `
-        <div style="text-align:center; padding: 10px 0;">
-            ${modalIconHtml}
-            <div style="font-size:20px; font-weight:800; color:var(--primary);">${item.name}</div>
-            <div style="font-size:18px; font-weight:700; color:var(--accent); margin-top:4px;">$${item.price}</div>
-        </div>
-
-        <div style="margin-top: 15px;">
-            <label style="font-weight:700; font-size:14px; display:block; margin-bottom:8px;">🌶️ 辣度選擇</label>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                ${spicyOptions.map(opt => `
-                    <button type="button" class="opt-chip spicy-chip ${opt === selectedSpicy ? 'active' : ''}" 
-                            onclick="selectChip('spicy', '${opt}', this)">
-                        ${opt}
-                    </button>
-                `).join('')}
-            </div>
-        </div>
-
-        <div style="margin-top: 15px;">
-            <label style="font-weight:700; font-size:14px; display:block; margin-bottom:8px;">📝 口味備註</label>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                ${noteOptions.map(opt => `
-                    <button type="button" class="opt-chip note-chip ${opt === selectedNote ? 'active' : ''}" 
-                            onclick="selectChip('note', '${opt}', this)">
-                        ${opt}
-                    </button>
-                `).join('')}
-            </div>
-        </div>
-    `;
-
-    showCustomModal({
-        title: "客製化餐點選項",
-        bodyHtml: bodyHtml,
-        confirmText: "➕ 加入購物車",
-        cancelText: "取消",
-        showCancel: true,
-        onConfirm: () => {
-            const unitPrice = item.price;
-            const customKey = `${item.name}|${selectedSpicy}|${selectedNote}`;
-
-            if (cart[customKey]) {
-                cart[customKey].qty += 1;
-            } else {
-                cart[customKey] = {
-                    key: customKey,
-                    baseName: item.name,
-                    price: unitPrice,
-                    qty: 1,
-                    spicy: selectedSpicy,
-                    note: selectedNote
-                };
-            }
-
-            renderCart();
-            renderMenu(currentFilteredItems);
-            closeModal();
-        }
-    });
-}
-
-function selectChip(type, val, el) {
-    if (type === 'spicy') {
-        selectedSpicy = val;
-        document.querySelectorAll('.spicy-chip').forEach(c => c.classList.remove('active'));
+    if (cart[customKey]) {
+        cart[customKey].qty += 1;
     } else {
-        selectedNote = val;
-        document.querySelectorAll('.note-chip').forEach(c => c.classList.remove('active'));
+        cart[customKey] = {
+            key: customKey,
+            baseName: item.name,
+            price: item.price,
+            qty: 1
+        };
     }
-    el.classList.add('active');
+
+    renderCart();
+    renderMenu(currentFilteredItems);
 }
 
 function removeOneBaseItem(baseName) {
@@ -3038,7 +2925,7 @@ function renderCart() {
         totalCount += item.qty;
         const sub = item.qty * item.price;
         finalTotal += sub;
-        finalSummary += `${item.baseName}(${item.spicy}/${item.note})*${item.qty} `;
+        finalSummary += `${item.baseName}*${item.qty} `;
     });
 
     const badgeEl = document.getElementById("cart-badge");
@@ -3124,10 +3011,6 @@ function renderModalCartList() {
             </div>
             <div style="flex:1; padding: 0 12px;">
                 <div style="font-weight:700; font-size:15px; color:var(--text-dark);">${item.baseName}</div>
-                <div style="margin-top:2px;">
-                    <span class="custom-badge">🌶️ ${item.spicy}</span>
-                    <span class="custom-badge">📝 ${item.note}</span>
-                </div>
                 <div style="color:var(--accent); font-weight:700; font-size:14px; margin-top:4px;">小計 $${sub}</div>
             </div>
             <div style="display:flex; align-items:center; gap:6px; background:#f1f5f9; padding:4px 8px; border-radius:20px;">
