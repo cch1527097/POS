@@ -411,7 +411,7 @@ async function initDatabase() {
             { id: 'store_17', name: '老蕭土魠魚羹麵館', category: '美味餐點', isOpen: false },
             { id: 'store_18', name: '小松丼丼食事處', category: '美味餐點', isOpen: false },
             { id: 'store_19', name: '滿座燒肉丼飯屋', category: '美味餐點', isOpen: false },
-            { id: 'store_20', name: '地6攤排餐', category: '美味餐點', isOpen: true },
+            { id: 'store_20', name: '陳家祖傳', category: '美味餐點', isOpen: true },
             { id: 'store_21', name: '八鮮雲吞', category: '美味餐點', isOpen: false },
             { id: 'store_22', name: '明美快餐', category: '美味餐點', isOpen: false },
             { id: 'store_23', name: '森晴餐盒製所', category: '美味餐點', isOpen: false },
