@@ -875,7 +875,6 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>訂單編號</th>
                                 <th>類別</th>
                                 <th>部門</th>
                                 <th>點餐人</th>
@@ -888,7 +887,7 @@
                             </tr>
                         </thead>
                         <tbody id="orderTableBody">
-                            <tr><td colspan="10" class="text-center py-8 text-slate-400">資料載入中...</td></tr>
+                            <tr><td colspan="9" class="text-center py-8 text-slate-400">資料載入中...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1051,7 +1050,6 @@
                         <table>
                             <thead>
                                 <tr>
-                                    <th>訂單編號</th>
                                     <th>部門</th>
                                     <th>點餐人</th>
                                     <th>點餐時間</th>
@@ -1062,7 +1060,7 @@
                                 </tr>
                             </thead>
                             <tbody id="drinkTableBody">
-                                <tr><td colspan="8" class="text-center py-8 text-slate-400">資料載入中...</td></tr>
+                                <tr><td colspan="7" class="text-center py-8 text-slate-400">資料載入中...</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -1102,7 +1100,6 @@
                         <table>
                             <thead>
                                 <tr>
-                                    <th>訂單編號</th>
                                     <th>部門</th>
                                     <th>點餐人</th>
                                     <th>點餐時間</th>
@@ -1113,7 +1110,7 @@
                                 </tr>
                             </thead>
                             <tbody id="foodTableBody">
-                                <tr><td colspan="8" class="text-center py-8 text-slate-400">資料載入中...</td></tr>
+                                <tr><td colspan="7" class="text-center py-8 text-slate-400">資料載入中...</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -2575,7 +2572,7 @@ ${openStores}
             if (!tbody) return;
 
             if (!orders || orders.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="${hideCategoryCol ? 8 : 10}" class="text-center py-8 text-slate-400">無點餐紀錄</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="${hideCategoryCol ? 7 : 9}" class="text-center py-8 text-slate-400">無點餐紀錄</td></tr>`;
                 return;
             }
 
@@ -2616,7 +2613,6 @@ ${openStores}
 
                 return `
                     <tr>
-                        <td data-label="訂單編號"><code class="bg-emerald-50 text-emerald-800 font-mono px-2 py-0.5 rounded text-xs border border-emerald-200">${orderIdStr || '無'}</code></td>
                         ${hideCategoryCol ? '' : `<td data-label="類別">${categoryBadge}</td>`}
                         <td data-label="部門"><span class="badge badge-dept">${department}</span></td>
                         <td data-label="點餐人"><strong>${empName}</strong> <small class="text-slate-400">(${cardId || '無卡號'})</small></td>
