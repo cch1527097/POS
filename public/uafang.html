@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>地6攤排餐 - 醫鹿訂餐系統</title>
+    <title>溪湖陳家祖傳 - 醫鹿訂餐系統</title>
     <!-- 設定分頁 Favicon 圖示 -->
     <link rel="icon" href="logo.gif" type="image/gif">
     <link rel="shortcut icon" href="logo.gif" type="image/gif">
@@ -243,7 +243,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 32px;
+            font-size: 28px;
             font-weight: bold;
             box-shadow: 0 4px 10px rgba(139, 0, 0, 0.2);
             flex-shrink: 0;
@@ -345,7 +345,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 24px;
+            font-size: 28px;
             border: 1px solid #f1f5f9;
             flex-shrink: 0;
             cursor: pointer;
@@ -359,53 +359,6 @@
         .action-zone { display: flex; align-items: center; gap: 8px; }
         .btn-qty { background: #f1f5f9; border: none; color: var(--text-dark); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; user-select: none; }
         .btn-qty:hover { background: var(--primary); color: white; }
-
-        /* 圖形化客製化選項群組 */
-        .opt-group { margin-top: 14px; }
-        .opt-group label { font-weight: 700; display: block; margin-top: 12px; margin-bottom: 8px; font-size: 14px; color: var(--text-dark); }
-        
-        .option-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-            gap: 8px;
-        }
-
-        .opt-card {
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 8px 6px;
-            text-align: center;
-            background: #f8fafc;
-            cursor: pointer;
-            user-select: none;
-            transition: all 0.2s ease;
-            font-size: 13px;
-            font-weight: 600;
-            color: #334155;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2px;
-        }
-
-        .opt-card:hover {
-            border-color: var(--primary);
-            background: #fff;
-        }
-
-        .opt-card.selected {
-            border-color: var(--primary);
-            background: var(--primary-light);
-            color: var(--primary);
-            font-weight: 700;
-            box-shadow: 0 0 0 1px var(--primary);
-        }
-
-        .opt-card .sub-price {
-            font-size: 11px;
-            color: var(--secondary);
-        }
 
         /* ==================== 懸浮圓形按鈕群 & 截止時間懸浮元件 (電腦預設) ==================== */
         .fab-container {
@@ -441,7 +394,6 @@
         .fab-cart { background-color: #278638; }
         .fab-exit { background-color: #a40e11; }
         
-        /* 電腦版：累計金額圓框（純顯示） */
         .fab-menu { 
             display: flex; 
             background-color: #0284c7; 
@@ -467,17 +419,13 @@
             letter-spacing: 0.5px;
         }
 
-        .mobile-menu-wrapper {
-            display: none;
-        }
-
+        .mobile-menu-wrapper { display: none; }
         .fab-text { display: none; }
 
         .others-float-btn { background-color: #0091ff; color: white; }
         .others-float-btn:hover { background-color: #0073e6; }
         .others-float-btn svg { fill: none !important; stroke: #ffffff; }
 
-        /* ⏱️ 截止時間懸浮元件 (電腦版右下角懸浮) */
         .cutoff-float-badge {
             position: fixed;
             bottom: 305px;
@@ -498,11 +446,7 @@
             user-select: none;
         }
 
-        .cutoff-title-group {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+        .cutoff-title-group { display: flex; flex-direction: column; align-items: center; }
 
         .cutoff-title {
             font-size: 11px;
@@ -615,7 +559,6 @@
 
         .custom-item-tag { font-size: 12px; color: #64748b; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 2px; }
 
-        /* 👥 「其他人點了什麼」與「曾點過」表格專用樣式 */
         .history-modal-content { width: 95vw !important; max-width: 1050px !important; max-height: 88vh !important; }
         .history-table-wrapper { overflow-x: auto; }
         .history-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; min-width: 550px; }
@@ -624,228 +567,41 @@
         .dept-badge { background-color: #e8f4fd; color: #1e88e5; border: 1px solid #bbdefb; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; display: inline-block; }
         .no-record { text-align: center; color: #88a085; padding: 30px !important; font-style: italic; }
 
-        /* 選擇院區與付款介紹彈窗專用樣式 */
-        .branch-list {
-            padding: 6px 0;
-            max-height: 350px;
-            overflow-y: auto;
-        }
-        .branch-item {
-            padding: 14px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 15px;
-            color: #333;
-            cursor: pointer;
-            transition: background 0.2s;
-            border-bottom: 1px solid #f5f5f5;
-        }
-        .branch-item:hover {
-            background-color: #f0f7ee;
-            color: #2b4c23;
-        }
-        .branch-item .check-icon {
-            display: none;
-            color: #0091ff;
-            font-weight: bold;
-        }
-        .branch-item.active {
-            background-color: #eef7ed;
-            color: #2b4c23;
-            font-weight: bold;
-        }
-        .branch-item.active .check-icon {
-            display: inline;
-        }
+        .branch-list { padding: 6px 0; max-height: 350px; overflow-y: auto; }
+        .branch-item { padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: #333; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #f5f5f5; }
+        .branch-item:hover { background-color: #f0f7ee; color: #2b4c23; }
+        .branch-item .check-icon { display: none; color: #0091ff; font-weight: bold; }
+        .branch-item.active { background-color: #eef7ed; color: #2b4c23; font-weight: bold; }
+        .branch-item.active .check-icon { display: inline; }
 
-        .payment-modal-body {
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-        .payment-item {
-            background-color: #f8f9fa;
-            border-radius: 10px;
-            padding: 12px 16px;
-            border-left: 4px solid #4e803c;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .payment-title {
-            font-size: 15px;
-            font-weight: bold;
-            color: #2b4c23;
-        }
-        .payment-detail {
-            font-size: 14px;
-            color: #555;
-        }
+        .payment-modal-body { padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+        .payment-item { background-color: #f8f9fa; border-radius: 10px; padding: 12px 16px; border-left: 4px solid #4e803c; display: flex; flex-direction: column; gap: 4px; }
+        .payment-title { font-size: 15px; font-weight: bold; color: #2b4c23; }
+        .payment-detail { font-size: 14px; color: #555; }
 
-        /* 歷史訂單操作按鈕 */
-        .order-action-btn {
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: bold;
-            cursor: pointer;
-            border: none;
-            transition: all 0.2s ease;
-            margin: 2px;
-            min-height: 32px;
-        }
-.btn-reorder-order {
-    background-color: #f6ffed;
-    color: #237804;
-    border: 1px solid #95de64;
-}
-.btn-reorder-order:hover {
-    background-color: #389e0d;
-    color: #ffffff;
-}
-        .btn-edit-order {
-            background-color: #e6f4ff;
-            color: #0958d9;
-            border: 1px solid #91caff;
-        }
-        .btn-edit-order:hover {
-            background-color: #0958d9;
-            color: #ffffff;
-        }
-        .btn-cancel-order {
-            background-color: #ffeef0;
-            color: #d9363e;
-            border: 1px solid #fca5a5;
-        }
-        .btn-cancel-order:hover {
-            background-color: #d9363e;
-            color: #ffffff;
-        }
-        .cart-cancel-disabled {
-            display: inline-block;
-            background-color: #ffeef0;
-            color: #d9363e;
-            border: 1px solid #fca5a5;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: bold;
-            white-space: nowrap;
-        }
+        .order-action-btn { padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; border: none; transition: all 0.2s ease; margin: 2px; min-height: 32px; }
+        .btn-reorder-order { background-color: #f6ffed; color: #237804; border: 1px solid #95de64; }
+        .btn-reorder-order:hover { background-color: #389e0d; color: #ffffff; }
+        .btn-edit-order { background-color: #e6f4ff; color: #0958d9; border: 1px solid #91caff; }
+        .btn-edit-order:hover { background-color: #0958d9; color: #ffffff; }
+        .btn-cancel-order { background-color: #ffeef0; color: #d9363e; border: 1px solid #fca5a5; }
+        .btn-cancel-order:hover { background-color: #d9363e; color: #ffffff; }
+        .cart-cancel-disabled { display: inline-block; background-color: #ffeef0; color: #d9363e; border: 1px solid #fca5a5; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; white-space: nowrap; }
 
         /* ==================== 🎰 吃啥拉霸機樣式 ==================== */
-        .slot-machine-body {
-            background: linear-gradient(145deg, #1e3a1e, #2b4c23);
-            border: 4px solid #d4af37;
-            border-radius: 16px;
-            padding: 16px 12px;
-            width: 100%;
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 8px 20px rgba(0,0,0,0.25);
-            position: relative;
-        }
-        .slot-machine-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #111;
-            padding: 6px 16px;
-            border-radius: 8px;
-            margin-bottom: 12px;
-            border: 1px solid #d4af37;
-        }
-        .slot-title {
-            color: #ffd700;
-            font-size: 16px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
-        }
-        .slot-light {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            display: inline-block;
-            box-shadow: 0 0 8px currentColor;
-        }
+        .slot-machine-body { background: linear-gradient(145deg, #1e3a1e, #2b4c23); border: 4px solid #d4af37; border-radius: 16px; padding: 16px 12px; width: 100%; box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 8px 20px rgba(0,0,0,0.25); position: relative; }
+        .slot-machine-header { display: flex; align-items: center; justify-content: space-between; background: #111; padding: 6px 16px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #d4af37; }
+        .slot-title { color: #ffd700; font-size: 16px; font-weight: 900; letter-spacing: 2px; text-shadow: 0 0 8px rgba(255, 215, 0, 0.6); }
+        .slot-light { width: 12px; height: 12px; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px currentColor; }
         .slot-light.red { background-color: #ff4d4f; color: #ff4d4f; }
         .slot-light.gold { background-color: #ffd700; color: #ffd700; }
-
-        .slot-reels-container {
-            display: flex;
-            gap: 8px;
-            background: #000;
-            padding: 8px;
-            border-radius: 10px;
-            border: 2px solid #333;
-            height: 120px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
-        }
-        .slot-window-overlay {
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            pointer-events: none;
-            z-index: 5;
-            background: linear-gradient(
-                to bottom,
-                rgba(0,0,0,0.7) 0%,
-                rgba(0,0,0,0) 25%,
-                rgba(0,0,0,0) 75%,
-                rgba(0,0,0,0.7) 100%
-            );
-            border-radius: 8px;
-        }
-        .slot-reel {
-            flex: 1;
-            background: #ffffff;
-            border-radius: 6px;
-            height: 100%;
-            overflow: hidden;
-            position: relative;
-            border: 1px solid #ddd;
-        }
-        .slot-strip {
-            display: flex;
-            flex-direction: column;
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%;
-            transition: transform 0.1s linear;
-        }
-        .slot-item {
-            height: 104px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px 4px;
-            font-size: 15px;
-            font-weight: bold;
-            color: #2b4c23;
-            text-align: center;
-            word-break: break-word;
-            line-height: 1.25;
-            box-sizing: border-box;
-            border-bottom: 1px dashed #eee;
-            background: #fff;
-        }
-        .wheel-action-btn {
-            color: white;
-            border: none;
-            border-radius: 10px;
-            width: 140px;
-            padding: 10px 0;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .wheel-action-btn:disabled {
-            background-color: #cccccc !important;
-            cursor: not-allowed;
-        }
+        .slot-reels-container { display: flex; gap: 8px; background: #000; padding: 8px; border-radius: 10px; border: 2px solid #333; height: 120px; position: relative; overflow: hidden; box-shadow: inset 0 0 15px rgba(0,0,0,0.8); }
+        .slot-window-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 5; background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 75%, rgba(0,0,0,0.7) 100%); border-radius: 8px; }
+        .slot-reel { flex: 1; background: #ffffff; border-radius: 6px; height: 100%; overflow: hidden; position: relative; border: 1px solid #ddd; }
+        .slot-strip { display: flex; flex-direction: column; position: absolute; top: 0; left: 0; width: 100%; transition: transform 0.1s linear; }
+        .slot-item { height: 104px; display: flex; align-items: center; justify-content: center; padding: 8px 4px; font-size: 15px; font-weight: bold; color: #2b4c23; text-align: center; word-break: break-word; line-height: 1.25; box-sizing: border-box; border-bottom: 1px dashed #eee; background: #fff; }
+        .wheel-action-btn { color: white; border: none; border-radius: 10px; width: 140px; padding: 10px 0; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+        .wheel-action-btn:disabled { background-color: #cccccc !important; cursor: not-allowed; }
 
         /* ==================== RWD 響應式適配 ==================== */
         @media (max-width: 1024px) {
@@ -858,51 +614,16 @@
         }
 
         @media (max-width: 768px) {
-            .nidin-top-bar {
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                padding: 10px 14px;
-                gap: 10px;
-            }
-            .nidin-top-left {
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                width: 100%;
-                gap: 8px;
-            }
-            .nidin-top-right {
-                width: 100%;
-                justify-content: center;
-                margin-left: 0;
-            }
-            .nidin-user-info {
-                justify-content: center;
-                width: 100%;
-            }
-            .nidin-divider, .nidin-location-btn {
-                display: none;
-            }
-            .nidin-search-box {
-                width: 100%;
-                max-width: 100%;
-                margin-top: 2px;
-            }
-            .nidin-search-box input {
-                text-align: center;
-            }
-            .nidin-nav-bar {
-                justify-content: flex-start;
-                gap: 18px;
-                padding: 8px 14px 12px 14px;
-            }
-            .category-sidebar {
-                top: 175px;
-            }
-            .category-block {
-                scroll-margin-top: 235px;
-            }
+            .nidin-top-bar { flex-direction: column; align-items: center; justify-content: center; padding: 10px 14px; gap: 10px; }
+            .nidin-top-left { flex-direction: column; align-items: center; justify-content: center; width: 100%; gap: 8px; }
+            .nidin-top-right { width: 100%; justify-content: center; margin-left: 0; }
+            .nidin-user-info { justify-content: center; width: 100%; }
+            .nidin-divider, .nidin-location-btn { display: none; }
+            .nidin-search-box { width: 100%; max-width: 100%; margin-top: 2px; }
+            .nidin-search-box input { text-align: center; }
+            .nidin-nav-bar { justify-content: flex-start; gap: 18px; padding: 8px 14px 12px 14px; }
+            .category-sidebar { top: 175px; }
+            .category-block { scroll-margin-top: 235px; }
         }
         
         /* ==================== 📱 手機版專屬樣式 ==================== */
@@ -910,11 +631,10 @@
             .container { padding: 16px 12px 160px 12px; }
             .store-banner { padding: 16px; flex-direction: column; align-items: flex-start; }
             .store-info-left { gap: 12px; }
-            .store-logo { width: 60px; height: 60px; font-size: 24px; border-radius: 12px; }
+            .store-logo { width: 60px; height: 60px; font-size: 20px; border-radius: 12px; }
             .store-details h1 { font-size: 18px; }
             .menu-grid { grid-template-columns: 1fr; }
 
-            /* ⏱️ 手機版：拉高「截止時間懸浮框」，與底部工作列保持適度間距 */
             .cutoff-float-badge { 
                 position: fixed !important;
                 bottom: calc(62px + env(safe-area-inset-bottom, 0px) + 14px) !important;
@@ -935,33 +655,11 @@
                 gap: 8px !important;
             }
 
-            .cutoff-title-group {
-                flex-direction: row !important;
-                gap: 8px !important;
-                align-items: center !important;
-            }
+            .cutoff-title-group { flex-direction: row !important; gap: 8px !important; align-items: center !important; }
+            .cutoff-title { margin-bottom: 0 !important; font-size: 12px !important; white-space: nowrap !important; }
+            .cutoff-time-text { margin-bottom: 0 !important; font-size: 13px !important; white-space: nowrap !important; }
+            .cutoff-timer { width: auto !important; padding: 3px 10px !important; font-size: 13px !important; text-align: center !important; white-space: nowrap !important; }
 
-            .cutoff-title {
-                margin-bottom: 0 !important;
-                font-size: 12px !important;
-                white-space: nowrap !important;
-            }
-
-            .cutoff-time-text {
-                margin-bottom: 0 !important;
-                font-size: 13px !important;
-                white-space: nowrap !important;
-            }
-
-            .cutoff-timer {
-                width: auto !important;
-                padding: 3px 10px !important;
-                font-size: 13px !important;
-                text-align: center !important;
-                white-space: nowrap !important;
-            }
-
-            /* 📱 底部固定工作導覽列 (Bottom Navigation Bar) */
             .fab-container {
                 position: fixed;
                 bottom: 0;
@@ -997,210 +695,36 @@
                 transition: color 0.15s ease;
             }
 
-            .fab-btn:hover, .fab-btn:active {
-                transform: none !important;
-                color: var(--primary);
-            }
+            .fab-btn:hover, .fab-btn:active { transform: none !important; color: var(--primary); }
+            .fab-menu { display: flex !important; cursor: pointer !important; }
+            .desktop-accumulated-text { display: none !important; }
+            .mobile-menu-wrapper { display: flex !important; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; gap: 1px; }
+            .mobile-accumulated-label { font-size: 10px; color: #64748b; font-weight: 600; line-height: 1; }
+            .mobile-accumulated-val { font-size: 17px !important; font-weight: 800 !important; color: var(--primary) !important; line-height: 1.1; }
+            .fab-btn svg { width: 22px; height: 22px; fill: #64748b; transition: fill 0.15s ease; }
+            .others-float-btn svg { fill: none !important; stroke: #64748b; transition: stroke 0.15s ease; }
+            .fab-btn:active svg, .fab-btn.active svg { fill: var(--primary); }
+            .others-float-btn:active svg { stroke: var(--primary); }
+            .fab-text { display: block !important; font-size: 11px; font-weight: 600; line-height: 1.1; color: inherit; }
+            .cart-icon-wrapper { position: relative; display: flex; align-items: center; justify-content: center; }
+            .cart-badge { top: -6px; right: -10px; font-size: 10px; min-width: 16px; height: 16px; padding: 0 4px; border-width: 1px; }
 
-            .fab-menu { 
-                display: flex !important; 
-                cursor: pointer !important;
-            }
-
-            /* 手機版隱藏圓框內的文字，改為大字金額區塊 */
-            .desktop-accumulated-text {
-                display: none !important;
-            }
-
-            .mobile-menu-wrapper {
-                display: flex !important;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                width: 100%;
-                height: 100%;
-                gap: 1px;
-            }
-
-            .mobile-accumulated-label {
-                font-size: 10px;
-                color: #64748b;
-                font-weight: 600;
-                line-height: 1;
-            }
-
-            .mobile-accumulated-val {
-                font-size: 17px !important;
-                font-weight: 800 !important;
-                color: var(--primary) !important;
-                line-height: 1.1;
-            }
-
-            .fab-btn svg {
-                width: 22px;
-                height: 22px;
-                fill: #64748b;
-                transition: fill 0.15s ease;
-            }
-
-            .others-float-btn svg {
-                fill: none !important;
-                stroke: #64748b;
-                transition: stroke 0.15s ease;
-            }
-
-            .fab-btn:active svg, .fab-btn.active svg {
-                fill: var(--primary);
-            }
-            
-            .others-float-btn:active svg {
-                stroke: var(--primary);
-            }
-
-            .fab-text {
-                display: block !important;
-                font-size: 11px;
-                font-weight: 600;
-                line-height: 1.1;
-                color: inherit;
-            }
-
-            .cart-icon-wrapper {
-                position: relative;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .cart-badge {
-                top: -6px;
-                right: -10px;
-                font-size: 10px;
-                min-width: 16px;
-                height: 16px;
-                padding: 0 4px;
-                border-width: 1px;
-            }
-
-            .history-modal-content {
-                width: 95vw !important;
-                max-height: 88vh !important;
-                border-radius: 16px !important;
-                margin: 0 auto;
-            }
-
-            .history-modal-content .modal-body {
-                padding: 12px 14px !important;
-            }
-
-            .history-table-wrapper {
-                overflow-x: visible !important;
-            }
-
-            .history-table, 
-            .history-table thead, 
-            .history-table tbody, 
-            .history-table th, 
-            .history-table td, 
-            .history-table tr {
-                display: block;
-                width: 100%;
-                box-sizing: border-box;
-            }
-
-            .history-table {
-                min-width: 0 !important;
-            }
-
-            .history-table thead {
-                display: none;
-            }
-
-            .history-table tbody tr {
-                background: #ffffff;
-                border: 1px solid #e2e8f0;
-                border-radius: 12px;
-                padding: 12px 14px;
-                margin-bottom: 12px;
-                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                justify-content: space-between;
-            }
-
-            .history-table td {
-                padding: 2px 0 !important;
-                border-bottom: none !important;
-            }
-
-            .history-table td:nth-child(1) {
-                font-size: 15px;
-                font-weight: 700;
-                color: #1e293b;
-                order: 1;
-            }
-
-            .history-table td:nth-child(2) {
-                order: 2;
-                text-align: right;
-            }
-
-            .history-table td:nth-child(3) {
-                width: 100%;
-                order: 3;
-                font-size: 12px;
-                color: #64748b;
-                margin-top: 2px;
-                margin-bottom: 6px;
-            }
-
-            .history-table td:nth-child(4) {
-                width: 100%;
-                order: 4;
-                font-size: 14px;
-                background: #f8fafc;
-                border: 1px solid #f1f5f9;
-                border-radius: 8px;
-                padding: 8px 10px !important;
-                margin: 4px 0;
-                line-height: 1.4;
-            }
-
-            .history-table td:nth-child(5) {
-                width: 100%;
-                order: 5;
-                text-align: right;
-                font-size: 15px;
-                font-weight: 800 !important;
-                color: #e74c3c !important;
-                margin-top: 4px;
-            }
-
-            .history-table td:nth-child(6) {
-                width: 100%;
-                order: 6;
-                font-size: 12px;
-                color: #64748b;
-                margin-top: 2px;
-            }
-
-            .history-table td:nth-child(7) {
-                width: 100%;
-                order: 7;
-                text-align: right !important;
-                margin-top: 8px;
-                padding-top: 8px !important;
-                border-top: 1px dashed #e2e8f0 !important;
-            }
-
-            .history-table td.no-record {
-                text-align: center !important;
-                background: transparent !important;
-                border: none !important;
-                padding: 30px 0 !important;
-                color: #88a085;
-            }
+            .history-modal-content { width: 95vw !important; max-height: 88vh !important; border-radius: 16px !important; margin: 0 auto; }
+            .history-modal-content .modal-body { padding: 12px 14px !important; }
+            .history-table-wrapper { overflow-x: visible !important; }
+            .history-table, .history-table thead, .history-table tbody, .history-table th, .history-table td, .history-table tr { display: block; width: 100%; box-sizing: border-box; }
+            .history-table { min-width: 0 !important; }
+            .history-table thead { display: none; }
+            .history-table tbody tr { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+            .history-table td { padding: 2px 0 !important; border-bottom: none !important; }
+            .history-table td:nth-child(1) { font-size: 15px; font-weight: 700; color: #1e293b; order: 1; }
+            .history-table td:nth-child(2) { order: 2; text-align: right; }
+            .history-table td:nth-child(3) { width: 100%; order: 3; font-size: 12px; color: #64748b; margin-top: 2px; margin-bottom: 6px; }
+            .history-table td:nth-child(4) { width: 100%; order: 4; font-size: 14px; background: #f8fafc; border: 1px solid #f1f5f9; border-radius: 8px; padding: 8px 10px !important; margin: 4px 0; line-height: 1.4; }
+            .history-table td:nth-child(5) { width: 100%; order: 5; text-align: right; font-size: 15px; font-weight: 800 !important; color: #e74c3c !important; margin-top: 4px; }
+            .history-table td:nth-child(6) { width: 100%; order: 6; font-size: 12px; color: #64748b; margin-top: 2px; }
+            .history-table td:nth-child(7) { width: 100%; order: 7; text-align: right !important; margin-top: 8px; padding-top: 8px !important; border-top: 1px dashed #e2e8f0 !important; }
+            .history-table td.no-record { text-align: center !important; background: transparent !important; border: none !important; padding: 30px 0 !important; color: #88a085; }
         }
     </style>
 </head>
@@ -1208,7 +732,6 @@
 
 <!-- ==================== 頂部功能列 (同步雙層工作列) ==================== -->
 <header class="nidin-header">
-    <!-- 第一層：頂部工具列 -->
     <div class="nidin-top-bar">
         <div class="nidin-top-left">
             <div class="nidin-logo" onclick="goHomePage()">醫鹿訂餐系統<span class="dot">.</span></div>
@@ -1230,7 +753,7 @@
                     <circle cx="11" cy="11" r="8"/>
                     <path d="M21 21l-4.35-4.35"/>
                 </svg>
-                <input type="text" id="search" oninput="debounceFilterMenu()" placeholder="搜尋餐點 (例如：沙朗牛排、餐盒)...">
+                <input type="text" id="search" oninput="debounceFilterMenu()" placeholder="搜尋餐點 (例如：爌肉飯、豬腳便當、小菜)...">
             </div>
         </div>
 
@@ -1244,7 +767,6 @@
         </div>
     </div>
 
-    <!-- 第二層：導覽選單 -->
     <nav class="nidin-nav-bar">
         <a class="nidin-nav-item" href="javascript:void(0);" onclick="openBranchModal()">
             <div class="nidin-nav-icon">
@@ -1314,19 +836,14 @@
 
 <!-- 📱 底部固定導覽列 / 懸浮按鈕群 -->
 <div class="fab-container">
-    <!-- 1. 累計金額 (電腦版圓框顯示金額；手機版直接醒目大字顯示，無 Icon) -->
     <div class="fab-btn fab-menu" title="目前累計金額" aria-label="累計金額">
-        <!-- 電腦版圓框置中金額 -->
         <span class="desktop-accumulated-text" id="desktop-accumulated-total">$0</span>
-
-        <!-- 手機版大字金額區塊 -->
         <div class="mobile-menu-wrapper" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
             <span class="mobile-accumulated-label">累計金額</span>
             <span class="mobile-accumulated-val" id="mobile-accumulated-total">$0</span>
         </div>
     </div>
 
-    <!-- 2. 其他人點了什麼 -->
     <button class="fab-btn others-float-btn" onclick="openOthersModal()" title="其他人點了什麼" aria-label="其他人點了什麼">
         <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -1337,7 +854,6 @@
         <span class="fab-text">他人點餐</span>
     </button>
 
-    <!-- 3. 購物車 -->
     <button class="fab-btn fab-cart" onclick="openCartModal()" title="開啟購物車" aria-label="開啟購物車">
         <div class="cart-icon-wrapper">
             <svg viewBox="0 0 24 24">
@@ -1348,7 +864,6 @@
         <span class="fab-text">購物車</span>
     </button>
 
-    <!-- 4. 離開點餐 -->
     <button class="fab-btn fab-exit" onclick="goBack()" title="離開點餐" aria-label="離開點餐">
         <svg viewBox="0 0 24 24">
             <path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
@@ -1360,14 +875,14 @@
 <div class="container">
     <div class="store-banner">
         <div class="store-info-left">
-            <div class="store-logo">地6</div>
+            <div class="store-logo">陳家</div>
             <div class="store-details">
-                <h1>地6攤排餐 鹿港店</h1>
+                <h1>溪湖陳家祖傳豬腳爌肉飯 鹿港店</h1>
                 <div class="store-meta">
                     <span class="rating">⭐ 4.8 (795)</span>
-                    <span>🕒 11:00 ~ 13:30，17:00 ~ 20:30</span>
-                    <span>📍 505彰化縣鹿港鎮永安里東隆路236-5號</span>
-                    <span>📞 (04) 778-9819</span>
+                    <span>🕒 10:30 ~ 13:30，15:30 ~ 19:30</span>
+                    <span>📍 505彰化縣鹿港鎮溝墘里鹿和路三段517號</span>
+                    <span>📞 04-7717299</span>
                 </div>
             </div>
         </div>
@@ -1386,7 +901,7 @@
     </div>
 </div>
 
-<!-- 客製化 / 購物車 Modal 彈窗 -->
+<!-- 購物車 / 提示 Modal 彈窗 -->
 <div id="custom-modal" class="modal-overlay">
     <div class="modal-container">
         <div class="modal-header">
@@ -1587,78 +1102,78 @@
 <script>
 const shopUrlMap = {
     '八方雲集': 'bafang.html',
-            '飯大廚': 'aafang.html',
-            '鼎森泰式料理': 'cafang.html',
-            '榮郁香廣式燒臘': 'dafang.html',
-            '顏舍關東煮': 'eafang.html',
-            '羹香鴨肉羹': 'fafang.html',
-            '徊香麵線糊': 'gafang.html',
-            '四海遊龍': 'hafang.html',
-            '北斗賓肉圓': 'kafang.html',
-            '得利牛排': 'jafang.html',
-            '老聃飲食': 'iafang.html',
-            '八廚職人弁当': 'lafang.html',
-            '嵐 爌肉・豬腳飯': 'mafang.html',
-            '旺春豐傳統小吃': 'nafang.html',
-            '咕雞 鹽水雞': 'oafang.html',
-            '家灶 傳統爌肉 豬腳專賣': 'pafang.html',
-            '丼滋丼滋': 'qafang.html',
-            '老蕭土魠魚羹麵館': 'rafang.html',
-            '小松丼丼食事處': 'safang.html',
-            '滿座燒肉丼飯屋': 'tafang.html',
-            '地6攤排餐': 'uafang.html',
-            '八鮮雲吞': 'vafang.html',
-            '明美快餐': '明美快餐.html',
-            '森晴餐盒製所': '森晴餐盒製所.html',
-            '廈門沙茶麵': '廈門沙茶麵.html',
-            '李王麻辣專賣': '李王麻辣專賣.html',
-            '員湘園': '員湘園.html',
-            '志氣雞飯': '志氣雞飯.html',
-            '竑食 泰式拌飯': '竑食 泰式拌飯.html',
-            '50嵐': '50嵐.html',
-            'TEA TOP': 'TEA TOP.html',
-            '得正': '得正.html',
-            '尚淳草本茶': '尚淳草本茶.html',
-            '烏弄': '烏弄.html',
-            '烏弄原茶': '烏弄.html',
-            '可不可熟成紅茶': '可不可熟成紅茶.html',
-            '鹿兒角': '鹿兒角.html',
-            '八曜和茶': '八曜和茶.html',
-            '一沐日': '一沐日.html',
-            '粉圓伯': '粉圓伯.html',
-            '先喝道': '先喝道.html',
-            '李珍心綠豆沙專門店': '李珍心綠豆沙專門店.html',
-            '吳家紅茶冰': '吳家紅茶冰.html',
-            '有茶': '有茶.html',
-            '青山': '青山.html',
-            '迷客夏': '迷客夏.html',
-            '茗沏': '茗沏.html',
-            '李記紅茶冰': '李記紅茶冰.html',
-            '旅人阿宏': '旅人阿宏.html',
-            '麻古茶坊': '麻古茶坊.html',
-            '茶湯會': '茶湯會.html',
-            '樂法': '樂法.html',
-            '一鳴': '一鳴.html',
-            '一鳴 義式料理': '一鳴.html',
-            '五路鍋聖': '五路鍋聖.html',
-            '秈鋤料理廚房': '秈鋤料理廚房.html',
-            '江滬上海小籠湯包': '江滬上海小籠湯包.html',
-            '食光飯糰': '食光飯糰.html',
-            '春耕': '春耕.html',
-            '春耕仙草茶': '春耕.html',
-            '和可咖喱': '和可咖喱.html',
-            '名家大餛飩': '名家大餛飩.html',
-            '小宸義大利麵': '小宸義大利麵.html',
-            '阿香師油飯': '阿香師油飯.html',
-            '熱浪小島': '熱浪小島.html',
-            '小妞滷味': '小妞滷味.html',
-            '麵匡匡': '麵匡匡.html',
-            '統元豆花': '統元豆花.html',
-            '偶鵝嚐嚐': '偶鵝嚐嚐.html',
-            '米米煎': '米米煎.html',
-            '美川越南': '美川越南.html',
-            '紘鐵板燒': '紘鐵板燒.html',
-            '阿龍排骨便當': '阿龍排骨便當.html'
+    '飯大廚': 'aafang.html',
+    '鼎森泰式料理': 'cafang.html',
+    '榮郁香廣式燒臘': 'dafang.html',
+    '顏舍關東煮': 'eafang.html',
+    '羹香鴨肉羹': 'fafang.html',
+    '徊香麵線糊': 'gafang.html',
+    '四海遊龍': 'hafang.html',
+    '北斗賓肉圓': 'kafang.html',
+    '得利牛排': 'jafang.html',
+    '老聃飲食': 'iafang.html',
+    '八廚職人弁当': 'lafang.html',
+    '嵐 爌肉・豬腳飯': 'mafang.html',
+    '旺春豐傳統小吃': 'nafang.html',
+    '咕雞 鹽水雞': 'oafang.html',
+    '家灶 傳統爌肉 豬腳專賣': 'pafang.html',
+    '丼滋丼滋': 'qafang.html',
+    '老蕭土魠魚羹麵館': 'rafang.html',
+    '小松丼丼食事處': 'safang.html',
+    '滿座燒肉丼飯屋': 'tafang.html',
+    '陳家祖傳': 'uafang.html',
+    '八鮮雲吞': 'vafang.html',
+    '明美快餐': '明美快餐.html',
+    '森晴餐盒製所': '森晴餐盒製所.html',
+    '廈門沙茶麵': '廈門沙茶麵.html',
+    '李王麻辣專賣': '李王麻辣專賣.html',
+    '員湘園': '員湘園.html',
+    '志氣雞飯': '志氣雞飯.html',
+    '竑食 泰式拌飯': '竑食 泰式拌飯.html',
+    '50嵐': '50嵐.html',
+    'TEA TOP': 'TEA TOP.html',
+    '得正': '得正.html',
+    '尚淳草本茶': '尚淳草本茶.html',
+    '烏弄': '烏弄.html',
+    '烏弄原茶': '烏弄.html',
+    '可不可熟成紅茶': '可不可熟成紅茶.html',
+    '鹿兒角': '鹿兒角.html',
+    '八曜和茶': '八曜和茶.html',
+    '一沐日': '一沐日.html',
+    '粉圓伯': '粉圓伯.html',
+    '先喝道': '先喝道.html',
+    '李珍心綠豆沙專門店': '李珍心綠豆沙專門店.html',
+    '吳家紅茶冰': '吳家紅茶冰.html',
+    '有茶': '有茶.html',
+    '青山': '青山.html',
+    '迷客夏': '迷客夏.html',
+    '茗沏': '茗沏.html',
+    '李記紅茶冰': '李記紅茶冰.html',
+    '旅人阿宏': '旅人阿宏.html',
+    '麻古茶坊': '麻古茶坊.html',
+    '茶湯會': '茶湯會.html',
+    '樂法': '樂法.html',
+    '一鳴': '一鳴.html',
+    '一鳴 義式料理': '一鳴.html',
+    '五路鍋聖': '五路鍋聖.html',
+    '秈鋤料理廚房': '秈鋤料理廚房.html',
+    '江滬上海小籠湯包': '江滬上海小籠湯包.html',
+    '食光飯糰': '食光飯糰.html',
+    '春耕': '春耕.html',
+    '春耕仙草茶': '春耕.html',
+    '和可咖喱': '和可咖喱.html',
+    '名家大餛飩': '名家大餛飩.html',
+    '小宸義大利麵': '小宸義大利麵.html',
+    '阿香師油飯': '阿香師油飯.html',
+    '熱浪小島': '熱浪小島.html',
+    '小妞滷味': '小妞滷味.html',
+    '麵匡匡': '麵匡匡.html',
+    '統元豆花': '統元豆花.html',
+    '偶鵝嚐嚐': '偶鵝嚐嚐.html',
+    '米米煎': '米米煎.html',
+    '美川越南': '美川越南.html',
+    '紘鐵板燒': '紘鐵板燒.html',
+    '阿龍排骨便當': '阿龍排骨便當.html'
 };
 
 const branchUrls = {
@@ -1671,7 +1186,6 @@ const branchUrls = {
 };
 
 function goBack() {
-    // 點擊「離開點餐」：使用 replace 替換當前頁面歷史紀錄退回 index.html
     window.location.replace('index.html');
 }
 
@@ -1685,53 +1199,44 @@ function goDrinkPage() {
     window.location.replace('index.html');
 }
 
-// 攔截瀏覽器快取 (BFCache) 與上一頁載入
 window.addEventListener('pageshow', function (event) {
     if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
         checkAccess();
     }
 });
 
+// ==================== 豬腳爌肉飯菜單資料 ====================
 const menuItems = [
-    {name: "沙朗牛排", price: 220, category: "經典排餐", icon:"https://images.pexels.com/photos/33967668/pexels-photo-33967668.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "香煎豬排", price: 200, category: "經典排餐", icon:"https://images.pexels.com/photos/33967668/pexels-photo-33967668.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "脆皮雞腿排", price: 200, category: "經典排餐", icon:"https://images.pexels.com/photos/35825737/pexels-photo-35825737.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "中卷排餐", price: 200, category: "經典排餐", icon:"https://images.pexels.com/photos/20766563/pexels-photo-20766563.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "鐵板麵", price: 100, category: "經典排餐", icon:"https://images.pexels.com/photos/10692546/pexels-photo-10692546.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "牛排 + 豬排", price: 330, category: "雙拼系列", icon:"https://images.pexels.com/photos/33967668/pexels-photo-33967668.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "牛排 + 雞排", price: 330, category: "雙拼系列", icon:"https://images.pexels.com/photos/33967668/pexels-photo-33967668.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "豬排 + 雞排", price: 320, category: "雙拼系列", icon:"https://images.pexels.com/photos/33967668/pexels-photo-33967668.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "豬排 + 豬排", price: 320, category: "雙拼系列", icon:"https://images.pexels.com/photos/33967668/pexels-photo-33967668.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "牛排 + 牛排", price: 340, category: "雙拼系列", icon:"https://images.pexels.com/photos/33967668/pexels-photo-33967668.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "牛排 + 中卷", price: 330, category: "雙拼系列", icon:"https://images.pexels.com/photos/33967668/pexels-photo-33967668.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "豬排 + 中卷", price: 320, category: "雙拼系列", icon:"https://images.pexels.com/photos/33967668/pexels-photo-33967668.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "雞排 + 中卷", price: 320, category: "雙拼系列", icon:"https://images.pexels.com/photos/33967668/pexels-photo-33967668.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "牛丼鐵板麵", price: 110, category: "鐵板麵系列", icon:"https://images.pexels.com/photos/10692546/pexels-photo-10692546.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "豬丼鐵板麵", price: 100, category: "鐵板麵系列", icon:"https://images.pexels.com/photos/10692546/pexels-photo-10692546.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "紐奧良雞麵", price: 100, category: "鐵板麵系列", icon:"https://images.pexels.com/photos/10692546/pexels-photo-10692546.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "半肉 - 沙朗牛餐盒", price: 120, category: "輕食餐盒(半肉)", icon:"https://images.pexels.com/photos/40646219/pexels-photo-40646219.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "半肉 - 紐奧良雞餐盒", price: 100, category: "輕食餐盒(半肉)", icon:"https://images.pexels.com/photos/40646219/pexels-photo-40646219.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "半肉 - 豬排餐盒", price: 100, category: "輕食餐盒(半肉)", icon:"https://images.pexels.com/photos/40646219/pexels-photo-40646219.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "半肉 - 蒲燒鯛餐盒", price: 100, category: "輕食餐盒(半肉)", icon:"https://images.pexels.com/photos/40646219/pexels-photo-40646219.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "全肉 - 沙朗牛餐盒", price: 185, category: "輕食餐盒(全肉)", icon:"https://images.pexels.com/photos/40646219/pexels-photo-40646219.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "全肉 - 紐奧良雞餐盒", price: 145, category: "輕食餐盒(全肉)", icon:"https://images.pexels.com/photos/40646219/pexels-photo-40646219.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "全肉 - 豬排餐盒", price: 145, category: "輕食餐盒(全肉)", icon:"https://images.pexels.com/photos/40646219/pexels-photo-40646219.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "全肉 - 蒲燒鯛餐盒", price: 145, category: "輕食餐盒(全肉)", icon:"https://images.pexels.com/photos/40646219/pexels-photo-40646219.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "全肉 - 中卷餐盒", price: 145, category: "輕食餐盒(全肉)", icon:"https://images.pexels.com/photos/40646219/pexels-photo-40646219.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "無肉餐盒 (鍋邊素)", price: 55, category: "輕食餐盒(全肉)", icon:"https://images.pexels.com/photos/32287751/pexels-photo-32287751.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "單點 沙朗牛排 (3oz)", price: 65, category: "單點主餐", icon:"https://images.pexels.com/photos/33967668/pexels-photo-33967668.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "單點 沙朗牛排 (6oz)", price: 130, category: "單點主餐", icon:"https://images.pexels.com/photos/33967668/pexels-photo-33967668.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "單點 香煎豬排 (1片)", price: 45, category: "單點主餐", icon:"https://images.pexels.com/photos/33967668/pexels-photo-33967668.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "單點 香煎豬排 (2片)", price: 90, category: "單點主餐", icon:"https://images.pexels.com/photos/33967668/pexels-photo-33967668.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "單點 雞腿排 (半塊)", price: 45, category: "單點主餐", icon:"https://images.pexels.com/photos/35825737/pexels-photo-35825737.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "單點 雞腿排 (1塊)", price: 90, category: "單點主餐", icon:"https://images.pexels.com/photos/35825737/pexels-photo-35825737.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "單點 蒲燒鯛 (1片)", price: 45, category: "單點主餐", icon:"https://images.pexels.com/photos/39692051/pexels-photo-39692051.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "單點 蒲燒鯛 (2片)", price: 90, category: "單點主餐", icon:"https://images.pexels.com/photos/39692051/pexels-photo-39692051.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "玉米濃湯", price: 35, category: "單點與湯品", icon:"https://images.pexels.com/photos/24186312/pexels-photo-24186312.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "酸辣湯 (冬日限定)", price: 35, category: "單點與湯品", icon:"https://images.pexels.com/photos/25325508/pexels-photo-25325508.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "加蛋", price: 15, category: "單點與湯品", icon:"https://images.pexels.com/photos/39852875/pexels-photo-39852875.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "加1碗飯", price: 15, category: "單點與湯品", icon:"https://images.pexels.com/photos/31346219/pexels-photo-31346219.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "加麵", price: 5, category: "單點與湯品", icon:"https://images.pexels.com/photos/10692546/pexels-photo-10692546.jpeg?auto=compress&cs=tinysrgb&w=800"}
+    // 便當 (只限外帶)
+    {name: "肉燥便當", price: 80, category: "便當 (只限外帶)", icon: "🍱"},
+    {name: "爌肉便當", price: 90, category: "便當 (只限外帶)", icon: "🍱"},
+    {name: "排骨便當", price: 90, category: "便當 (只限外帶)", icon: "🍱"},
+    {name: "雞腿便當", price: 110, category: "便當 (只限外帶)", icon: "🍗"},
+    {name: "豬腳蹄便當", price: 110, category: "便當 (只限外帶)", icon: "🍱"},
+    {name: "豬腳中便當", price: 120, category: "便當 (只限外帶)", icon: "🍱"},
+
+    // 飯 (主餐+飯)
+    {name: "肉燥飯", price: 50, category: "飯 (主餐+飯)", icon: "🍚"},
+    {name: "爌肉飯", price: 60, category: "飯 (主餐+飯)", icon: "🍚"},
+    {name: "排骨飯", price: 65, category: "飯 (主餐+飯)", icon: "🍚"},
+    {name: "雞腿飯", price: 75, category: "飯 (主餐+飯)", icon: "🍗"},
+    {name: "豬腳蹄飯", price: 85, category: "飯 (主餐+飯)", icon: "🍚"},
+    {name: "豬腳中飯", price: 90, category: "飯 (主餐+飯)", icon: "🍚"},
+
+    // 小菜
+    {name: "滷豆腐", price: 20, category: "小菜", icon: "🥢"},
+    {name: "滷鴨蛋", price: 20, category: "小菜", icon: "🥚"},
+    {name: "青菜", price: 25, category: "小菜", icon: "🥬"},
+    {name: "筍干", price: 25, category: "小菜", icon: "🥢"},
+    {name: "扁魚白菜滷", price: 35, category: "小菜", icon: "🍲"},
+    {name: "鹹菜大腸", price: 35, category: "小菜", icon: "🍲"},
+
+    // 單點
+    {name: "單點 爌肉", price: 45, category: "單點", icon: "🥩"},
+    {name: "單點 排骨", price: 50, category: "單點", icon: "🥩"},
+    {name: "單點 雞腿", price: 60, category: "單點", icon: "🍗"},
+    {name: "單點 豬腳蹄", price: 70, category: "單點", icon: "🍖"},
+    {name: "單點 豬腳中", price: 80, category: "單點", icon: "🍖"}
 ];
 
 let cart = {};
@@ -1747,12 +1252,6 @@ let cutoffTimerInterval = null;
 let targetCutoffStr = null;
 let targetCutoffDateStr = null;
 let isExpiredFlag = false;
-
-let currentOptions = {
-    sauce: "綜合醬",
-    doneness: "7分熟",
-    addOpt: "無加購"
-};
 
 // ==================== 1. 權限檢查與登入資訊同步機制 ====================
 function checkAccess() {
@@ -1825,8 +1324,8 @@ function reorderFromHistory(shopName, mealText, noteText) {
         noteText: noteText
     };
 
-    const isCurrentShop = (targetShop && (targetShop.includes('地6攤') || targetShop.includes('排餐'))) || 
-                          (mealText && (mealText.includes('地6攤') || mealText.includes('排餐')));
+    const isCurrentShop = (targetShop && targetShop.includes('豬腳爌肉飯')) || 
+                          (mealText && mealText.includes('豬腳爌肉飯'));
 
     if (isCurrentShop) {
         closeHistoryModal();
@@ -1846,40 +1345,22 @@ function applyReorderDataToCart(payload, isFromRedirect = false) {
     if (!payload || !payload.mealText) return;
 
     let rawMeal = String(payload.mealText).trim();
-    // 剝除店名前綴（例如 "地6攤排餐："）
     rawMeal = rawMeal.replace(/^[^：:]+[：:]\s*/, '').trim();
-
     if (!rawMeal) return;
 
-    // 切割格式：品項名(客製化選項)*數量 或 品項名*數量（支援名稱含括號，如「單點 沙朗牛排 (3oz)」）
     const itemRegex = /([^*]+?)\*(\d+)/g;
     let match;
     let addedCount = 0;
     let unmatchedItems = [];
 
     while ((match = itemRegex.exec(rawMeal)) !== null) {
-        let fullNameAndOpt = match[1].trim();
+        let baseName = match[1].trim();
         let qty = parseInt(match[2], 10) || 1;
+        if (!baseName) continue;
 
-        if (!fullNameAndOpt) continue;
-
-        let baseName = fullNameAndOpt;
-        let optRaw = '';
-
-        // 先比對完整菜單名稱（避免品項本身含括號被誤切，如「單點 沙朗牛排 (3oz)」）
-        let menuItem = menuItems.find(m => m.name === fullNameAndOpt);
-
+        let menuItem = menuItems.find(m => m.name === baseName);
         if (!menuItem) {
-            // 若末端帶有客製化括號，則拆出「基礎品名」與「括號內客製化內容」
-            const optMatch = fullNameAndOpt.match(/^(.+?)\(([^()]+)\)$/);
-            if (optMatch) {
-                baseName = optMatch[1].trim();
-                optRaw = optMatch[2].trim();
-            }
-            menuItem = menuItems.find(m => m.name === baseName);
-            if (!menuItem) {
-                menuItem = menuItems.find(m => baseName.includes(m.name) || m.name.includes(baseName));
-            }
+            menuItem = menuItems.find(m => baseName.includes(m.name) || m.name.includes(baseName));
         }
 
         if (!menuItem) {
@@ -1887,43 +1368,15 @@ function applyReorderDataToCart(payload, isFromRedirect = false) {
             continue;
         }
 
-        let isSteakOrMeal = menuItem.category.includes("排餐") || menuItem.category.includes("雙拼") || menuItem.category.includes("鐵板麵");
-        let isBeef = menuItem.name.includes("牛");
-
-        let sauce = isSteakOrMeal ? "綜合醬" : "標準";
-        let doneness = isBeef ? "7分熟" : "-";
-        let addOpt = "無加購";
-        let addPrice = 0;
-
-        if (optRaw) {
-            const parts = optRaw.split(/[\/|,、]/).map(s => s.trim()).filter(Boolean);
-            parts.forEach(p => {
-                if (p.includes('醬')) {
-                    sauce = p;
-                } else if (p.includes('熟')) {
-                    doneness = p;
-                } else if (p.includes('加麵') || p.includes('加蛋') || p.includes('加飯') || p.includes('加1碗飯')) {
-                    addOpt = p;
-                    if (p.includes('+5')) addPrice = 5;
-                    else if (p.includes('+15')) addPrice = 15;
-                }
-            });
-        }
-
-        const unitPrice = menuItem.price + addPrice;
-        const customKey = `${menuItem.name}|${sauce}|${doneness}|${addOpt}`;
-
+        const customKey = menuItem.name;
         if (cart[customKey]) {
             cart[customKey].qty += qty;
         } else {
             cart[customKey] = {
                 key: customKey,
                 baseName: menuItem.name,
-                price: unitPrice,
-                qty: qty,
-                sauce: sauce,
-                doneness: doneness,
-                addOpt: addOpt
+                price: menuItem.price,
+                qty: qty
             };
         }
         addedCount += qty;
@@ -1970,12 +1423,11 @@ window.onload = async function() {
     await syncPricesFromBackend();
     setInterval(syncPricesFromBackend, 10000);
 
-    // 檢查是否有從「曾點過」帶入的歷史訂單資料
     const rawPayload = sessionStorage.getItem('reorderPayload');
     if (rawPayload) {
         try {
             const reorderData = JSON.parse(rawPayload);
-            sessionStorage.removeItem('reorderPayload'); // 讀取後立刻清除，避免重新整理重複加入
+            sessionStorage.removeItem('reorderPayload');
             applyReorderDataToCart(reorderData, true);
         } catch (e) {
             console.error('解析曾點過資料失敗:', e);
@@ -1990,7 +1442,7 @@ window.onload = async function() {
     startCutoffCountdown();
 };
 
-window.addEventListener('storage', (e) => {
+window.addEventListener('storage', () => {
     fetchCutoffSetting();
     updateCountdownUI();
 });
@@ -2016,7 +1468,7 @@ async function syncPricesFromBackend() {
 
     if (!stores || !Array.isArray(stores)) return;
 
-    const storeTarget = stores.find(s => s.name && (s.name.includes('地6攤') || s.name.includes('排餐')));
+    const storeTarget = stores.find(s => s.name && s.name.includes('豬腳爌肉飯'));
     if (!storeTarget || !storeTarget.items || storeTarget.items.length === 0) return;
 
     const itemPriceMap = {};
@@ -2039,17 +1491,14 @@ async function syncPricesFromBackend() {
     }
 }
 
-/* ==================== 頂部導覽列互動功能 (選擇院區 / 付款介紹 / 曾點過 / 拉霸機) ==================== */
+/* ==================== 頂部導覽列互動功能 ==================== */
 function callCustomAlert(title, message, callback, showCancel = true) {
     document.getElementById('customAlertTitle').textContent = title;
     document.getElementById('customAlertMessage').innerHTML = message;
     
     const cancelBtn = document.getElementById('customAlertCancelBtn');
-    if (showCancel) {
-        cancelBtn.classList.remove('hidden');
-    } else {
-        cancelBtn.classList.add('hidden');
-    }
+    if (showCancel) cancelBtn.classList.remove('hidden');
+    else cancelBtn.classList.add('hidden');
     
     customAlertCallback = callback;
     document.getElementById('customAlertModal').classList.add('active');
@@ -2063,13 +1512,8 @@ function closeCustomAlert(result) {
     }
 }
 
-function openBranchModal() {
-    document.getElementById('branchModal')?.classList.add('active');
-}
-
-function closeBranchModal(event) {
-    document.getElementById('branchModal')?.classList.remove('active');
-}
+function openBranchModal() { document.getElementById('branchModal')?.classList.add('active'); }
+function closeBranchModal() { document.getElementById('branchModal')?.classList.remove('active'); }
 
 function switchBranch(branchName) {
     const targetUrl = branchUrls[branchName];
@@ -2077,34 +1521,21 @@ function switchBranch(branchName) {
         callCustomAlert('提示', '尚未設定該院區的主頁網址！', null, false);
         return;
     }
-
     localStorage.setItem('selectedBranch', branchName);
     const branchText = document.getElementById('current-branch-text');
-    if (branchText) {
-        branchText.textContent = branchName;
-    }
+    if (branchText) branchText.textContent = branchName;
     closeBranchModal();
     window.location.href = targetUrl;
 }
 
-function showPaymentInfo() {
-    document.getElementById('paymentModal')?.classList.add('active');
-}
-
-function closePaymentModal(event) {
-    document.getElementById('paymentModal')?.classList.remove('active');
-}
+function showPaymentInfo() { document.getElementById('paymentModal')?.classList.add('active'); }
+function closePaymentModal() { document.getElementById('paymentModal')?.classList.remove('active'); }
 
 function openHistoryModal() {
-    if (currentCardId) {
-        fetchGlobalOrders(currentCardId);
-    }
+    if (currentCardId) fetchGlobalOrders(currentCardId);
     document.getElementById('historyModal')?.classList.add('active');
 }
-
-function closeHistoryModal(event) {
-    document.getElementById('historyModal')?.classList.remove('active');
-}
+function closeHistoryModal() { document.getElementById('historyModal')?.classList.remove('active'); }
 
 function isTodayOrYesterdayOrder(orderObj) {
     const orderTs = getMilliTimestamp(orderObj);
@@ -2112,10 +1543,8 @@ function isTodayOrYesterdayOrder(orderObj) {
 
     const orderDate = new Date(orderTs);
     const today = new Date();
-
     const d1 = new Date(orderDate.getFullYear(), orderDate.getMonth(), orderDate.getDate());
     const d2 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-
     const diffDays = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
     return diffDays === 0 || diffDays === 1;
 }
@@ -2201,14 +1630,9 @@ async function fetchGlobalOrders(targetCardId) {
                     const cleanMeal = fullMealText.replace(/\s+/g, '');
                     return cleanMeal.includes(cleanKey);
                 });
-
-                if (matchedKey) {
-                    shopName = matchedKey;
-                } else if (fullMealText.includes('：')) {
-                    shopName = fullMealText.split('：')[0].trim();
-                } else if (fullMealText.includes(':')) {
-                    shopName = fullMealText.split(':')[0].trim();
-                }
+                if (matchedKey) shopName = matchedKey;
+                else if (fullMealText.includes('：')) shopName = fullMealText.split('：')[0].trim();
+                else if (fullMealText.includes(':')) shopName = fullMealText.split(':')[0].trim();
             }
 
             const timeKey = order.timestamp || order.time || order.Time || '';
@@ -2276,11 +1700,8 @@ function editOrder(orderId, timestamp, shopName) {
         const success = await executeCancelLogic(orderId, timestamp, false);
         if (success) {
             closeHistoryModal();
-            if (targetShop && shopUrlMap[targetShop]) {
-                redirectToShop(targetShop);
-            } else {
-                goHomePage();
-            }
+            if (targetShop && shopUrlMap[targetShop]) redirectToShop(targetShop);
+            else goHomePage();
         }
     }, true);
 }
@@ -2352,8 +1773,8 @@ const wheelShops = [
     '老聃飲食', '八廚職人弁当', '嵐 爌肉・豬腳飯', '旺春豐傳統小吃',
     '家灶 傳統爌肉 豬腳專賣', '秈鋤料理廚房', '老蕭土魠魚羹麵館', '羹香鴨肉羹',
     '顏舍關東煮', '小松丼丼食事處', '滿座燒肉丼飯屋', '麵匡匡',
-    '丼滋丼滋', '食光飯糰', '秋本家', '廈門沙茶麵', '員湘園',
-    '森晴餐盒製所', '一鳴 義式料理', '小宸義大利麵', '地6攤排餐',
+    '丼滋丼滋', '食光飯糰', '陳家祖傳', '廈門沙茶麵', '員湘園',
+    '森晴餐盒製所', '一鳴 義式料理', '小宸義大利麵', '豬腳爌肉飯',
     '得利牛排', '江滬上海小籠湯包', '名家大餛飩', '八鮮雲吞',
     '五路鍋聖', '統元豆花'
 ];
@@ -2369,7 +1790,7 @@ function openWheelModal() {
     document.getElementById('wheelModal').classList.add('active');
 }
 
-function closeWheelModal(event) {
+function closeWheelModal() {
     if (isWheelSpinning) return;
     document.getElementById('wheelModal')?.classList.remove('active');
 }
@@ -2433,7 +1854,7 @@ function spinWheel() {
 function goSelectedShop() {
     if (selectedWheelShop) {
         closeWheelModal();
-        if (selectedWheelShop === '地6攤排餐') return;
+        if (selectedWheelShop === '豬腳爌肉飯') return;
         redirectToShop(selectedWheelShop);
     }
 }
@@ -2482,7 +1903,6 @@ async function fetchCutoffSetting() {
         for (const key of targetKeys) {
             const rawVal = localStorage.getItem(key);
             if (!rawVal) continue;
-
             if (rawVal.startsWith('{')) {
                 try {
                     const parsed = JSON.parse(rawVal);
@@ -2495,7 +1915,6 @@ async function fetchCutoffSetting() {
                     }
                 } catch (e) {}
             }
-
             if (rawVal.includes(':')) {
                 const match = rawVal.match(/\b([01]?\d|2[0-3]):[0-5]\d/);
                 if (match) {
@@ -2587,8 +2006,7 @@ function updateCountdownUI() {
         if (hrs >= 24) {
             const days = Math.floor(hrs / 24);
             const remainHrs = hrs % 24;
-            const rh = String(remainHrs).padStart(2, '0');
-            countdownDisplay.textContent = `${days}天 ${rh}:${mm}:${ss}`;
+            countdownDisplay.textContent = `${days}天 ${String(remainHrs).padStart(2, '0')}:${mm}:${ss}`;
         } else if (hrs > 0) {
             countdownDisplay.textContent = `${hh}:${mm}:${ss}`;
         } else {
@@ -2601,9 +2019,7 @@ function updateCountdownUI() {
 async function fetchEmployeeList() {
     try {
         const response = await fetch('/api/employees');
-        if (response.ok) {
-            globalEmployeesMap = await response.json();
-        }
+        if (response.ok) globalEmployeesMap = await response.json();
     } catch (err) {
         console.warn('⚠️ 無法載入員工部門清單:', err);
     }
@@ -2611,13 +2027,11 @@ async function fetchEmployeeList() {
 
 function openOthersModal() {
     fetchOthersOrders();
-    const modal = document.getElementById('othersModal');
-    if (modal) modal.classList.add('active');
+    document.getElementById('othersModal')?.classList.add('active');
 }
 
-function closeOthersModal(event) {
-    const modal = document.getElementById('othersModal');
-    if (modal) modal.classList.remove('active');
+function closeOthersModal() {
+    document.getElementById('othersModal')?.classList.remove('active');
 }
 
 async function fetchOthersOrders() {
@@ -2629,9 +2043,7 @@ async function fetchOthersOrders() {
     let orders = [];
     try {
         const res = await fetch(`/api/orders?_=${new Date().getTime()}`, { cache: 'no-store' });
-        if (res.ok) {
-            orders = await res.json();
-        }
+        if (res.ok) orders = await res.json();
     } catch (e) {}
 
     if (!orders || orders.length === 0) {
@@ -2657,7 +2069,6 @@ async function fetchOthersOrders() {
         const empName = order.empName || order.name || order.emp_name || '';
         const nameDisplay = (cardId || empName) ? `${cardId} ${empName}`.trim() : '匿名同仁';
         const dept = (globalEmployeesMap[cardId] && globalEmployeesMap[cardId].department) ? globalEmployeesMap[cardId].department : (order.department || '未劃分');
-        
         let mealText = order.meal || order.note || '無品項內容';
         let totalAmount = Number(order.total || order.amount || 0);
 
@@ -2680,7 +2091,6 @@ async function fetchOthersOrders() {
 
 function getMilliTimestamp(obj) {
     if (!obj) return 0;
-    
     let rawTime = obj.time || obj.Time || obj.date || obj.datetime || obj.timestamp || '';
     rawTime = String(rawTime).trim();
     if (!rawTime) return 0;
@@ -2694,14 +2104,11 @@ function getMilliTimestamp(obj) {
         try {
             const isPM = rawTime.includes('下午');
             let cleanStr = rawTime.replace(/[上下]午/, ' ').replace(/\s+/g, ' ');
-            
             let [datePart, timePart] = cleanStr.trim().split(' ');
             if (datePart && timePart) {
                 let [hrs, mins, secs] = timePart.split(':').map(Number);
-                
                 if (isPM && hrs < 12) hrs += 12;
                 if (!isPM && hrs === 12) hrs = 0;
-                
                 const standardStr = `${datePart.replace(/\//g, '-')} ${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs || 0).padStart(2, '0')}`;
                 const parsed = Date.parse(standardStr);
                 if (!isNaN(parsed)) return parsed;
@@ -2716,10 +2123,8 @@ function getMilliTimestamp(obj) {
 function isTodayOrder(orderObj) {
     const orderTs = getMilliTimestamp(orderObj);
     if (orderTs === 0) return false;
-
     const orderDate = new Date(orderTs);
     const today = new Date();
-
     return orderDate.getFullYear() === today.getFullYear() &&
            orderDate.getMonth() === today.getMonth() &&
            orderDate.getDate() === today.getDate();
@@ -2728,8 +2133,7 @@ function isTodayOrder(orderObj) {
 function formatDisplayTime(obj) {
     if (!obj) return '-';
     const rawTime = obj.time || obj.Time || obj.date || obj.datetime || '';
-    if (rawTime) return rawTime; 
-
+    if (rawTime) return rawTime;
     if (obj.timestamp) {
         const ts = Number(obj.timestamp);
         if (!isNaN(ts) && ts > 0) {
@@ -2742,7 +2146,7 @@ function formatDisplayTime(obj) {
     return '-';
 }
 
-/* ==================== 菜單與點餐邏輯 ==================== */
+/* ==================== 菜單與點餐邏輯（直接加入購物車） ==================== */
 function renderMenu(items) {
     const categories = [...new Set(items.map(i => i.category))];
     
@@ -2790,7 +2194,7 @@ function renderMenu(items) {
             const isUrl = item.icon && item.icon.startsWith('http');
             const imgHtml = isUrl 
                 ? `<img src="${item.icon}" alt="${item.name}" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">`
-                : (item.icon || '🥩');
+                : (item.icon || '🍱');
 
             card.innerHTML = `
                 <div class="item-info">
@@ -2799,7 +2203,7 @@ function renderMenu(items) {
                         <div class="item-price">$${item.price}</div>
                     </div>
                 </div>
-                <div class="item-img-placeholder" style="overflow:hidden;">
+                <div class="item-img-placeholder" style="overflow:hidden;" onclick="clickAddItem('${item.name}')" title="點擊直接加入購物車">
                     ${imgHtml}
                     ${currentQty > 0 ? `<div style="position:absolute; top:4px; right:4px; background:var(--accent); color:white; font-size:11px; font-weight:bold; border-radius:10px; padding:2px 6px; z-index:2;">${currentQty}</div>` : ''}
                 </div>
@@ -2835,101 +2239,25 @@ function filterMenu() {
     renderMenu(currentFilteredItems);
 }
 
-function selectOptCard(group, val, el) {
-    currentOptions[group] = val;
-    const parent = el.parentElement;
-    parent.querySelectorAll('.opt-card').forEach(card => card.classList.remove('selected'));
-    el.classList.add('selected');
-}
-
+// 點擊直接加入購物車（無彈窗）
 function clickAddItem(name) {
     const item = menuItems.find(m => m.name === name);
     if (!item) return;
 
-    let isSteakOrMeal = item.category.includes("排餐") || item.category.includes("雙拼") || item.category.includes("鐵板麵");
-    let isBeef = item.name.includes("牛");
+    const customKey = item.name;
+    if (cart[customKey]) {
+        cart[customKey].qty += 1;
+    } else {
+        cart[customKey] = {
+            key: customKey,
+            baseName: item.name,
+            price: item.price,
+            qty: 1
+        };
+    }
 
-    currentOptions = {
-        sauce: isSteakOrMeal ? "綜合醬" : "標準",
-        doneness: isBeef ? "7分熟" : "-",
-        addOpt: "無加購"
-    };
-
-    let bodyHtml = `
-        <div style="text-align:center; font-size:18px; font-weight:bold; margin-bottom:12px; color:var(--primary);">
-            ${item.name} ($${item.price})
-        </div>
-        
-        <div class="opt-group">
-            ${isSteakOrMeal ? `
-            <label>🧂 醬料選擇</label>
-            <div class="option-grid">
-                <div class="opt-card selected" onclick="selectOptCard('sauce', '綜合醬', this)">🍲 綜合醬</div>
-                <div class="opt-card" onclick="selectOptCard('sauce', '黑胡椒醬', this)">🌶️ 黑胡椒</div>
-                <div class="opt-card" onclick="selectOptCard('sauce', '蘑菇醬', this)">🍄 蘑菇醬</div>
-                <div class="opt-card" onclick="selectOptCard('sauce', '不加醬', this)">🚫 不加醬</div>
-            </div>
-            ` : ''}
-
-            ${isBeef ? `
-            <label>🥩 牛排熟度</label>
-            <div class="option-grid">
-                <div class="opt-card" onclick="selectOptCard('doneness', '3分熟', this)">🔴 3分熟</div>
-                <div class="opt-card" onclick="selectOptCard('doneness', '5分熟', this)">🟠 5分熟</div>
-                <div class="opt-card selected" onclick="selectOptCard('doneness', '7分熟', this)">🟡 7分熟</div>
-                <div class="opt-card" onclick="selectOptCard('doneness', '全熟', this)">🟤 全熟</div>
-            </div>
-            ` : ''}
-
-            ${isSteakOrMeal ? `
-            <label>➕ 加價附餐選項</label>
-            <div class="option-grid">
-                <div class="opt-card selected" onclick="selectOptCard('addOpt', '無加購', this)">❌ 不加購</div>
-                <div class="opt-card" onclick="selectOptCard('addOpt', '加麵 (+5元)', this)">🍝 加麵<span class="sub-price">+5元</span></div>
-                <div class="opt-card" onclick="selectOptCard('addOpt', '加蛋 (+15元)', this)">🍳 加蛋<span class="sub-price">+15元</span></div>
-                <div class="opt-card" onclick="selectOptCard('addOpt', '加飯 (+15元)', this)">🍚 加1碗飯<span class="sub-price">+15元</span></div>
-            </div>
-            ` : ''}
-        </div>
-    `;
-
-    showCustomModal({
-        title: "請選擇餐點客製化選項",
-        bodyHtml: bodyHtml,
-        confirmText: "加入購物車",
-        cancelText: "取消",
-        showCancel: true,
-        onConfirm: () => {
-            const sauce = currentOptions.sauce;
-            const doneness = currentOptions.doneness;
-            const addOpt = currentOptions.addOpt;
-
-            let addPrice = 0;
-            if (addOpt.includes("+5元")) addPrice = 5;
-            else if (addOpt.includes("+15元")) addPrice = 15;
-
-            const unitPrice = item.price + addPrice;
-            const customKey = `${item.name}|${sauce}|${doneness}|${addOpt}`;
-
-            if (cart[customKey]) {
-                cart[customKey].qty += 1;
-            } else {
-                cart[customKey] = {
-                    key: customKey,
-                    baseName: item.name,
-                    price: unitPrice,
-                    qty: 1,
-                    sauce: sauce,
-                    doneness: doneness,
-                    addOpt: addOpt
-                };
-            }
-
-            renderCart();
-            renderMenu(currentFilteredItems);
-            closeModal();
-        }
-    });
+    renderCart();
+    renderMenu(currentFilteredItems);
 }
 
 function removeOneBaseItem(baseName) {
@@ -2955,16 +2283,8 @@ function renderCart() {
     keys.forEach(key => {
         const item = cart[key];
         totalCount += item.qty;
-        const sub = item.qty * item.price;
-        finalTotal += sub;
-        
-        let details = [];
-        if (item.sauce !== "標準") details.push(item.sauce);
-        if (item.doneness !== "-") details.push(item.doneness);
-        if (item.addOpt !== "無加購") details.push(item.addOpt);
-        
-        const detailStr = details.length > 0 ? `(${details.join('/')})` : '';
-        finalSummary += `${item.baseName}${detailStr}*${item.qty} `;
+        finalTotal += item.qty * item.price;
+        finalSummary += `${item.baseName}*${item.qty} `;
     });
 
     const badgeEl = document.getElementById("cart-badge");
@@ -2977,16 +2297,11 @@ function renderCart() {
         }
     }
 
-    // 📱 同步手機版大字與電腦版圓框金額
     const mobileTotalEl = document.getElementById("mobile-accumulated-total");
-    if (mobileTotalEl) {
-        mobileTotalEl.innerText = `$${finalTotal}`;
-    }
+    if (mobileTotalEl) mobileTotalEl.innerText = `$${finalTotal}`;
 
     const desktopTotalEl = document.getElementById("desktop-accumulated-total");
-    if (desktopTotalEl) {
-        desktopTotalEl.innerText = `$${finalTotal}`;
-    }
+    if (desktopTotalEl) desktopTotalEl.innerText = `$${finalTotal}`;
 }
 
 function openCartModal() {
@@ -3007,7 +2322,6 @@ function openCartModal() {
             <button class="btn-clear-all" onclick="clearCartModal()">🗑️ 清空購物車</button>
         </div>
         <div id="modal-cart-list" style="max-height: 280px; overflow-y: auto; margin-bottom: 12px; padding-right: 4px;"></div>
-        
         <div id="modal-total-amount" style="text-align:right; font-size:18px; font-weight:bold; margin-top:14px; color:var(--accent); border-top:1px dashed #e2e8f0; padding-top:10px;">
             總計: $${finalTotal}
         </div>
@@ -3035,16 +2349,10 @@ function renderModalCartList() {
         const sub = item.qty * item.price;
         const div = document.createElement("div");
         div.className = "cart-item";
-        
-        let tags = [];
-        if (item.sauce !== "標準") tags.push(`🧂 ${item.sauce}`);
-        if (item.doneness !== "-") tags.push(`🥩 ${item.doneness}`);
-        if (item.addOpt !== "無加購") tags.push(`➕ ${item.addOpt}`);
 
         div.innerHTML = `
             <div style="flex:1; padding-right: 8px;">
                 <div style="font-weight:600; font-size:14px;">${item.baseName}</div>
-                ${tags.length > 0 ? `<div class="custom-item-tag">${tags.join(' | ')}</div>` : ''}
                 <div style="color:var(--accent); font-weight:700; font-size:13px; margin-top:2px;">單價 $${item.price} / 小計 $${sub}</div>
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
@@ -3095,7 +2403,6 @@ function showCustomModal({ title, bodyHtml, confirmText = "確定", cancelText =
 
     confirmBtn.innerText = confirmText;
     cancelBtn.innerText = cancelText;
-
     cancelBtn.style.display = showCancel ? "block" : "none";
 
     confirmBtn.onclick = function() {
@@ -3157,7 +2464,7 @@ async function submitOrderToServer() {
                 cardId: currentCardId,
                 category: "food",
                 type: "food",
-                meal: `地6攤排餐：${finalSummary.trim()}`,
+                meal: `陳家祖傳：${finalSummary.trim()}`,
                 spicy: "無",
                 total: finalTotal,
                 note: `總計：$${finalTotal}`
