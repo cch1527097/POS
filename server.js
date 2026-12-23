@@ -33,7 +33,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Render 健康檢查探針
 app.get('/health', (req, res) => {
-    res.status(200).json({ status: 'ok', database: 'Neon PostgreSQL', timestamp: new Date().toISOString() });
+    res.status(200).json({ status: 'ok', database: 'TiDB Cloud PostgreSQL', timestamp: new Date().toISOString() });
 });
 
 // 自動解析並剔除 DATABASE_URL 中的 sslmode / channel_binding（統一由下方 ssl 參數控制）
@@ -54,7 +54,7 @@ if (rawDbUrl) {
 // 判斷是否為本地連線以自動調整 SSL 設定
 const isLocalDb = cleanDbUrl && (cleanDbUrl.includes('localhost') || cleanDbUrl.includes('127.0.0.1'));
 
-// Neon PostgreSQL 連線池設定（使用標準 TLS 憑證，無需 ca.pem）
+// TiDB Cloud (PostgreSQL Compatible) 連線池設定：強制使用標準 TLS，無需 ca.pem
 const pool = new Pool({
     connectionString: cleanDbUrl,
     ssl: isLocalDb ? false : {
@@ -62,12 +62,12 @@ const pool = new Pool({
     },
     max: 10,
     idleTimeoutMillis: 30000,
-    connectionTimeoutMillis: 15000 // 預留 Neon 免費版喚醒（冷啟動）時間
+    connectionTimeoutMillis: 15000 // 預留 TiDB Cloud Starter 喚醒連線時間
 });
 
 // 監聽連線池閒置錯誤，避免偶發斷線導致 Node.js 整個崩潰
 pool.on('error', (err) => {
-    console.error('⚠️ Neon PostgreSQL 連線池發生非預期錯誤:', err.message);
+    console.error('⚠️ TiDB Cloud PostgreSQL 連線池發生非預期錯誤:', err.message);
 });
 
 // 預設員工資料
@@ -174,9 +174,9 @@ async function checkIsCancelAllowed() {
 
         const lockStatus = await getLockStatus();
         if (lockStatus.isLocked) {
-            return {
-                allowed: false,
-                message: `⏰ 已過點餐截止時間 (${lockStatus.lockDisplay})，前台已自動鎖定禁止取消與修改訂單！`
+            return { 
+                allowed: false, 
+                message: `⏰ 已過點餐截止時間 (${lockStatus.lockDisplay})，前台已自動鎖定禁止取消與修改訂單！` 
             };
         }
 
@@ -302,14 +302,14 @@ function generateSafeOrderId() {
     return Number(`${timestamp}${randomSuffix}`);
 }
 
-// 初始化 Neon PostgreSQL 資料庫
+// 初始化 TiDB Cloud PostgreSQL 資料庫
 async function initDatabase() {
     try {
         if (!cleanDbUrl) {
-            throw new Error('環境變數 DATABASE_URL 未設定，請填入 Neon PostgreSQL 連線字串！');
+            throw new Error('環境變數 DATABASE_URL 未設定，請填入 TiDB Cloud PostgreSQL 連線字串！');
         }
 
-        // 驗證 Neon 連線是否暢通
+        // 驗證 TiDB Cloud 連線是否暢通
         await pool.query('SELECT 1;');
 
         await pool.query(`
@@ -466,7 +466,7 @@ async function initDatabase() {
             try {
                 let existingStores = JSON.parse(currentStoreRes.rows[0].value) || [];
                 if (!Array.isArray(existingStores)) existingStores = [];
-
+                
                 const existingIds = new Set(existingStores.map(s => s && s.id).filter(Boolean));
                 const missingDefaults = DEFAULT_STORES.filter(def => !existingIds.has(def.id));
                 const syncedStores = [...existingStores, ...missingDefaults];
@@ -493,22 +493,24 @@ async function initDatabase() {
 
         const userCheck = await pool.query('SELECT COUNT(*) FROM users;');
         if (parseInt(userCheck.rows[0].count, 10) === 0) {
-            console.log('[系統提示] 正在初始化預設員工名單至 Neon PostgreSQL...');
-            const cardIds = Object.keys(INITIAL_USER_DB);
-            const names = Object.values(INITIAL_USER_DB);
+            console.log('[系統提示] 正在初始化預設員工名單至 TiDB Cloud PostgreSQL...');
+            const entries = Object.entries(INITIAL_USER_DB);
+            const placeholders = entries
+                .map((_, idx) => `($${idx * 2 + 1}, $${idx * 2 + 2}, false, '未劃分')`)
+                .join(', ');
+            const params = entries.flat();
 
             await pool.query(`
                 INSERT INTO users (card_id, name, is_paid, department)
-                SELECT * FROM UNNEST($1::text[], $2::text[]) AS t(card_id, name)
-                CROSS JOIN (SELECT false AS is_paid, '未劃分' AS department) d
+                VALUES ${placeholders}
                 ON CONFLICT (card_id) DO NOTHING;
-            `, [cardIds, names]);
+            `, params);
         }
 
-        console.log(`[系統提示] Neon PostgreSQL 資料表與員工資料檢查完成！`);
+        console.log(`[系統提示] TiDB Cloud PostgreSQL 資料表與員工資料檢查完成！`);
         await syncOrdersJsonFile();
     } catch (err) {
-        console.error(`❌ 初始化 Neon PostgreSQL 資料庫失敗：`, err.message);
+        console.error(`❌ 初始化 TiDB Cloud PostgreSQL 資料庫失敗：`, err.message);
         throw err;
     }
 }
@@ -590,7 +592,7 @@ app.post('/api/orders/cancel', async (req, res) => {
         if (!cancelCheck.allowed) {
             return res.status(403).json({ success: false, message: cancelCheck.message });
         }
-
+        
         const { cardId, orderId, timestamp } = req.body;
         const cleanCardId = cardId ? String(cardId).trim().slice(0, 50) : '';
         const cleanOrderId = orderId ? String(orderId).trim().slice(0, 50) : '';
@@ -633,9 +635,9 @@ app.get('/api/allow-cancel', async (req, res) => {
     try {
         const cancelCheck = await checkIsCancelAllowed();
         const allowCancel = cancelCheck.allowed;
-
-        res.json({
-            success: true,
+        
+        res.json({ 
+            success: true, 
             allowCancel: allowCancel,
             allow_cancel: allowCancel,
             allowOrderCancel: allowCancel,
@@ -662,8 +664,8 @@ const handleAllowCancelUpdate = async (req, res) => {
         const cancelCheck = await checkIsCancelAllowed();
         const isAllowed = cancelCheck.allowed;
 
-        return res.json({
-            success: true,
+        return res.json({ 
+            success: true, 
             message: isAllowed ? '已成功【開放】前台取消與修改訂單功能！' : '已設定變更（若已過點餐截止時間將自動維持鎖定）！',
             allowCancel: isAllowed,
             allow_cancel: isAllowed
@@ -680,10 +682,10 @@ app.put('/api/allow-cancel', handleAllowCancelUpdate);
 app.get('/api/cutoff-time', async (req, res) => {
     try {
         const lockStatus = await getLockStatus();
-        res.json({
-            success: true,
-            cutoffTime: lockStatus.lockTime,
-            time: lockStatus.lockTime,
+        res.json({ 
+            success: true, 
+            cutoffTime: lockStatus.lockTime, 
+            time: lockStatus.lockTime, 
             lockTime: lockStatus.lockTime,
             lockDate: lockStatus.lockDate
         });
@@ -721,8 +723,8 @@ app.post('/api/cutoff-time', async (req, res) => {
 
         const displayStr = newDate ? `${newDate} ${newTime}` : newTime;
 
-        return res.json({
-            success: true,
+        return res.json({ 
+            success: true, 
             message: `已成功將點餐截止時間設定為 ${displayStr}`,
             cutoffTime: newTime,
             lockTime: newTime,
@@ -771,7 +773,7 @@ const handleSettingsUpdate = async (req, res) => {
     try {
         const body = req.body || {};
         const rawCancel = body.allowCancel ?? body.allow_cancel ?? body.allow_order_cancel ?? body.allowOrderCancel;
-
+        
         if (rawCancel !== undefined) {
             const valStr = (rawCancel === true || rawCancel === 'true' || rawCancel === 1 || rawCancel === '1') ? 'true' : 'false';
             await pool.query(`
@@ -812,9 +814,9 @@ app.put('/api/settings', handleSettingsUpdate);
 app.get('/api/lock-time', async (req, res) => {
     try {
         const lockStatus = await getLockStatus();
-        res.json({
-            success: true,
-            lockTime: lockStatus.lockTime,
+        res.json({ 
+            success: true, 
+            lockTime: lockStatus.lockTime, 
             cutoffTime: lockStatus.lockTime,
             lockDate: lockStatus.lockDate
         });
@@ -831,9 +833,9 @@ app.post('/api/lock-time', async (req, res) => {
     const newLockDate = (lockDate !== undefined) ? String(lockDate).trim().slice(0, 20) : null;
 
     if (!newLockTime && newLockDate === null) {
-        return res.status(400).json({
-            success: false,
-            message: '請提供有效的截止時間！'
+        return res.status(400).json({ 
+            success: false, 
+            message: '請提供有效的截止時間！' 
         });
     }
 
@@ -856,8 +858,8 @@ app.post('/api/lock-time', async (req, res) => {
 
         const displayStr = newLockDate ? `${newLockDate} ${newLockTime}` : newLockTime;
 
-        return res.json({
-            success: true,
+        return res.json({ 
+            success: true, 
             message: `已成功將點餐截止時間設定為 ${displayStr}`,
             lockTime: newLockTime,
             cutoffTime: newLockTime,
@@ -874,7 +876,7 @@ app.get('/api/stores', async (req, res) => {
         const result = await pool.query("SELECT value FROM settings WHERE key = 'store_list';");
         if (result.rows.length > 0) {
             let stores = [];
-            try { stores = JSON.parse(result.rows[0].value); } catch (e) { stores = []; }
+            try { stores = JSON.parse(result.rows[0].value); } catch(e) { stores = []; }
             res.json({ success: true, stores });
         } else {
             res.json({ success: true, stores: [] });
@@ -887,7 +889,7 @@ app.get('/api/stores', async (req, res) => {
 
 app.post('/api/stores', async (req, res) => {
     const { stores } = req.body;
-
+    
     if (!Array.isArray(stores)) {
         return res.status(400).json({ success: false, message: '店家資料格式不正確！' });
     }
@@ -911,8 +913,8 @@ app.post('/api/stores', async (req, res) => {
             ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;
         `, [activeStoreNames]);
 
-        return res.json({
-            success: true,
+        return res.json({ 
+            success: true, 
             message: activeStoreNames ? `已成功將開放店家設定為：${activeStoreNames}` : '已變更店家設定，目前無開放店家！',
             activeStore: activeStoreNames,
             stores: stores
@@ -946,8 +948,8 @@ app.post('/api/active-store', async (req, res) => {
             ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;
         `, [cleanStoreName]);
 
-        return res.json({
-            success: true,
+        return res.json({ 
+            success: true, 
             message: cleanStoreName ? `已成功將開放店家設定為：${cleanStoreName}` : '已解除店家限制！',
             activeStore: cleanStoreName
         });
@@ -972,7 +974,7 @@ app.patch('/api/orders/:orderId/payment', async (req, res) => {
             'UPDATE orders SET is_paid = $1 WHERE order_id = $2 RETURNING *;',
             [paidBool, targetOrderIdStr]
         );
-
+        
         if (result.rowCount === 0) {
             return res.status(404).json({ success: false, message: `找不到訂單編號: ${targetOrderIdStr}` });
         }
@@ -1030,7 +1032,7 @@ app.patch('/api/employees/:cardId/payment', async (req, res) => {
 app.put('/api/employees/:cardId', async (req, res) => {
     const { cardId } = req.params;
     const { name, department } = req.body;
-
+    
     const cleanCardId = cardId ? String(cardId).trim().slice(0, 50) : '';
     const cleanName = name ? String(name).trim().slice(0, 100) : '';
     const cleanDept = department ? String(department).trim().slice(0, 100) : '未劃分';
@@ -1050,7 +1052,7 @@ app.put('/api/employees/:cardId', async (req, res) => {
         }
 
         await pool.query('UPDATE orders SET name = $1 WHERE card_id = $2;', [cleanName, cleanCardId]);
-
+        
         syncOrdersJsonFile().catch(() => {});
         res.json({ success: true, message: '員工資料更新成功' });
     } catch (err) {
@@ -1077,7 +1079,7 @@ app.post('/api/employees', async (req, res) => {
         }
 
         await pool.query(
-            'INSERT INTO users (card_id, name, is_paid, department) VALUES ($1, $2, $3, $4);',
+            'INSERT INTO users (card_id, name, is_paid, department) VALUES ($1, $2, $3, $4);', 
             [cleanCardId, cleanName, paidBool, cleanDept]
         );
         res.json({ success: true, message: '新增成功' });
@@ -1128,7 +1130,7 @@ app.delete('/api/orders/:orderId', async (req, res) => {
 app.post('/api/login', async (req, res) => {
     const { cardId } = req.body;
     const cleanCardId = cardId ? String(cardId).trim().slice(0, 50) : '';
-
+    
     if (!cleanCardId) {
         return res.status(400).json({ success: false, message: '請提供卡號' });
     }
@@ -1139,9 +1141,9 @@ app.post('/api/login', async (req, res) => {
             const cancelCheck = await checkIsCancelAllowed();
             const allowCancel = cancelCheck.allowed;
 
-            res.json({
-                success: true,
-                message: '登入成功',
+            res.json({ 
+                success: true, 
+                message: '登入成功', 
                 empName: result.rows[0].name,
                 allowCancel: allowCancel,
                 allow_cancel: allowCancel,
@@ -1174,11 +1176,11 @@ app.post('/api/order', async (req, res) => {
         }
 
         const storeListRes = await pool.query("SELECT value FROM settings WHERE key = 'store_list';");
-
+        
         if (storeListRes.rows.length > 0 && storeListRes.rows[0].value) {
             let stores = [];
-            try { stores = JSON.parse(storeListRes.rows[0].value) || []; } catch (e) { stores = []; }
-
+            try { stores = JSON.parse(storeListRes.rows[0].value) || []; } catch(e) { stores = []; }
+            
             let matchedStore = findMatchedStore(stores, reqStoreId, reqStoreName, cleanMeal);
 
             if (!matchedStore) {
@@ -1322,7 +1324,7 @@ app.get('/api/export-excel', async (req, res) => {
         const storeListRes = await pool.query("SELECT value FROM settings WHERE key = 'store_list';");
         let stores = [];
         if (storeListRes.rows.length > 0 && storeListRes.rows[0].value) {
-            try { stores = JSON.parse(storeListRes.rows[0].value) || []; } catch (e) { stores = []; }
+            try { stores = JSON.parse(storeListRes.rows[0].value) || []; } catch(e) { stores = []; }
         }
 
         let sqlQuery = `
@@ -1549,11 +1551,11 @@ async function startServer() {
         await initDatabase();
         app.listen(PORT, () => {
             console.log(`================================================================`);
-            console.log(` 🚀 訂餐系統後端已啟動 (Neon PostgreSQL)！Port: ${PORT}`);
+            console.log(` 🚀 訂餐系統後端已啟動 (TiDB Cloud PostgreSQL)！Port: ${PORT}`);
             console.log(`================================================================`);
         });
     } catch (err) {
-        console.error('❌ 伺服器啟動失敗，無法連線至 Neon PostgreSQL:', err);
+        console.error('❌ 伺服器啟動失敗，無法連線至 TiDB Cloud PostgreSQL:', err);
         process.exit(1);
     }
 }
