@@ -1136,7 +1136,7 @@ window.addEventListener('pageshow', function (event) {
 
 // ==================== 蒙坤泰式私廚 菜單與分類 ====================
 const categorySubtitles = {
-    "泰式飯麵・湯品": "餐點皆可做無辣・點擊「+」選擇小辣 / 中辣 / 大辣 / 無辣",
+    "泰式飯麵・湯品": "綠咖哩雞、椰香蝦酸辣湯小辣起跳；支援不附飯與加購飯（小份+$30 / 大份+$60）",
     "飲品": "經典泰式飲品・點擊「+」選擇辣度或直接加入"
 };
 
@@ -1159,13 +1159,13 @@ const menuItems = [
     {name: "豬肉炒粄條", desc: "ผัดซีอิ๊วหมู", price: 120, category: "泰式飯麵・湯品", icon: "🍝", hasSpicy: true},
     {name: "牛肉炒粄條", desc: "ผัดซีอิ๊วเนื้อ", price: 140, category: "泰式飯麵・湯品", icon: "🍝", hasSpicy: true},
     {name: "雞肉炒粄條", desc: "ผัดซีอิ๊วไก่", price: 120, category: "泰式飯麵・湯品", icon: "🍝", hasSpicy: true},
-    {name: "豬肉小火鍋", desc: "สุกี้หมู", price: 120, category: "泰式飯麵・湯品", icon: "🍲", hasSpicy: true},
+    {name: "豬肉小火鍋", desc: "สุกี้หมู", price: 120, category: "泰式飯麵・湯品", icon: "🍲", hasSpicy: true, minSpicy: "無辣", noRiceNote: true},
     {name: "炒泡麵", desc: "ผัดมาม่า", price: 120, category: "泰式飯麵・湯品", icon: "🍜", hasSpicy: true},
     {name: "蛋花湯", desc: "ต้มจืดไข่", price: 60, category: "泰式飯麵・湯品", icon: "🥣", hasSpicy: true},
     {name: "貢丸湯", desc: "ต้มจืดลูกชิ้น", price: 60, category: "泰式飯麵・湯品", icon: "🥣", hasSpicy: true},
     {name: "牛雜湯 酸", desc: "ต้มแซ่บ", price: 180, category: "泰式飯麵・湯品", icon: "🍲", hasSpicy: true},
-    {name: "椰香蝦酸辣湯", desc: "ต้มยำกุ้ง", price: 230, category: "泰式飯麵・湯品", icon: "🦐", hasSpicy: true},
-    {name: "綠咖哩雞", desc: "แกงเขียวหวาน", price: 230, category: "泰式飯麵・湯品", icon: "🍛", hasSpicy: true},
+    {name: "椰香蝦酸辣湯", desc: "ต้มยำกุ้ง", price: 230, category: "泰式飯麵・湯品", icon: "🦐", hasSpicy: true, minSpicy: "小辣", noRiceNote: true},
+    {name: "綠咖哩雞", desc: "แกงเขียวหวาน", price: 230, category: "泰式飯麵・湯品", icon: "🍛", hasSpicy: true, minSpicy: "小辣", noRiceNote: true},
     {name: "豬肉河粉湯", desc: "ก๋วยเตี๋ยวหมู", price: 120, category: "泰式飯麵・湯品", icon: "🍜", hasSpicy: true},
     {name: "牛肉河粉湯", desc: "ก๋วยเตี๋ยวเนื้อ", price: 140, category: "泰式飯麵・湯品", icon: "🍜", hasSpicy: true},
 
@@ -2100,6 +2100,20 @@ function filterMenu() {
     renderMenu(currentFilteredItems);
 }
 
+const RICE_OPTIONS = [
+    { label: "正常附飯", extra: 0 },
+    { label: "不附飯", extra: 0 },
+    { label: "加購小份飯 (+$30)", extra: 30, tag: "加購小份飯" },
+    { label: "加購大份飯 (+$60)", extra: 60, tag: "加購大份飯" }
+];
+
+function getSpiceOptionsForItem(item) {
+    if (item.minSpicy === "小辣") {
+        return ["小辣", "中辣", "大辣"];
+    }
+    return SPICE_OPTIONS;
+}
+
 function clickAddItem(name) {
     const item = menuItems.find(m => m.name === name);
     if (!item) return;
@@ -2110,45 +2124,75 @@ function clickAddItem(name) {
         return;
     }
 
-    // 餐點：選擇辣度（無辣、小辣、中辣、大辣）
+    const spiceOptions = getSpiceOptionsForItem(item);
+    const defaultRice = item.noRiceNote ? "不附飯" : "正常附飯";
+    const ruleHint = item.minSpicy === "小辣"
+        ? `${item.name}（${item.desc}）・此品項小辣起跳${item.noRiceNote ? '、預設不附飯' : ''}`
+        : `${item.name}（${item.desc}）・餐點皆可做無辣${item.noRiceNote ? '、預設不附飯' : ''}`;
+
     let bodyHtml = `
         <div style="font-size:13px; color:#64748b; background:#f8fafc; padding:8px 12px; border-radius:8px; margin-bottom:14px; border-left:3px solid var(--primary);">
-            ${item.name}（${item.desc}）・餐點皆可做無辣
+            ${ruleHint}
         </div>
         <div class="option-section">
             <div class="option-section-title">
                 <span class="required">*</span>請選擇辣度
             </div>
             <div class="option-grid">
-                ${SPICE_OPTIONS.map((spice, idx) => `
+                ${spiceOptions.map((spice, idx) => `
                     <div class="opt-card ${idx === 0 ? 'selected' : ''}" data-group="spice" data-value="${spice}">${spice}</div>
+                `).join('')}
+            </div>
+        </div>
+        <div class="option-section">
+            <div class="option-section-title">
+                <span class="required">*</span>白飯／加購飯設定
+            </div>
+            <div class="option-grid">
+                ${RICE_OPTIONS.map((opt) => `
+                    <div class="opt-card ${opt.label === defaultRice ? 'selected' : ''}" data-group="rice" data-value="${opt.label}" data-extra="${opt.extra}" data-tag="${opt.tag || opt.label}">${opt.label}</div>
                 `).join('')}
             </div>
         </div>
     `;
 
+    const updateModalPrice = () => {
+        const selectedRice = document.querySelector('#modal-body .opt-card[data-group="rice"].selected');
+        const extra = selectedRice ? Number(selectedRice.getAttribute('data-extra') || 0) : 0;
+        const confirmBtn = document.getElementById("btn-modal-confirm");
+        if (confirmBtn) confirmBtn.innerText = `加入購物車 ($${item.price + extra})`;
+    };
+
     showCustomModal({
-        title: `選擇「${item.name}」辣度`,
+        title: `客製化「${item.name}」`,
         bodyHtml: bodyHtml,
         confirmText: `加入購物車 ($${item.price})`,
         cancelText: "取消",
         showCancel: true,
         onConfirm: () => {
-            const selected = document.querySelector('#modal-body .opt-card[data-group="spice"].selected');
-            const spice = selected ? selected.getAttribute('data-value') : '無辣';
-            addItemToCart(item, 0, [spice]);
+            const selectedSpice = document.querySelector('#modal-body .opt-card[data-group="spice"].selected');
+            const selectedRice = document.querySelector('#modal-body .opt-card[data-group="rice"].selected');
+            const spice = selectedSpice ? selectedSpice.getAttribute('data-value') : spiceOptions[0];
+            const extra = selectedRice ? Number(selectedRice.getAttribute('data-extra') || 0) : 0;
+            const riceTag = selectedRice ? (selectedRice.getAttribute('data-tag') || selectedRice.getAttribute('data-value')) : defaultRice;
+            const opts = (riceTag === "正常附飯") ? [spice] : [spice, riceTag];
+            addItemToCart(item, extra, opts);
             closeModal();
         }
     });
 
     setTimeout(() => {
-        const cards = document.querySelectorAll('#modal-body .opt-card[data-group="spice"]');
-        cards.forEach(card => {
-            card.onclick = function() {
-                cards.forEach(c => c.classList.remove('selected'));
-                this.classList.add('selected');
-            };
+        ['spice', 'rice'].forEach(group => {
+            const cards = document.querySelectorAll(`#modal-body .opt-card[data-group="${group}"]`);
+            cards.forEach(card => {
+                card.onclick = function() {
+                    cards.forEach(c => c.classList.remove('selected'));
+                    this.classList.add('selected');
+                    if (group === 'rice') updateModalPrice();
+                };
+            });
         });
+        updateModalPrice();
     }, 30);
 }
 
@@ -2227,6 +2271,10 @@ function openCartModal() {
             <button class="btn-clear-all" onclick="clearCartModal()">🗑️ 清空購物車</button>
         </div>
         <div id="modal-cart-list" style="max-height: 280px; overflow-y: auto; margin-bottom: 12px; padding-right: 4px;"></div>
+        <div style="margin-top:10px;">
+            <label for="order-note-input" style="display:block; font-size:13px; font-weight:700; color:#475569; margin-bottom:4px;">訂單備註</label>
+            <input id="order-note-input" type="text" placeholder="例如：綠咖哩雞、椰香蝦酸辣湯、豬肉小火鍋皆不附飯" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;">
+        </div>
         <div id="modal-total-amount" style="text-align:right; font-size:18px; font-weight:bold; margin-top:14px; color:var(--accent); border-top:1px dashed #e2e8f0; padding-top:10px;">
             總計: $${finalTotal}
         </div>
@@ -2360,6 +2408,8 @@ async function submitOrderToServer() {
             btn.disabled = true;
             btn.innerText = "正在送出...";
 
+            const customNote = (document.getElementById("order-note-input")?.value || "").trim();
+            const noteText = customNote ? `${customNote}｜總計：$${finalTotal}` : `總計：$${finalTotal}`;
             const payload = {
                 cardId: currentCardId,
                 category: "thai",
@@ -2367,7 +2417,7 @@ async function submitOrderToServer() {
                 meal: `${SHOP_NAME}：${finalSummary.trim()}`,
                 spicy: spicySummary,
                 total: finalTotal,
-                note: `總計：$${finalTotal}`
+                note: noteText
             };
 
             try {
