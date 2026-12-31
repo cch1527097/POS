@@ -1719,16 +1719,21 @@ window.addEventListener('pageshow', function (event) {
 });
 
 const menuItems = [
-    {name: "腐乳豬便當", price: 100, category: "快餐便當", icon:"https://images.pexels.com/photos/2689421/pexels-photo-2689421.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "照燒豬便當", price: 100, category: "快餐便當", icon:"https://images.pexels.com/photos/2689421/pexels-photo-2689421.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "雞排便當", price: 110, category: "快餐便當", icon:"https://images.pexels.com/photos/6249394/pexels-photo-6249394.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "燒雞腿便當", price: 115, category: "快餐便當", icon:"https://images.pexels.com/photos/6249394/pexels-photo-6249394.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "高鈣雞軟骨便當", price: 110, category: "快餐便當", icon:"https://images.pexels.com/photos/6249394/pexels-photo-6249394.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "腐乳豬 (單點)", price: 60, category: "主菜單點", icon:"https://images.pexels.com/photos/29872968/pexels-photo-29872968.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "照燒豬 (單點)", price: 60, category: "主菜單點", icon:"https://images.pexels.com/photos/29872968/pexels-photo-29872968.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "雞排 (單點)", price: 75, category: "主菜單點", icon:"https://images.pexels.com/photos/5652258/pexels-photo-5652258.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "燒雞腿 (單點)", price: 80, category: "主菜單點", icon:"https://images.pexels.com/photos/37062599/pexels-photo-37062599.jpeg?auto=compress&cs=tinysrgb&w=800"},
-    {name: "高鈣雞軟骨 (單點)", price: 70, category: "主菜單點", icon:"https://images.pexels.com/photos/36968017/pexels-photo-36968017.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "雙豬滿足餐 (腐乳+照燒)", price: 165, category: "快餐便當", icon:"https://images.pexels.com/photos/2689421/pexels-photo-2689421.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "鎮店雙霸餐 (雞排+照燒)", price: 175, category: "快餐便當", icon:"https://images.pexels.com/photos/2689421/pexels-photo-2689421.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "鎮店雙霸餐 (雞排+腐乳)", price: 175, category: "快餐便當", icon:"https://images.pexels.com/photos/2689421/pexels-photo-2689421.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "脆皮雙響餐 (雞排+軟骨)", price: 185, category: "快餐便當", icon:"https://images.pexels.com/photos/2689421/pexels-photo-2689421.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "霸王雞腿餐 (雞腿+雞排)", price: 195, category: "快餐便當", icon:"https://images.pexels.com/photos/2689421/pexels-photo-2689421.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "腐乳豬便當", price: 110, category: "快餐便當", icon:"https://images.pexels.com/photos/2689421/pexels-photo-2689421.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "照燒豬便當", price: 110, category: "快餐便當", icon:"https://images.pexels.com/photos/2689421/pexels-photo-2689421.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "雞排便當", price: 120, category: "快餐便當", icon:"https://images.pexels.com/photos/6249394/pexels-photo-6249394.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "燒雞腿便當", price: 125, category: "快餐便當", icon:"https://images.pexels.com/photos/6249394/pexels-photo-6249394.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "雞軟骨便當", price: 120, category: "快餐便當", icon:"https://images.pexels.com/photos/6249394/pexels-photo-6249394.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "腐乳豬 (單點)", price: 70, category: "主菜單點", icon:"https://images.pexels.com/photos/29872968/pexels-photo-29872968.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "照燒豬 (單點)", price: 70, category: "主菜單點", icon:"https://images.pexels.com/photos/29872968/pexels-photo-29872968.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "雞排 (單點)", price: 85, category: "主菜單點", icon:"https://images.pexels.com/photos/5652258/pexels-photo-5652258.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "燒雞腿 (單點)", price: 90, category: "主菜單點", icon:"https://images.pexels.com/photos/37062599/pexels-photo-37062599.jpeg?auto=compress&cs=tinysrgb&w=800"},
+    {name: "雞軟骨 (單點)", price: 80, category: "主菜單點", icon:"https://images.pexels.com/photos/36968017/pexels-photo-36968017.jpeg?auto=compress&cs=tinysrgb&w=800"},
     {name: "白飯 (單點)", price: 10, category: "主菜單點", icon:"https://images.pexels.com/photos/31346219/pexels-photo-31346219.jpeg?auto=compress&cs=tinysrgb&w=800"}
 ];
 
